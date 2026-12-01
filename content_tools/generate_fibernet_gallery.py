@@ -27,7 +27,7 @@ def sharpen_luminance(frame):
 def draw_progress(frame, fraction):
     # Supersample only the small overlay. Keep a quiet track visible on either background.
     scale = 8
-    side = round(frame.width * 12 / 1280)
+    side = round(frame.width * 24 / 1280)
     stroke = max(scale, round(side * 0.13 * scale))
     tile = Image.new("RGBA", (side * scale, side * scale))
     draw = ImageDraw.Draw(tile)
