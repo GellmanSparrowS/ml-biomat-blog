@@ -24,43 +24,43 @@ FiberScope 3.1.0 supports geometry configuration, structural inspection, traject
 
 ## Fiber network in motion
 
-![Structural deformation](https://ml-biomat.com/static/images/fibernet/homepage/network-morph-progress.webp?v=964c9ac55340)
+![Structural deformation](https://ml-biomat.com/static/images/fibernet/homepage/network-morph-progress.webp?v=2e3e859acfd9)
 
 Structural deformation[Original animation](https://ml-biomat.com/static/images/fibernet/homepage/network-morph.webp)
 
-![Tensile fracture of a woven network](https://ml-biomat.com/static/images/fibernet/homepage/woven-fracture-progress.webp?v=9d0d45354d4a)
+![Tensile fracture of a woven network](https://ml-biomat.com/static/images/fibernet/homepage/woven-fracture-progress.webp?v=6a42533da2ff)
 
 Tensile fracture of a woven network[Original animation](https://ml-biomat.com/static/images/fibernet/homepage/woven-fracture.webp)
 
-![From an orientation field to a 3D fiber bundle](https://ml-biomat.com/static/images/fibernet/homepage/orientation-to-bundle-progress.webp?v=dec5f51396ab)
+![From an orientation field to a 3D fiber bundle](https://ml-biomat.com/static/images/fibernet/homepage/orientation-to-bundle-progress.webp?v=3d5e99f4eddc)
 
 From an orientation field to a 3D fiber bundle[Original animation](https://ml-biomat.com/static/images/fibernet/homepage/orientation-to-bundle.webp)
 
-![From leaf veins to a graph neural network](https://ml-biomat.com/static/images/fibernet/homepage/leaf-venation-gnn-progress.webp?v=9bacd1681a82)
+![From leaf veins to a graph neural network](https://ml-biomat.com/static/images/fibernet/homepage/leaf-venation-gnn-progress.webp?v=a8e554ed5c02)
 
 From leaf veins to a graph neural network[Original animation](https://ml-biomat.com/static/images/fibernet/homepage/leaf-venation-gnn.webp)
 
-![Flow through a 3D fiber network](https://ml-biomat.com/static/images/fibernet/homepage/porous-fiber-flow-progress.webp?v=0751fb301cd3)
+![Flow through a 3D fiber network](https://ml-biomat.com/static/images/fibernet/homepage/porous-fiber-flow-progress.webp?v=e9e122f3275e)
 
 Flow through a 3D fiber network[Original animation](https://ml-biomat.com/static/images/fibernet/homepage/porous-fiber-flow.webp)
 
-![Current reroutes as compressed fibers touch](https://ml-biomat.com/static/images/fibernet/homepage/woven-contact-current-progress.webp?v=99d5c08be310)
+![Current reroutes as compressed fibers touch](https://ml-biomat.com/static/images/fibernet/homepage/woven-contact-current-progress.webp?v=6e6a3dd31416)
 
 Current reroutes as compressed fibers touch[Original animation](https://ml-biomat.com/static/images/fibernet/homepage/woven-contact-current.webp)
 
-![Learning where to brace a bridge](https://ml-biomat.com/static/images/fibernet/homepage/reinforcement-bridge-progress.webp?v=d87265e52f28)
+![Learning where to brace a bridge](https://ml-biomat.com/static/images/fibernet/homepage/reinforcement-bridge-progress.webp?v=35b8d32f19bb)
 
 Learning where to brace a bridge[Original animation](https://ml-biomat.com/static/images/fibernet/homepage/reinforcement-bridge.webp)
 
-![Helical load paths under twist](https://ml-biomat.com/static/images/fibernet/homepage/helical-recruitment-progress.webp?v=cdd01d28ed4a)
+![Helical load paths under twist](https://ml-biomat.com/static/images/fibernet/homepage/helical-recruitment-progress.webp?v=a7958e038b03)
 
 Helical load paths under twist[Original animation](https://ml-biomat.com/static/images/fibernet/homepage/helical-recruitment.webp)
 
-![Cooling of a fiber network after switch-off](https://ml-biomat.com/static/images/fibernet/homepage/electrothermal-switch-progress.webp?v=08691dfff6d2)
+![Cooling of a fiber network after switch-off](https://ml-biomat.com/static/images/fibernet/homepage/electrothermal-switch-progress.webp?v=66fe0e416c70)
 
 Cooling of a fiber network after switch-off[Original animation](https://ml-biomat.com/static/images/fibernet/homepage/electrothermal-switch.webp)
 
-![A spiderweb catches a sphere and rebounds](https://ml-biomat.com/static/images/fibernet/homepage/spiderweb-adhesion-progress.webp?v=93246a257cad)
+![A spiderweb catches a sphere and rebounds](https://ml-biomat.com/static/images/fibernet/homepage/spiderweb-adhesion-progress.webp?v=92168e2d11a8)
 
 A spiderweb catches a sphere and rebounds[Original animation](https://ml-biomat.com/static/images/fibernet/homepage/spiderweb-adhesion.gif)
 
