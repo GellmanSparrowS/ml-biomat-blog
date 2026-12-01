@@ -604,8 +604,8 @@ def build():
     for language, source, route in [('zh-CN','fibernet-body.html','/fibernet/'),('en','fibernet-en-body.html','/fibernet/en/')]:
         body = (Path('content')/source).read_text(encoding='utf-8')
         body = body.replace('src="/static/js/fibernet-flow.js"', f'src="{versioned_asset("/static/js/fibernet-flow.js")}"')
-        body = re.sub(r'srcset="(/static/images/fibernet/homepage/[^"]+\.avif)"',
-                      lambda match: 'srcset="' + versioned_asset(match[1]) + '"', body)
+        body = re.sub(r'(srcset|data-lite-src|src)="(/static/images/fibernet/homepage/[^"]+(?:\.avif|-progress\.webp))"',
+                      lambda match: f'{match[1]}="{versioned_asset(match[2])}"', body)
         body = body.replace('data-flow-src="/static/data/fibernet-flow.json"', f'data-flow-src="{versioned_asset("/static/data/fibernet-flow.json")}"')
         desc='纤维网络生成、建模与分析的 Python 工具包。安装、示例与项目资源。' if language=='zh-CN' else 'A Python toolkit for fiber network generation, modeling and analysis. Installation, examples and project resources.'
         alts=f'<link rel="alternate" hreflang="zh-CN" href="{SITE["base_url"]}/fibernet/"><link rel="alternate" hreflang="en" href="{SITE["base_url"]}/fibernet/en/">'
