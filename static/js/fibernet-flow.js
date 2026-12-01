@@ -129,3 +129,61 @@
     canvas.dataset.ready='true';resize();palette();
   });
 })();
+
+
+// Keep nearby demos warm without making a quick scroll download the entire gallery.
+(() => {
+  const previews = [...document.querySelectorAll('source[data-demo-preview]')];
+  if (!previews.length) return;
+  if (!('IntersectionObserver' in window)) {
+    previews.forEach(source => source.remove());
+    return;
+  }
+  const pending = new Map(previews.map(source => [source.parentElement.querySelector('img'), source]));
+  const nearby = new Set();
+  const loading = new Set();
+  const margin = Math.min(600, Math.round(innerHeight * 0.65));
+
+  function schedule() {
+    const candidates = [...nearby].filter(img => pending.has(img)).map(img => {
+      const {top, bottom} = img.getBoundingClientRect();
+      return {img, visible: top < innerHeight && bottom > 0,
+              distance: Math.abs((top + bottom - innerHeight) / 2)};
+    }).sort((a, b) => a.distance - b.distance);
+
+    for (const {img, visible} of candidates) {
+      if (loading.size >= (visible ? 2 : 1)) break;
+      const preview = pending.get(img);
+      pending.delete(img);
+      loading.add(img);
+      img.fetchPriority = visible ? 'high' : 'auto';
+      img.loading = 'eager';
+      preview.remove();
+      // Wait for picture selection to settle before decoding the new source.
+      requestAnimationFrame(() => img.decode().catch(() => {}).finally(() => {
+        loading.delete(img);
+        nearby.delete(img);
+        observer.unobserve(img);
+        viewport.unobserve(img);
+        schedule();
+      }));
+    }
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (isIntersecting) nearby.add(target);
+      else nearby.delete(target);
+    }
+    schedule();
+  }, {rootMargin: margin + 'px 0px'});
+  const viewport = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (isIntersecting && loading.has(target)) target.fetchPriority = 'high';
+    }
+    schedule();
+  });
+  for (const img of pending.keys()) {
+    observer.observe(img);
+    viewport.observe(img);
+  }
+})();

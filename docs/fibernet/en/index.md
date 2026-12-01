@@ -60,6 +60,10 @@ Helical load paths under twist
 
 Cooling of a fiber network after switch-off
 
+![A spiderweb catches a sphere and rebounds](https://ml-biomat.com/static/images/fibernet/homepage/spiderweb-adhesion.gif)
+
+A spiderweb catches a sphere and rebounds
+
 ## Install FiberNet
 
 Run this command in a terminal. The base installation includes NumPy, SciPy, NetworkX, and Matplotlib, and is sufficient for the honeycomb example below.
