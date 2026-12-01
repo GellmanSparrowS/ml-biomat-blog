@@ -26,43 +26,43 @@ FiberScope 3.1.0 支持几何配置、结构查看、轨迹回放与导出。Win
 
 ![结构变形](https://ml-biomat.com/static/images/fibernet/homepage/network-morph.webp)
 
-结构变形
+结构变形[原始动图](https://ml-biomat.com/static/images/fibernet/homepage/network-morph.webp)
 
 ![编织网络的拉伸断裂](https://ml-biomat.com/static/images/fibernet/homepage/woven-fracture.webp)
 
-编织网络的拉伸断裂
+编织网络的拉伸断裂[原始动图](https://ml-biomat.com/static/images/fibernet/homepage/woven-fracture.webp)
 
 ![从取向场到三维纤维束](https://ml-biomat.com/static/images/fibernet/homepage/orientation-to-bundle.webp)
 
-从取向场到三维纤维束
+从取向场到三维纤维束[原始动图](https://ml-biomat.com/static/images/fibernet/homepage/orientation-to-bundle.webp)
 
 ![从叶脉到图神经网络](https://ml-biomat.com/static/images/fibernet/homepage/leaf-venation-gnn.webp)
 
-从叶脉到图神经网络
+从叶脉到图神经网络[原始动图](https://ml-biomat.com/static/images/fibernet/homepage/leaf-venation-gnn.webp)
 
 ![三维纤维网络中的流动](https://ml-biomat.com/static/images/fibernet/homepage/porous-fiber-flow.webp)
 
-三维纤维网络中的流动
+三维纤维网络中的流动[原始动图](https://ml-biomat.com/static/images/fibernet/homepage/porous-fiber-flow.webp)
 
 ![压缩接触改变电流路径](https://ml-biomat.com/static/images/fibernet/homepage/woven-contact-current.webp)
 
-压缩接触改变电流路径
+压缩接触改变电流路径[原始动图](https://ml-biomat.com/static/images/fibernet/homepage/woven-contact-current.webp)
 
 ![用强化学习选择桥梁支撑位置](https://ml-biomat.com/static/images/fibernet/homepage/reinforcement-bridge.webp)
 
-用强化学习选择桥梁支撑位置
+用强化学习选择桥梁支撑位置[原始动图](https://ml-biomat.com/static/images/fibernet/homepage/reinforcement-bridge.webp)
 
 ![扭转中依次承载的螺旋路径](https://ml-biomat.com/static/images/fibernet/homepage/helical-recruitment.webp)
 
-扭转中依次承载的螺旋路径
+扭转中依次承载的螺旋路径[原始动图](https://ml-biomat.com/static/images/fibernet/homepage/helical-recruitment.webp)
 
 ![断电后纤维网络的冷却](https://ml-biomat.com/static/images/fibernet/homepage/electrothermal-switch.webp)
 
-断电后纤维网络的冷却
+断电后纤维网络的冷却[原始动图](https://ml-biomat.com/static/images/fibernet/homepage/electrothermal-switch.webp)
 
 ![蛛网受小球撞击后的下陷与回弹](https://ml-biomat.com/static/images/fibernet/homepage/spiderweb-adhesion.gif)
 
-蛛网受小球撞击后的下陷与回弹
+蛛网受小球撞击后的下陷与回弹[原始动图](https://ml-biomat.com/static/images/fibernet/homepage/spiderweb-adhesion.gif)
 
 ## 安装 FiberNet
 

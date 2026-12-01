@@ -135,13 +135,20 @@
 (() => {
   const previews = [...document.querySelectorAll('source[data-demo-preview]')];
   if (!previews.length) return;
+  if (navigator.connection?.saveData) {
+    for (const preview of previews) {
+      const compact = preview.parentElement.querySelector('source[data-lite-src]');
+      compact.srcset = compact.dataset.liteSrc;
+      compact.media = 'all';
+    }
+  }
   if (!('IntersectionObserver' in window)) {
     previews.forEach(source => source.remove());
     return;
   }
   const pending = new Map(previews.map(source => [source.parentElement.querySelector('img'), source]));
   const nearby = new Set();
-  const loading = new Set();
+  const loading = new Map();
   const margin = Math.min(600, Math.round(innerHeight * 0.65));
 
   function schedule() {
@@ -155,12 +162,14 @@
       if (loading.size >= (visible ? 2 : 1)) break;
       const preview = pending.get(img);
       pending.delete(img);
-      loading.add(img);
+      const request = {preview, next: preview.nextElementSibling};
+      loading.set(img, request);
       img.fetchPriority = visible ? 'high' : 'auto';
       img.loading = 'eager';
       preview.remove();
       // Wait for picture selection to settle before decoding the new source.
       requestAnimationFrame(() => img.decode().catch(() => {}).finally(() => {
+        if (loading.get(img) !== request) return;
         loading.delete(img);
         nearby.delete(img);
         observer.unobserve(img);
@@ -172,7 +181,18 @@
   const observer = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) {
       if (isIntersecting) nearby.add(target);
-      else nearby.delete(target);
+      else {
+        nearby.delete(target);
+        const request = loading.get(target);
+        if (request && !target.complete) {
+          // The reader skipped this figure. Restore its poster and free the download slot.
+          loading.delete(target);
+          target.fetchPriority = 'auto';
+          target.loading = 'lazy';
+          request.next.before(request.preview);
+          pending.set(target, request.preview);
+        }
+      }
     }
     schedule();
   }, {rootMargin: margin + 'px 0px'});

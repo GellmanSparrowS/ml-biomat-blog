@@ -26,43 +26,43 @@ FiberScope 3.1.0 supports geometry configuration, structural inspection, traject
 
 ![Structural deformation](https://ml-biomat.com/static/images/fibernet/homepage/network-morph.webp)
 
-Structural deformation
+Structural deformation[Original animation](https://ml-biomat.com/static/images/fibernet/homepage/network-morph.webp)
 
 ![Tensile fracture of a woven network](https://ml-biomat.com/static/images/fibernet/homepage/woven-fracture.webp)
 
-Tensile fracture of a woven network
+Tensile fracture of a woven network[Original animation](https://ml-biomat.com/static/images/fibernet/homepage/woven-fracture.webp)
 
 ![From an orientation field to a 3D fiber bundle](https://ml-biomat.com/static/images/fibernet/homepage/orientation-to-bundle.webp)
 
-From an orientation field to a 3D fiber bundle
+From an orientation field to a 3D fiber bundle[Original animation](https://ml-biomat.com/static/images/fibernet/homepage/orientation-to-bundle.webp)
 
 ![From leaf veins to a graph neural network](https://ml-biomat.com/static/images/fibernet/homepage/leaf-venation-gnn.webp)
 
-From leaf veins to a graph neural network
+From leaf veins to a graph neural network[Original animation](https://ml-biomat.com/static/images/fibernet/homepage/leaf-venation-gnn.webp)
 
 ![Flow through a 3D fiber network](https://ml-biomat.com/static/images/fibernet/homepage/porous-fiber-flow.webp)
 
-Flow through a 3D fiber network
+Flow through a 3D fiber network[Original animation](https://ml-biomat.com/static/images/fibernet/homepage/porous-fiber-flow.webp)
 
 ![Current reroutes as compressed fibers touch](https://ml-biomat.com/static/images/fibernet/homepage/woven-contact-current.webp)
 
-Current reroutes as compressed fibers touch
+Current reroutes as compressed fibers touch[Original animation](https://ml-biomat.com/static/images/fibernet/homepage/woven-contact-current.webp)
 
 ![Learning where to brace a bridge](https://ml-biomat.com/static/images/fibernet/homepage/reinforcement-bridge.webp)
 
-Learning where to brace a bridge
+Learning where to brace a bridge[Original animation](https://ml-biomat.com/static/images/fibernet/homepage/reinforcement-bridge.webp)
 
 ![Helical load paths under twist](https://ml-biomat.com/static/images/fibernet/homepage/helical-recruitment.webp)
 
-Helical load paths under twist
+Helical load paths under twist[Original animation](https://ml-biomat.com/static/images/fibernet/homepage/helical-recruitment.webp)
 
 ![Cooling of a fiber network after switch-off](https://ml-biomat.com/static/images/fibernet/homepage/electrothermal-switch.webp)
 
-Cooling of a fiber network after switch-off
+Cooling of a fiber network after switch-off[Original animation](https://ml-biomat.com/static/images/fibernet/homepage/electrothermal-switch.webp)
 
 ![A spiderweb catches a sphere and rebounds](https://ml-biomat.com/static/images/fibernet/homepage/spiderweb-adhesion.gif)
 
-A spiderweb catches a sphere and rebounds
+A spiderweb catches a sphere and rebounds[Original animation](https://ml-biomat.com/static/images/fibernet/homepage/spiderweb-adhesion.gif)
 
 ## Install FiberNet
 
