@@ -18,7 +18,7 @@ My research focuses on the rational design of biomaterial systems and structures
 
 ## Professional Experience
 
-**Founder, Hangzhou Yunjie Technology Co., Ltd.**
+**Founder, Shanghai Yunjie Technology Co., Ltd.**
 
 | 2025 – 2026 | **Engineer**, Zhangjiang Institute, Fudan University *Department of Macromolecular Science · Biomacromolecules Group* Simulation and optimization of complex three-dimensional fibrous networks with manufacturing constraints |
 | --- | --- |
