@@ -59,7 +59,7 @@ My research focuses on the rational design of biomaterial systems and structures
 - **AI-Enhanced Design Engine**, Anta Sports · December 2023 – June 2024
 - **Mechanical Metamaterial Design for Sports Shoe Midsoles**, Anta Sports · December 2024 – June 2025
 - **Digital design software for integrated midsoles**, Anta Sports · September 2026 – September 2027
-- **AI-assisted hydrogel design** · 上海瑞凝生物科技有限公司 · November 2026 – Present
+- **AI-assisted hydrogel design** · Shanghai Reunion Biotechnology Co., Ltd. · November 2026 – Present
 
 ## Open Source
 

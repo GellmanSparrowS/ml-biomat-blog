@@ -110,7 +110,7 @@ Tensile simulation and deep reinforcement learning are combined for biomimetic t
 
    An industry collaboration on material and structural design.
 
-### 上海瑞凝生物科技有限公司
+### Shanghai Reunion Biotechnology Co., Ltd.
 
 1. Nov 2026 — Present
 
