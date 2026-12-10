@@ -53,6 +53,13 @@ My research focuses on the rational design of biomaterial systems and structures
 
 1. Lin J., Ren G., Zeng Y., … Ling S., **Yang Y.**, Huang C. *Shoe midsole for sports shoes and corresponding sports shoes.* Application no. 202521751713.1.
 2. Ling S., Gao W., **Yang Y.** *Method, device, and electronic equipment for generating weaving patterns.* Publication no. CN121637586A.
+3. Method and Software System for Designing Load-Bearing Network Structures Using Fracture Events for Verification
+4. Method and Software System for Network Structure Optimization Driven by Mechanical Percolation Identification
+5. Method for Superstructure Generation and Manufacturing Path Planning Based on Two-Dimensional Euclidean Isometry Groups
+
+## Software Copyright
+
+1. Intelligent Design and Mechanical Simulation System for Fiber Network Superstructures_V1.0
 
 ## Industry Collaborations
 
