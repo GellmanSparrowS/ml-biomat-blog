@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="应力—应变分析：弹性模量、强度与能量密度">
 <meta property="og:description" content="区分工程应力与真应力，识别曲线的不同变形阶段，并用 Python 计算弹性模量、强度和能量密度。通过参考几何与解析滞回环示意，明确面积定义、切线刚度与循环耗能的含义。">
 <meta property="og:type" content="article">
@@ -50,7 +50,7 @@
 
 <p><strong>应力 = 力 / 截面积。应变 = 长度变化量 / 原始长度。</strong></p>
 
-<img src="/static/images/article-guides/mech-stress-definitions-zh.svg" alt="明确应力与应变的参考几何" loading="lazy">
+<img src="/static/images/article-guides/mech-stress-definitions-zh.svg" alt="明确应力与应变的参考几何" loading="lazy" width="760" height="540" decoding="async">
 
 <p>工程应力和工程应变使用初始几何 A₀、L₀，真应力使用瞬时截面积 A。拟合曲线和提取性能之前，应先统一这些定义。</p>
 
@@ -58,7 +58,7 @@
 
 <table><tr><th>区域</th><th>发生什么</th><th>关键参数</th></tr><tr><td>弹性区</td><td>变形可逆</td><td>杨氏模量 E</td></tr><tr><td>屈服点</td><td>永久变形开始</td><td>屈服强度</td></tr><tr><td>塑性区</td><td>永久变形累积</td><td>加工硬化</td></tr><tr><td>极限点</td><td>最大应力</td><td>抗拉强度 UTS</td></tr><tr><td>断裂点</td><td>材料破坏</td><td>断裂伸长率</td></tr></table>
 
-<img src="/static/images/posts/stress-strain-curves/curve-zh.webp" alt="应力-应变曲线示意图：标注趾区、弹性区、屈服点、塑性/加工硬化区、抗拉强度与断裂点" loading="lazy" data-full-src="/static/images/posts/stress-strain-curves/curve-zh.webp?v=dcd4d42f61ec" data-image-delivery="original" width="1034" height="711" decoding="async">
+<img src="/static/images/posts/stress-strain-curves/curve-zh.webp?v=dcd4d42f61ec" alt="应力-应变曲线示意图：标注趾区、弹性区、屈服点、塑性/加工硬化区、抗拉强度与断裂点" loading="lazy" data-full-src="/static/images/posts/stress-strain-curves/curve-zh.webp?v=dcd4d42f61ec" data-image-delivery="original" width="1034" height="711" decoding="async">
 
 <table><tr><th>材料</th><th>杨氏模量 (MPa)</th><th>抗拉强度 (MPa)</th><th>断裂伸长率 (%)</th></tr><tr><td>低碳钢</td><td>~200,000</td><td>~400</td><td>~25</td></tr><tr><td>皮质骨</td><td>~17,000</td><td>~120</td><td>~2</td></tr><tr><td>丝素蛋白纤维</td><td>~8,000</td><td>~500</td><td>~20</td></tr><tr><td>胶原肌腱</td><td>~1,200</td><td>~100</td><td>~10</td></tr><tr><td>橡胶</td><td>~1.5</td><td>~20</td><td>~500</td></tr></table>
 
@@ -80,7 +80,7 @@ def compute_properties(strain, stress):
 
 <p>软生物材料与金属行为不同：没有明显屈服点（用0.2%偏移法）、应变率依赖（报告速率）、含水量影响巨大（始终在水合态下测试）、J形曲线常见（趾区+线性区）、滞回是能量耗散而非塑性。</p>
 
-<img src="/static/images/article-guides/mech-stress-hysteresis-zh.svg" alt="滞回耗能对应闭环面积" loading="lazy">
+<img src="/static/images/article-guides/mech-stress-hysteresis-zh.svg" alt="滞回耗能对应闭环面积" loading="lazy" width="760" height="540" decoding="async">
 
 <p>教学滞回环取 σ<em>加载 = 2e + e²、σ</em>卸载 = e + 2e²，其中 e = ε/εmax。归一化闭环面积为 1/6，换算为有量纲能量密度还需应力与应变标度。这里解释的是循环耗能。</p>
 
@@ -110,6 +110,6 @@ def compute_properties(strain, stress):
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

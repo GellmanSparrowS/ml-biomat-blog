@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="Pandas for Materials Data Processing">
 <meta property="og:description" content="Organize experimental records with DataFrames, clean missing or inconsistent values, and summarize repeated measurements by condition. Merge related tables by sample identity and export results while retaining the labels needed for later analysis.">
 <meta property="og:type" content="article">
@@ -82,7 +82,7 @@ for col in [&quot;modulus&quot;, &quot;diameter&quot;]:
 
 <h3 id="group-statistics">Group Statistics</h3>
 
-<img src="/static/images/article-guides/comp-guide-groupby-en.svg" alt="Grouping the four teaching measurements by condition gives means of 3 GPa for A and 7 GPa for B, with two samples in each group" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-groupby-en.svg" alt="Grouping the four teaching measurements by condition gives means of 3 GPa for A and 7 GPa for B, with two samples in each group" loading="lazy" width="760" height="460" decoding="async">
 
 <p>Grouping the four teaching measurements by condition gives means of 3 GPa for A and 7 GPa for B, with two samples in each group. Keeping the sample count beside the mean helps readers interpret each summary.</p>
 
@@ -128,7 +128,7 @@ with pd.ExcelWriter(&quot;results.xlsx&quot;) as writer:
 </ul>
 <h2 id="advanced-data-operations">Advanced Data Operations</h2>
 
-<img src="/static/images/article-guides/comp-guide-merge-en.svg" alt="An inner join on sample ID connects the mechanics and morphology tables" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-merge-en.svg" alt="An inner join on sample ID connects the mechanics and morphology tables" loading="lazy" width="760" height="460" decoding="async">
 
 <p>An inner join on sample ID connects the mechanics and morphology tables. Only A2 appears in both teaching tables, so the resulting row contains its modulus of 3 GPa and diameter of 50 nm.</p>
 
@@ -160,6 +160,6 @@ df[&quot;normalized_modulus&quot;] = df.groupby(&quot;treatment&quot;)[&quot;mod
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="Back to top" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

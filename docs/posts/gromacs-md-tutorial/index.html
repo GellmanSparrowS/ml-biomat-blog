@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="GROMACS MD Tutorial: Structure Prep to Trajectory Analysis">
 <meta property="og:description" content="Build a lysozyme-in-water simulation from coordinates and topology through minimization, equilibration and production. Track the files exchanged by grompp and mdrun, then distinguish what RMSD, RMSF, radius of gyration and hydrogen-bond analysis measure.">
 <meta property="og:type" content="article">
@@ -85,7 +85,7 @@ conda install -c conda-forge -c bioconda gromacs=&quot;2024.*=*cuda*&quot;
 
 <table><tr><th>Step</th><th>Command</th><th>Purpose</th><th>Typical Time</th></tr><tr><td>1. Structure</td><td>wget PDB</td><td>Acquire initial coordinates</td><td>manual</td></tr><tr><td>2. Topology</td><td>gmx pdb2gmx</td><td>Generate topology and force field</td><td>< 1 s</td></tr><tr><td>3. Box</td><td>gmx editconf</td><td>Define simulation box</td><td>< 1 s</td></tr><tr><td>4. Solvate</td><td>gmx solvate</td><td>Fill with water molecules</td><td>seconds</td></tr><tr><td>5. Ions</td><td>gmx genion</td><td>Neutralize system charge</td><td>seconds</td></tr><tr><td>6. EM</td><td>gmx grompp + mdrun</td><td>Eliminate atomic clashes</td><td>minutes</td></tr><tr><td>7. NVT</td><td>gmx grompp + mdrun</td><td>Stabilize temperature</td><td>hours</td></tr><tr><td>8. NPT</td><td>gmx grompp + mdrun</td><td>Stabilize pressure/density</td><td>hours</td></tr><tr><td>9. Production</td><td>gmx grompp + mdrun</td><td>Collect trajectory data</td><td>hours-days</td></tr><tr><td>10. Analysis</td><td>gmx rms/rmsf/...</td><td>Extract observables</td><td>minutes</td></tr></table>
 
-<img src="/static/images/article-guides/mech-gromacs-files-en.svg" alt="What grompp and mdrun exchange" loading="lazy">
+<img src="/static/images/article-guides/mech-gromacs-files-en.svg" alt="What grompp and mdrun exchange" loading="lazy" width="760" height="540" decoding="async">
 
 <p>grompp combines coordinates, topology and run settings into a .tpr input; mdrun uses that input to produce the trajectory, energy record, log and checkpoint. File provenance should follow each minimization, equilibration and production stage.</p>
 
@@ -293,7 +293,7 @@ gmx hbond -s md.tpr -f md.xtc -num hbond_num.xvg
 gmx hbond -s md.tpr -f md.xtc -num hbond_all.xvg
 </code></pre>
 
-<img src="/static/images/article-guides/mech-trajectory-observables-en.svg" alt="Three different questions for a trajectory" loading="lazy">
+<img src="/static/images/article-guides/mech-trajectory-observables-en.svg" alt="Three different questions for a trajectory" loading="lazy" width="760" height="540" decoding="async">
 
 <p>RMSD compares each aligned frame with a reference; RMSF measures time fluctuations around each selected atom’s mean position; Rg measures mass-weighted spread around the center of mass. The constructed configurations make these different definitions visible.</p>
 
@@ -394,6 +394,6 @@ plt.savefig(&#x27;analysis_summary.png&#x27;, dpi=150)
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="Back to top" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="Pandas实验数据处理实战：从原始数据到统计分析">
 <meta property="og:description" content="用 DataFrame 整理实验记录，处理缺失值、列名与异常数据，再按实验条件汇总重复测量。结合样品编号合并、数据透视和结果导出，保留样品与测量之间的对应关系，方便继续绘图和建模。">
 <meta property="og:type" content="article">
@@ -76,7 +76,7 @@ for col in [&quot;modulus_GPa&quot;]:
 
 <h2 id="三-分组统计-多条件实验的核心分析">三、分组统计：多条件实验的核心分析</h2>
 
-<img src="/static/images/article-guides/comp-guide-groupby-zh.svg" alt="将四条教学测量按条件分组，A 组均值为 3 GPa，B 组为 7 GPa，各有两个样本" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-groupby-zh.svg" alt="将四条教学测量按条件分组，A 组均值为 3 GPa，B 组为 7 GPa，各有两个样本" loading="lazy" width="760" height="460" decoding="async">
 
 <p>将四条教学测量按条件分组，A 组均值为 3 GPa，B 组为 7 GPa，各有两个样本。把样本数与均值一起保留，可以让汇总结果更容易解释。</p>
 
@@ -92,7 +92,7 @@ summary = df.groupby(&quot;treatment&quot;).agg({
 
 <h2 id="四-数据合并与导出">四、数据合并与导出</h2>
 
-<img src="/static/images/article-guides/comp-guide-merge-zh.svg" alt="按样品编号进行内连接，把力学表和形貌表对应起来" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-merge-zh.svg" alt="按样品编号进行内连接，把力学表和形貌表对应起来" loading="lazy" width="760" height="460" decoding="async">
 
 <p>按样品编号进行内连接，把力学表和形貌表对应起来。两张教学表只有 A2 共同出现，合并后得到它的模量 3 GPa 与直径 50 nm。</p>
 
@@ -165,6 +165,6 @@ df_smooth = df[&quot;stress&quot;].rolling(window=10).mean()  # 滑动平均
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

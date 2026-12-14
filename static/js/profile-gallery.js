@@ -71,30 +71,26 @@
     index = (step + links.length) % links.length;
     const link = links[index], thumbnail = link.querySelector('img');
     const ticket = ++version;
-    if (pending) pending.removeAttribute('src');
+    if (pending) pending();
     stage.scrollTo(0, 0);
     stage.setAttribute('aria-busy', 'true');
     error.hidden = true;
     image.alt = link.dataset.caption || '';
-    const preview = thumbnail && thumbnail.complete && thumbnail.naturalWidth ? thumbnail.currentSrc : '';
+    const preview = thumbnail && thumbnail.complete && thumbnail.naturalWidth ? thumbnail.currentSrc : thumbnail?.dataset.previewSrc;
+    image.onerror = () => { if (ticket === version) image.hidden = true; };
     if (preview) { image.src = preview; image.hidden = false; }
     else { image.removeAttribute('src'); image.hidden = true; }
     // Retain a cached preview while decoding the requested original in the background.
     const full = thumbnail && thumbnail.dataset.fullSrc || link.href;
-    const original = new Image();
-    pending = original; original.decoding = 'async';
-    original.onload = async () => {
-      try { if (original.decode) await original.decode(); } catch (_) {}
+    pending = window.loadSiteOriginal(full, high => {
       if (ticket !== version || !dialog.open) return;
-      image.src = full; image.hidden = false; error.hidden = true;
+      image.src = high.src; image.hidden = false; error.hidden = true;
       stage.removeAttribute('aria-busy'); pending = null;
-    };
-    original.onerror = () => {
+    }, () => {
       if (ticket !== version || !dialog.open) return;
-      image.hidden = !preview; error.hidden = !!preview;
+      error.hidden = !!preview && !image.hidden;
       stage.removeAttribute('aria-busy'); pending = null;
-    };
-    original.src = full;
+    });
     caption.textContent = image.alt;
     count.textContent = (index + 1) + ' / ' + links.length;
     controls.hidden = links.length < 2;
@@ -140,7 +136,7 @@
     if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
   });
   dialog.addEventListener('close', () => {
-    version++; if (pending) pending.removeAttribute('src'); pending = null;
+    version++; if (pending) pending(); pending = null;
     image.removeAttribute('src'); image.hidden = true; stage.removeAttribute('aria-busy');
     document.body.style.overflow = overflow;
     if (opener) opener.focus({preventScroll:true});

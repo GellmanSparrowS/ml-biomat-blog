@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="SEM Fiber Analysis: Diameter and Orientation">
 <meta property="og:description" content="Turn fiber micrographs into calibrated measurements with preprocessing, thresholding, mask cleanup and skeleton analysis. Synthetic geometry explains local diameter and orientation extraction, while Python examples support repeatable batch processing.">
 <meta property="og:type" content="article">
@@ -103,7 +103,7 @@ closed = morphology.binary_closing(cleaned, selem)
 skeleton = morphology.skeletonize(closed)
 </code></pre>
 
-<img src="/static/images/article-guides/mech-sem-masks-en.svg" alt="One geometry, three image representations" loading="lazy">
+<img src="/static/images/article-guides/mech-sem-masks-en.svg" alt="One geometry, three image representations" loading="lazy" width="760" height="540" decoding="async">
 
 <p>The same synthetic fiber geometry is shown as an intensity image, a foreground mask and a centerline overlay. Threshold selection changes the mask; skeletonization supplies the locations where a local distance-transform width can be sampled.</p>
 
@@ -141,13 +141,13 @@ radius_nm = distance_transform_edt(closed, sampling=scale_nm_per_px)
 local_width_nm = 2 * radius_nm[skeleton]
 </code></pre>
 
-<img src="/static/images/article-guides/mech-sem-width-en.svg" alt="Convert pixels into a local fiber width" loading="lazy">
+<img src="/static/images/article-guides/mech-sem-width-en.svg" alt="Convert pixels into a local fiber width" loading="lazy" width="760" height="540" decoding="async">
 
 <p>For an isolated straight strip, the local width is d = 2rpxs, with rpx the distance from a skeleton point to the nearest background and s the physical length per pixel. Crossings, branches and edge-truncated objects require separate review.</p>
 
 <h3 id="step-5-orientation-analysis">Step 5: Orientation Analysis</h3>
 
-<img src="/static/images/posts/sem-image-analysis/orientation-en.webp" alt="Polar histogram of fiber orientation with a dominant alignment near 90 degrees" loading="lazy" data-full-src="/static/images/posts/sem-image-analysis/orientation-en.webp?v=9a0cd9ada2bd" data-image-delivery="original" width="912" height="727" decoding="async">
+<img src="/static/images/posts/sem-image-analysis/orientation-en.webp?v=9a0cd9ada2bd" alt="Polar histogram of fiber orientation with a dominant alignment near 90 degrees" loading="lazy" data-full-src="/static/images/posts/sem-image-analysis/orientation-en.webp?v=9a0cd9ada2bd" data-image-delivery="original" width="912" height="727" decoding="async">
 
 <pre><code class="language-python">
 from skimage.transform import radon
@@ -213,6 +213,6 @@ def batch_analyze_sem(image_dir, scale_nm_per_px=10.0):
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="Back to top" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

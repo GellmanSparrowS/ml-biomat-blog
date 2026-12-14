@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="生物材料多尺度模拟：模型选择与参数传递">
 <meta property="og:description" content="根据生物材料研究问题选择分子、介观与连续介质模型。沿构象统计和有效刚度的传递关系，结合代表性体积平均与 Python 示例，理解尺度之间如何交换参数、单位和适用条件。">
 <meta property="og:type" content="article">
@@ -109,7 +109,7 @@ for rate in strain_rates:
 </ul>
 <p>关键问题：从分子模拟中得到的刚度如何映射到 FEA 的材料卡片？</p>
 
-<img src="/static/images/article-guides/mech-multiscale-transfer-zh.svg" alt="跨尺度传递的是物理量" loading="lazy">
+<img src="/static/images/article-guides/mech-multiscale-transfer-zh.svg" alt="跨尺度传递的是物理量" loading="lazy" width="760" height="540" decoding="async">
 
 <p>分子模型可向介观链或网络模型提供构象统计，介观模型再向连续介质模型提供有效响应。每次传递都应保留参数单位、状态点和标定范围。</p>
 
@@ -138,7 +138,7 @@ def md_to_fea_pipeline(md_trajectory, fe_mesh_path):
     return fea_params
 </code></pre>
 
-<img src="/static/images/article-guides/mech-multiscale-rve-zh.svg" alt="从代表性体积得到有效刚度" loading="lazy">
+<img src="/static/images/article-guides/mech-multiscale-rve-zh.svg" alt="从代表性体积得到有效刚度" loading="lazy" width="760" height="540" decoding="async">
 
 <p>在侧面自由的小应变单轴加载下，对代表性体积的局部轴向应力求体积平均可得到宏观应力。Eeff = ⟨σxx⟩/εxx 描述这一加载条件；各向异性和不同约束需采用相应的刚度分量。</p>
 
@@ -190,6 +190,6 @@ def md_to_fea_pipeline(md_trajectory, fe_mesh_path):
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="数据、特征与机器学习任务">
 <meta property="og:description" content="清晨的共享单车站点还很安静，调度员却已经要决定今天怎样安排运输和维护。如果等到所有租借都结束，再把当天的总次数算出来，得到的是一份日报；如果在一天开始前估计当天的需求，得…">
 <meta property="og:type" content="website">
@@ -47,7 +47,7 @@
 </section>
 <section id="M01-time"><h2>把信息出现的时间画出来</h2>
 <p>判断一个特征能否使用，最直接的办法是沿时间线摆放它。星期和节假日来自日历，提前就能知道；七天前的租借次数来自已结束的一天，也已经知道；全天实测天气和当天注册用户的租借总数，则在一天结束以后才完整。历史文件把它们并排存放，只是为了便于整理，不表示这些信息在预测时同时可用。下图用“作出预测”这条竖线把可用信息与未来结果分开，读图时先看时间位置，再看字段名称。</p>
-<figure class="science-figure" id="M01-F3"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/2d7f379efe6ee31de8e5ea50.svg" data-full-src="/static/tutorials/machine-learning/figures/2d7f379efe6ee31de8e5ea50.svg?v=2d7f379efe6e" alt="按本章日初预测任务绘制的信息可用时间示意。绿色为预测前可知字段，红色为当日结束后才完整的字段。位置表达工作流程中的先后，不是对各列相关性的评分。" loading="lazy" decoding="async" width="828" height="324" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 1</span>按本章日初预测任务绘制的信息可用时间示意。绿色为预测前可知字段，红色为当日结束后才完整的字段。位置表达工作流程中的先后，不是对各列相关性的评分。</figcaption></figure>
+<figure class="science-figure" id="M01-F3"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/2d7f379efe6ee31de8e5ea50.svg?v=2d7f379efe6e" data-full-src="/static/tutorials/machine-learning/figures/2d7f379efe6ee31de8e5ea50.svg?v=2d7f379efe6e" alt="按本章日初预测任务绘制的信息可用时间示意。绿色为预测前可知字段，红色为当日结束后才完整的字段。位置表达工作流程中的先后，不是对各列相关性的评分。" loading="lazy" decoding="async" width="828" height="324" data-image-delivery="original" fetchpriority="high"></div><figcaption><span class="figure-counter">图 1</span>按本章日初预测任务绘制的信息可用时间示意。绿色为预测前可知字段，红色为当日结束后才完整的字段。位置表达工作流程中的先后，不是对各列相关性的评分。</figcaption></figure>
 <p>尤其值得检查的是 <code>casual</code> 与 <code>registered</code>。它们相加恰好得到 <code>cnt</code>，因此把两列作为特征，程序无需学习天气或出行规律，就能通过加法还原答案。这样的计算在核对日终报表时非常有用，在日初预测时却用到了未来。目标泄漏不是某种神秘的软件故障，而是答案或者答案的近亲，沿数据处理流程提前进入了输入。寻找泄漏时，问“这列与答案相关吗”还不够，还要问“在真正作决定的那一刻，这列已经生成了吗”。</p>
 <p>同样的时间问题也会出现在更隐蔽的转换里。假如先用两年的所有数据计算平均租借次数，再假装站在第一年末预测第二年，未来的信息已经进入那个平均值。填补缺失值、标准化、筛选特征和选择阈值都有类似风险。正确的顺序是先确定训练窗口，再在这个窗口内估计所需的统计量，最后把确定下来的规则应用到后面的日期。这个原则可以从一个平均数开始理解，不必等到复杂模型出现才讨论。</p>
 <p>我们还要区分“一次预测未来183天”与“连续183天，每天预测下一天”。本章采用第二种工作方式：每到新的一天，就可以使用此前已经观察到的真实租借次数，所以测试窗口中的第八天可以使用测试窗口第一天的记录作为上周同日值。这样做符合逐日预测的信息顺序。如果任务改成在七月初一次性预测半年，就不能继续取用半年中后来才出现的实际记录；需要递推预测或为不同预测跨度设计模型。</p>
@@ -60,13 +60,13 @@
 </section>
 <section id="M01-look"><h2>让每一幅图回答一个具体问题</h2>
 <p>图像最有用的时候，是我们带着一个问题去看它。时间曲线回答“需求是否随季节与年份改变”；温度散点图回答“相近温度下的需求是否仍然分散”；按星期分组的柱图回答“星期结构在两个年份之间是否保持相似”。把三个视角放在同一张图版中，读者就能追问：一个模型如果只知道星期，是否遗漏了系统规模增长？如果只知道温度，又是否遗漏了降雨、节假日和用户组成？这些问题会指引特征设计，远比堆积几十张没有解释的相关性热图有效。</p>
-<figure class="science-figure" id="M01-F1"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/9f0a3f7350a42d137186867f.svg" data-full-src="/static/tutorials/machine-learning/figures/9f0a3f7350a42d137186867f.svg?v=9f0a3f7350a4" alt="731个真实日级观测的三个视角。上图按时间显示租借次数，虚线为训练/测试分界；左下按年份着色，温度保留数据集的归一化尺度；右下比较星期均值。数据：H. Fanaee-T，UCI Bike Sharing，CC BY 4.0；本图由随章代码计算。" loading="lazy" decoding="async" width="828" height="504" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 2</span>731个真实日级观测的三个视角。上图按时间显示租借次数，虚线为训练/测试分界；左下按年份着色，温度保留数据集的归一化尺度；右下比较星期均值。数据：H. Fanaee-T，UCI Bike Sharing，CC BY 4.0；本图由随章代码计算。</figcaption></figure>
+<figure class="science-figure" id="M01-F1"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/9f0a3f7350a42d137186867f.svg?v=9f0a3f7350a4" data-full-src="/static/tutorials/machine-learning/figures/9f0a3f7350a42d137186867f.svg?v=9f0a3f7350a4" alt="731个真实日级观测的三个视角。上图按时间显示租借次数，虚线为训练/测试分界；左下按年份着色，温度保留数据集的归一化尺度；右下比较星期均值。数据：H. Fanaee-T，UCI Bike Sharing，CC BY 4.0；本图由随章代码计算。" loading="lazy" decoding="async" width="828" height="504" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 2</span>731个真实日级观测的三个视角。上图按时间显示租借次数，虚线为训练/测试分界；左下按年份着色，温度保留数据集的归一化尺度；右下比较星期均值。数据：H. Fanaee-T，UCI Bike Sharing，CC BY 4.0；本图由随章代码计算。</figcaption></figure>
 <p>散点图里同样温度对应的租借次数有明显差别，这说明温度并没有唯一决定需求。颜色把年份区分开以后，还能看到两个时间段的整体位置变化。这样的观察提示我们继续比较不同群体和时期，但它本身不告诉我们“升温会让租借增加多少”。温度、季节、白昼长度和出行活动可能同时变化。描述模式、预测结果与改变一个因素造成的因果效应，是三种不同的任务；后面的因果章节会专门说明怎样为第三种任务设计对照。</p>
 <p>画图时还要注意平均值隐藏了什么。星期均值会把许多个星期一压成一个数，其中可能同时包含晴天、雨天和特殊活动日。一个柱子很平稳，不代表每天都平稳。需要评估运作风险时，应当同时查看个体观测或误差分布。我们先把原始点保留下来，再用均值概括，这样读者既能看到规律，也能看到围绕规律的变化范围。对于类别特征则应明确类别含义，不把任意编码画成有连续物理距离的坐标。</p>
 </section>
 <section id="M01-learning"><h2>从经验改进规则，究竟在学什么</h2>
 <p>1959年，Arthur Samuel 在关于西洋跳棋的论文中研究程序如何通过经验改善下棋表现。棋局数量太多，逐个手写“在这个局面走这一步”并不现实；可以计算局面的特征，用评价规则选择行动，再利用后续经验调整判断。把这个问题放回今天的预测任务，就能看到一个共同结构：先规定要完成的任务，再把可观察的对象变成表示，最后用经验改进一条可以重复执行的规则。这里的“经验”必须经过测量和记录，程序并不会自动知道哪一列才是我们关心的结果。</p>
-<figure class="science-figure" id="M01-F4"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/56eedef3b8635becc226505d.svg" data-full-src="/static/tutorials/machine-learning/figures/56eedef3b8635becc226505d.svg?v=56eedef3b863" alt="从历史问题到当前任务的原创机制示意：棋局特征帮助评价行动，日历与历史计数帮助预测需求；后续结果使规则有机会被检验和改进。左图是教学棋盘，不复原某一局历史对弈。" loading="lazy" decoding="async" width="980" height="330" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 3</span>从历史问题到当前任务的原创机制示意：棋局特征帮助评价行动，日历与历史计数帮助预测需求；后续结果使规则有机会被检验和改进。左图是教学棋盘，不复原某一局历史对弈。</figcaption></figure>
+<figure class="science-figure" id="M01-F4"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/56eedef3b8635becc226505d.svg?v=56eedef3b863" data-full-src="/static/tutorials/machine-learning/figures/56eedef3b8635becc226505d.svg?v=56eedef3b863" alt="从历史问题到当前任务的原创机制示意：棋局特征帮助评价行动，日历与历史计数帮助预测需求；后续结果使规则有机会被检验和改进。左图是教学棋盘，不复原某一局历史对弈。" loading="lazy" decoding="async" width="980" height="330" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 3</span>从历史问题到当前任务的原创机制示意：棋局特征帮助评价行动，日历与历史计数帮助预测需求；后续结果使规则有机会被检验和改进。左图是教学棋盘，不复原某一局历史对弈。</figcaption></figure>
 <p>有历史输入和对应结果时，我们可以做监督学习。自行车需求预测的输出是一个数量，属于回归；如果把问题改成“明天是否超过某个需求阈值”，输出变成类别，属于分类。两种任务可以来自同一张表，但损失函数、指标和行动含义会改变。如果手头只有对象描述，希望按相似性寻找群组或压缩表示，就进入无监督学习。群组不是自动产生的真理，它依赖所选特征、距离和建模假设，需要结合任务检查是否有用。</p>
 <p>强化学习还增加了行动与后续环境的联系。调度车辆会改变站点可用性，进而影响未来能够完成的租借；一个行动今天有成本，明天可能有收益。这时不仅要预测，还要学习怎样行动，使一段时间内的回报更好。本章的三条需求基线没有主动改变环境，因此是预测实验，并不是强化学习实验。任务名称应由数据与反馈的结构决定，而不能只看应用发生在交通、医疗还是游戏中。</p>
 <p>无论哪种学习方式，都需要一个可比较的起点。对于回归，“始终预测历史平均值”就是一种基线；对于分类，“始终预测训练集中最常见的类别”也是一种基线。基线把我们在使用复杂方法之前已经知道的规律显式写出来。如果一个新模型没有超过合适的基线，我们就可以检查输入是否真的带来新信息、优化是否有效、评估是否符合用途，而不必仅凭算法名字判断它应该更强。</p>
@@ -202,7 +202,7 @@
 <span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
     <span class="n">main</span><span class="p">()</span>
 </code></pre></div>
-<figure class="science-figure" id="M01-F2"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/97f2d61ff32f4f0b38c5495a.svg" data-full-src="/static/tutorials/machine-learning/figures/97f2d61ff32f4f0b38c5495a.svg?v=97f2d61ff32f" alt="后183天逐日向前预测的观测、预测和平均绝对误差。前两条规则只在前548天估计；上周同日使用预测前七天已知的实际记录。误差单位为租借次数/日；数据：H. Fanaee-T，UCI Bike Sharing，CC BY 4.0。" loading="lazy" decoding="async" width="828" height="533" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 4</span>后183天逐日向前预测的观测、预测和平均绝对误差。前两条规则只在前548天估计；上周同日使用预测前七天已知的实际记录。误差单位为租借次数/日；数据：H. Fanaee-T，UCI Bike Sharing，CC BY 4.0。</figcaption></figure>
+<figure class="science-figure" id="M01-F2"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/97f2d61ff32f4f0b38c5495a.svg?v=97f2d61ff32f" data-full-src="/static/tutorials/machine-learning/figures/97f2d61ff32f4f0b38c5495a.svg?v=97f2d61ff32f" alt="后183天逐日向前预测的观测、预测和平均绝对误差。前两条规则只在前548天估计；上周同日使用预测前七天已知的实际记录。误差单位为租借次数/日；数据：H. Fanaee-T，UCI Bike Sharing，CC BY 4.0。" loading="lazy" decoding="async" width="828" height="533" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 4</span>后183天逐日向前预测的观测、预测和平均绝对误差。前两条规则只在前548天估计；上周同日使用预测前七天已知的实际记录。误差单位为租借次数/日；数据：H. Fanaee-T，UCI Bike Sharing，CC BY 4.0。</figcaption></figure>
 <p>在这次183天的测试中，训练均值的平均绝对误差为2455.4次/日，星期均值为2453.2次/日，上周同日为1128.5次/日。前两个数很接近，说明仅仅知道星期，并没有解决这段测试期与较早训练期之间的水平差异；使用近期观测则帮助规则追随变化。时间曲线同时说明，上周同日并不会预知当周突然发生的需求变化。我们因此得到两个具体的后续问题：怎样加入预测时可获得的天气预报，以及怎样在保留近期变化的同时减少单日噪声。</p>
 </section>
 <section id="M01-action"><h2>把预测误差接到行动成本</h2>
@@ -224,6 +224,6 @@
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/course-plot-loader.js?v=4db5d3b5803b" defer data-lab="M01-lab" data-libraries="" data-script="/static/tutorials/machine-learning/m01.js?v=506e571e89c8"></script><script src="/static/js/biomaterials-courses.js?v=2827fc46fbdb" defer></script><script src="/static/js/python-scientific.js?v=70f7ca084a7f" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

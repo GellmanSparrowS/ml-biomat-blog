@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="SEM纤维图像分析：分割、直径与取向测量">
 <meta property="og:description" content="通过预处理、阈值分割、掩膜清理和骨架分析，将纤维显微图像转化为经过标尺校准的测量结果。构造几何解释局部直径和取向提取，Python 示例支持重复执行与批量处理。">
 <meta property="og:type" content="article">
@@ -84,7 +84,7 @@ closed = morphology.binary_closing(cleaned, morphology.disk(2))
 skeleton = morphology.skeletonize(closed)  # 用于取向分析
 </code></pre>
 
-<img src="/static/images/article-guides/mech-sem-masks-zh.svg" alt="同一几何的三种图像表示" loading="lazy">
+<img src="/static/images/article-guides/mech-sem-masks-zh.svg" alt="同一几何的三种图像表示" loading="lazy" width="760" height="540" decoding="async">
 
 <p>同一构造纤维几何分别显示为灰度图、前景掩膜和中心线叠加图。阈值选择决定掩膜，骨架则提供采样局部距离变换宽度的位置。</p>
 
@@ -115,13 +115,13 @@ radius_nm = distance_transform_edt(closed, sampling=scale_nm_per_px)
 local_width_nm = 2 * radius_nm[skeleton]
 </code></pre>
 
-<img src="/static/images/article-guides/mech-sem-width-zh.svg" alt="把像素距离转换为局部纤维宽度" loading="lazy">
+<img src="/static/images/article-guides/mech-sem-width-zh.svg" alt="把像素距离转换为局部纤维宽度" loading="lazy" width="760" height="540" decoding="async">
 
 <p>对孤立直条带，局部宽度为 d = 2rpxs，其中 rpx 是骨架点到最近背景的像素距离，s 是每像素对应的物理长度。交叉、分叉和被图像边缘截断的对象需单独检查。</p>
 
 <h3 id="第五步-取向分析">第五步：取向分析</h3>
 
-<img src="/static/images/posts/sem-image-analysis/orientation-zh.webp" alt="纤维取向分布的极坐标直方图，优势取向约 90 度" loading="lazy" data-full-src="/static/images/posts/sem-image-analysis/orientation-zh.webp?v=2578a93542b1" data-image-delivery="original" width="798" height="727" decoding="async">
+<img src="/static/images/posts/sem-image-analysis/orientation-zh.webp?v=2578a93542b1" alt="纤维取向分布的极坐标直方图，优势取向约 90 度" loading="lazy" data-full-src="/static/images/posts/sem-image-analysis/orientation-zh.webp?v=2578a93542b1" data-image-delivery="original" width="798" height="727" decoding="async">
 
 <pre><code class="language-python">
 from skimage.transform import radon
@@ -175,6 +175,6 @@ def batch_analyze_sem(image_dir, scale_nm_per_px=10.0):
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

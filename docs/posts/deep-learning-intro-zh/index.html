@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="深度学习基础：神经网络、反向传播与模型训练">
 <meta property="og:description" content="从神经元的加权求和与激活函数出发，逐步理解前向传播、损失函数、反向传播和梯度更新。再联系卷积、序列与注意力模型，讨论正则化、迁移学习及小样本研究中的选用方法。">
 <meta property="og:type" content="article">
@@ -61,7 +61,7 @@
 
 <h3 id="二-神经网络的基本构件-神经元-层与激活函数">二、神经网络的基本构件——神经元、层与激活函数</h3>
 
-<img src="/static/images/article-guides/comp-guide-neuron-zh.svg" alt="一个神经元先将输入乘以权重，加上偏置，再通过激活函数" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-neuron-zh.svg" alt="一个神经元先将输入乘以权重，加上偏置，再通过激活函数" loading="lazy" width="760" height="460" decoding="async">
 
 <p>一个神经元先将输入乘以权重，加上偏置，再通过激活函数。这个数值示例得到 z = 0.2、ReLU(z) = 0.2，可以逐项核对每一步运算。</p>
 
@@ -149,7 +149,7 @@ plt.tight_layout(); plt.show()
 
 <h3 id="四-反向传播与梯度下降-网络如何从错误中学习">四、反向传播与梯度下降——网络如何从错误中学习</h3>
 
-<img src="/static/images/article-guides/comp-guide-gradient-step-zh.svg" alt="这个单参数教学模型展示误差如何产生梯度并更新权重" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-gradient-step-zh.svg" alt="这个单参数教学模型展示误差如何产生梯度并更新权重" loading="lazy" width="760" height="460" decoding="async">
 
 <p>这个单参数教学模型展示误差如何产生梯度并更新权重。学习率取 0.1 时，w 从 0.25 变为 0.35，平方误差损失由 0.125 降至 0.045。</p>
 
@@ -515,6 +515,6 @@ print(f&quot;Trainable / Total params: {trainable:,} / {total:,}&quot;)
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

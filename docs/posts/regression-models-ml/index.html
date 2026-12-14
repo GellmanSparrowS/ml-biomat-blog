@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="Common Regression Models in Machine Learning">
 <meta property="og:description" content="Compare linear regression, regularization, kernel methods, tree ensembles, and boosting through their assumptions and fitting behavior. Use residuals, cross-validation, and suitable error metrics to select a model for numerical prediction.">
 <meta property="og:type" content="article">
@@ -143,7 +143,7 @@ plt.show()
 <h2 id="regularization-and-nonlinear-models">Regularization and Nonlinear Models</h2>
 <h3 id="3-ridge-and-lasso-the-art-of-regularization">3. Ridge and Lasso — The Art of Regularization</h3>
 
-<img src="/static/images/article-guides/comp-guide-regularization-en.svg" alt="These unit-radius constraint regions show the geometry behind L1 and L2 regularization" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-regularization-en.svg" alt="These unit-radius constraint regions show the geometry behind L1 and L2 regularization" loading="lazy" width="760" height="500" decoding="async">
 
 <p>These unit-radius constraint regions show the geometry behind L1 and L2 regularization. L1 has corners on the coordinate axes, which helps explain why its solutions can contain exactly zero coefficients.</p>
 
@@ -207,7 +207,7 @@ evaluate(&quot;Ridge (CV-tuned alpha)&quot;, y_test, ridge_cv.predict(X_test_sc)
 
 <h3 id="4-polynomial-regression-and-feature-engineering-breaking-the-linear-constraint">4. Polynomial Regression and Feature Engineering — Breaking the Linear Constraint</h3>
 
-<img src="/static/images/posts/regression-models-ml/poly-en.webp" alt="Polynomial regression fit on synthetic data: degree-1 line underfits while degree-3 captures the nonlinear trend" loading="lazy" data-full-src="/static/images/posts/regression-models-ml/poly-en.webp?v=8eba74202406" data-image-delivery="original" width="1019" height="693" decoding="async">
+<img src="/static/images/posts/regression-models-ml/poly-en.webp?v=8eba74202406" alt="Polynomial regression fit on synthetic data: degree-1 line underfits while degree-3 captures the nonlinear trend" loading="lazy" data-full-src="/static/images/posts/regression-models-ml/poly-en.webp?v=8eba74202406" data-image-delivery="original" width="1019" height="693" decoding="async">
 
 <p>The assumption that target values are linear functions of features is too restrictive for many real-world problems. The stress-strain relationship enters a nonlinear regime at plasticity onset; enzyme-catalyzed reactions follow Michaelis-Menten kinetics; material fatigue life follows a power-law relationship with stress amplitude. These are all fundamentally nonlinear. Polynomial regression is the simplest way to introduce nonlinearity: generate polynomial combinations of the original features and feed them into an ordinary linear regression. This seemingly simple idea reveals a deep general principle: <strong>feature engineering</strong> — transforming and combining raw features to enhance the model's expressive power — is often more effective than switching to a more complex model, and is particularly impactful when sample sizes are limited.</p>
 
@@ -258,7 +258,7 @@ evaluate(&quot;Poly(3) + Ridge&quot;, y_test, best_pipe.predict(X_test))
 
 <h3 id="5-support-vector-regression-the-insensitive-tube">5. Support Vector Regression — The ε-Insensitive Tube</h3>
 
-<img src="/static/images/article-guides/comp-guide-svr-tube-en.svg" alt="For the teaching function f(x) = x and a fixed epsilon of 0.6, points inside the shaded tube incur no epsilon-insensitive loss" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-svr-tube-en.svg" alt="For the teaching function f(x) = x and a fixed epsilon of 0.6, points inside the shaded tube incur no epsilon-insensitive loss" loading="lazy" width="760" height="500" decoding="async">
 
 <p>For the teaching function f(x) = x and a fixed epsilon of 0.6, points inside the shaded tube incur no epsilon-insensitive loss. Orange segments show only the portion of an error that exceeds epsilon.</p>
 
@@ -561,6 +561,6 @@ def regression_diagnostics(y_true, y_pred, title=&quot;&quot;):
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="Back to top" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

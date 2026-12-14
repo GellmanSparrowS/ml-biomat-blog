@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="分布、重复测量与误差线：让每个样品都说话">
 <meta property="og:description" content="假设你要为一款软垫比较两批材料。每批取12个独立制作的样品，分别测量表示软硬程度的弹性模量。两批的平均模量恰好都是10 kPa，但第一批样品集中在8至12 kPa，第二批…">
 <meta property="og:type" content="website">
@@ -38,7 +38,7 @@
 <p>Seaborn建立在Matplotlib之上，擅长把表格中的变量映射为坐标、颜色与分组，并完成相应的统计汇总。它的便利之处也意味着我们要先说清楚表格中每一行代表什么。样品、重复读数、批次和条件可能占据不同层级；图形函数接收到哪一层数据，图上的一个点、一个计数以及误差线中的样本数就会随之改变。</p></section>
 <section id="P17-history"><h2>为什么统计学家坚持先看数据的样子</h2>
 <p>1973年，F. J. Anscombe在《Graphs in Statistical Analysis》中构造了几组数值摘要十分接近、散点结构却明显不同的数据。这个例子后来广为人知，因为它把一个容易忽略的问题变成了直观图像：平均值、方差或拟合直线可以浓缩信息，却不会保留数据的全部结构。图形分析让研究者看见弯曲关系、聚集区域与特殊观测，再决定使用什么统计方法。这里沿用这条思路，用自己的两组教学样品展示“平均值相同”与“分布相同”之间的距离。</p>
-<figure class="science-figure" id="P17-F1"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/58c274020dd0e2fef89ebc09.svg" data-full-src="/static/tutorials/python-scientific/figures/58c274020dd0e2fef89ebc09.svg?v=58c274020dd0" alt="沿用Anscombe强调图形检查的思路，用本节两组各12个样品的教学数据比较均值柱与完整样品点。每个点是一个样品的三次读数平均值；蜂群的横向位移只用于避免点重叠。" loading="lazy" decoding="async" width="864" height="396" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 1</span>沿用Anscombe强调图形检查的思路，用本节两组各12个样品的教学数据比较均值柱与完整样品点。每个点是一个样品的三次读数平均值；蜂群的横向位移只用于避免点重叠。</figcaption></figure>
+<figure class="science-figure" id="P17-F1"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/58c274020dd0e2fef89ebc09.svg?v=58c274020dd0" data-full-src="/static/tutorials/python-scientific/figures/58c274020dd0e2fef89ebc09.svg?v=58c274020dd0" alt="沿用Anscombe强调图形检查的思路，用本节两组各12个样品的教学数据比较均值柱与完整样品点。每个点是一个样品的三次读数平均值；蜂群的横向位移只用于避免点重叠。" loading="lazy" decoding="async" width="864" height="396" data-image-delivery="original" fetchpriority="high"></div><figcaption><span class="figure-counter">图 1</span>沿用Anscombe强调图形检查的思路，用本节两组各12个样品的教学数据比较均值柱与完整样品点。每个点是一个样品的三次读数平均值；蜂群的横向位移只用于避免点重叠。</figcaption></figure>
 <p>左图只保留两个均值，右图给每个独立样品一个点。A组在中心附近堆得更密，B组占据更宽的范围，两个组的中心仍然对齐。蜂群图会横向挪开重叠的点，使相同或相近的模量也能分别看见；横向小位移表示排布空间，纵坐标才是模量。因而数一数点，就能核对每组有12个样品。这种图适合较小样本，能让读者同时查看数值范围与样本数量。</p>
 <p>计算工具逐渐把这类统计阅读习惯变成了直接可执行的操作。Michael Waskom在2021年介绍Seaborn的论文中强调了表格数据与统计图形之间的联系：用户指定哪个变量放到哪个位置，库负责把分组与图形元素组织起来。对于本例，把<code>group</code>映射到组别、把<code>modulus_kPa</code>映射到纵轴，就能让同一份样品表在不同统计视图中反复使用。每次换图形时，数据的身份仍然可以保留。</p></section>
 <section id="P17-units"><h2>先确定一个点究竟代表什么</h2>
@@ -48,7 +48,7 @@
 <p>如果以后一个样品的重复次数不同，直接把所有原始读数混在一起求平均，会让重复次数多的样品获得更大权重。先求每个样品的平均值，再对样品平均，可以让每个独立样品贡献相同权重。本例每个样品恰好都测三次，所以两种组均值数值相同；它们在标准误计算中仍会产生不同结果，因为用于表示独立信息量的样本数不同。</p></section>
 <section id="P17-distribution"><h2>从逐个样品走向分布：分箱、累计和排序</h2>
 <p>当样品更多时，可以把模量轴分成相邻区间，数每个区间中有多少样品，得到直方图。它像把不同长度的螺丝放进标有尺寸范围的盒子，盒子里的数量形成柱高。箱宽较小时，细节更多，也更容易出现由有限样本造成的起伏；箱宽较大时，整体趋势更平滑，但不同区域可能被合在一起。因此比较A、B时，应让两组使用相同的箱边界。否则某个数值落在哪一箱会随组别变化，柱高就难以直接对照。</p>
-<figure class="science-figure" id="P17-F2"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/f94e46c7488ec4137b186ab0.svg" data-full-src="/static/tutorials/python-scientific/figures/f94e46c7488ec4137b186ab0.svg?v=f94e46c7488e" alt="同一份24样品表的四种视图：两种箱宽、经验累积分布与箱线摘要叠加全部样品。直方图计数使用共同边界；箱线图采用1.5倍四分位间距须线。" loading="lazy" decoding="async" width="864" height="648" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 2</span>同一份24样品表的四种视图：两种箱宽、经验累积分布与箱线摘要叠加全部样品。直方图计数使用共同边界；箱线图采用1.5倍四分位间距须线。</figcaption></figure>
+<figure class="science-figure" id="P17-F2"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/f94e46c7488ec4137b186ab0.svg?v=f94e46c7488e" data-full-src="/static/tutorials/python-scientific/figures/f94e46c7488ec4137b186ab0.svg?v=f94e46c7488e" alt="同一份24样品表的四种视图：两种箱宽、经验累积分布与箱线摘要叠加全部样品。直方图计数使用共同边界；箱线图采用1.5倍四分位间距须线。" loading="lazy" decoding="async" width="864" height="648" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 2</span>同一份24样品表的四种视图：两种箱宽、经验累积分布与箱线摘要叠加全部样品。直方图计数使用共同边界；箱线图采用1.5倍四分位间距须线。</figcaption></figure>
 <p>图中上排只改变箱宽，原始样品没有增减。每个区间采用左闭右开的计数约定，最后一个区间包含右端点；本例把边界放在半整数上，使整数样品值不落在边界。你可以先找到A组的10 kPa，它有四个样品，窄箱视图因此出现一个较高的中心计数。宽箱把相邻数值合在一起，突出的是较大范围的集中程度。柱高表示样品数，只有改为密度表示时，才需要额外除以总样本数与箱宽，并以柱子的面积表示比例。</p>
 <p>经验累积分布函数不需要选择箱宽。沿横轴从小到大走，每遇到一个样品，就把累计比例增加1/12；遇到相同值时，一次增加多个样品所占的比例。A组在10 kPa处已经累计到8/12，也就是约66.7%，B组在该位置累计到7/12，即约58.3%。这个视图适合回答“有多少样品不超过某个阈值”，也能直接比较某个比例对应的数值位置。阶梯来自有限个样品，是数据结构的自然结果。</p>
 <p>箱线图进一步压缩排序后的数据，用中位数标出中间位置，用第一、第三四分位数围住中间一半数值。常用须线延伸到四分位间距1.5倍规则内最远的实际观测，超出者单独标记。这个标记表示相对分布较远的位置，需要结合记录检查其原因。少量样品时，把原始点叠加上去尤其有用：读者可以看到箱子由哪些值形成，也能发现同一个箱线摘要背后可能存在的不同形状。分位数在有限样本间需要插值，本例采用NumPy默认的线性分位数约定。</p></section>
@@ -63,7 +63,7 @@
 <p>“95%”描述的是重复采样时按照同一规则构造的区间覆盖总体均值的长期比例。已经算出的这个区间是固定的，而未知总体均值也是固定的；区间的宽度表示当前方法下均值估计的不确定程度。图注写出“均值±SD”“均值±SEM”或“95% t区间”，读者才能知道误差线围绕哪个对象展开。只写“误差线”会把几个不同问题留给读者猜测。</p></section>
 <section id="P17-repeats"><h2>把读数当成样品，为什么误差线会变窄</h2>
 <p>现在回到每个样品的三次读数。A组有12个独立样品、36条仪器记录。如果把36条记录直接交给标准误函数，它会按36个独立输入进行计算，得到约0.220 kPa；先按样品求平均再计算，结果是约0.389 kPa。均值仍然都是10 kPa，误差线却缩短了。程序没有自动识别记录之间共享一个样品，只是忠实执行了所给数组对应的计算。</p>
-<figure class="science-figure" id="P17-F3"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/cf171d8f4a58446357a3a195.svg" data-full-src="/static/tutorials/python-scientific/figures/cf171d8f4a58446357a3a195.svg?v=cf171d8f4a58" alt="左图比较均值±SD、均值±SEM与95% Student t均值区间，均按每组12个独立样品计算。右图显示直接把36条重复读数视为独立输入时，计算出的SEM如何改变。" loading="lazy" decoding="async" width="864" height="432" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 3</span>左图比较均值±SD、均值±SEM与95% Student t均值区间，均按每组12个独立样品计算。右图显示直接把36条重复读数视为独立输入时，计算出的SEM如何改变。</figcaption></figure>
+<figure class="science-figure" id="P17-F3"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/cf171d8f4a58446357a3a195.svg?v=cf171d8f4a58" data-full-src="/static/tutorials/python-scientific/figures/cf171d8f4a58446357a3a195.svg?v=cf171d8f4a58" alt="左图比较均值±SD、均值±SEM与95% Student t均值区间，均按每组12个独立样品计算。右图显示直接把36条重复读数视为独立输入时，计算出的SEM如何改变。" loading="lazy" decoding="async" width="864" height="432" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 3</span>左图比较均值±SD、均值±SEM与95% Student t均值区间，均按每组12个独立样品计算。右图显示直接把36条重复读数视为独立输入时，计算出的SEM如何改变。</figcaption></figure>
 <p>可以把同一样品的重复读数想成对同一件物品拍三张照片。三张照片有助于看清这件物品，却没有增加物品的种类与个数。统计上的独立单位来自制作、抽样或随机分配过程。对于细胞、动物、培养皿、批次与技术重复，这个单位需要根据实验设计确定；同一容器里的多个测量点也可能共享环境。把这些层级保存为列，后续才能按合适单位聚合，或使用保留层级关系的模型。</p>
 <p>本例用样品平均值进入组间比较，使“每个独立样品贡献一次”清楚可见。若研究目标还包括仪器自身的重复性，可以另画同一样品内部的偏差，并报告重复测量的分散程度。组间材料差异与仪器重复性都值得研究，只是它们使用不同层级的变异。图中把两个SEM结果并排展示，是为了让这种分母选择对结果的影响直接呈现。</p></section>
 <section id="P17-code"><h2>完整程序：让分组、统计量和图形共享同一份表</h2>
@@ -170,6 +170,6 @@
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/course-plot-loader.js?v=4db5d3b5803b" defer data-lab="P17-lab" data-libraries="" data-script="/static/tutorials/python-scientific/p17.js?v=4c744661eedd"></script><script src="/static/js/biomaterials-courses.js?v=2827fc46fbdb" defer></script><script src="/static/js/python-scientific.js?v=70f7ca084a7f" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

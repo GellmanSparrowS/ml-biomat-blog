@@ -175,13 +175,66 @@ document.addEventListener('DOMContentLoaded',function(){
     });
 });
 
-// === IMAGE LOADED CLASS ===
-document.addEventListener('DOMContentLoaded',function(){
-    document.querySelectorAll('img[loading="lazy"]').forEach(function(img){
-        if(img.complete) img.classList.add('loaded');
-        else img.addEventListener('load',function(){img.classList.add('loaded');});
-    });
-});
+// WebKit can cache a failed request even after src is reassigned.
+function siteRetryURL(src) {
+    const url = new URL(src, document.baseURI);
+    url.searchParams.set('retry', '1');
+    return url.href;
+}
+
+// Retry a transient network error once, including errors before deferred JS ran.
+(() => {
+    const waiting = new Set(), retried = new WeakSet();
+    function retry(img) {
+        if (!waiting.has(img) || !navigator.onLine) return;
+        waiting.delete(img);
+        if (!img.isConnected || img.naturalWidth) return;
+        retried.add(img);
+        if (img.srcset) {
+            img.srcset = img.srcset.replace(/(^|,\s*)([^,\s]+)/g,
+                (_, sep, url) => sep + siteRetryURL(url));
+        } else img.src = siteRetryURL(img.src);
+    }
+    function failed(img) {
+        if (!img.getAttribute('src') || img.closest('dialog,[hidden],picture[aria-hidden]') ||
+            waiting.has(img) || retried.has(img)) return;
+        waiting.add(img);
+        setTimeout(() => retry(img), 800);
+    }
+    addEventListener('online', () => waiting.forEach(retry));
+    document.addEventListener('error', e => {
+        if (e.target instanceof HTMLImageElement) failed(e.target);
+    }, true);
+    for (const img of document.images) {
+        if (img.complete && !img.naturalWidth) failed(img);
+    }
+})();
+
+// Keep the visible preview until the requested original has actually decoded.
+window.loadSiteOriginal = function(url, ready, fail) {
+    const img = new Image();
+    let timer, cancelled = false, attempts = 0;
+    img.decoding = 'async';
+    img.fetchPriority = 'high';
+    function start() { if (!cancelled) img.src = attempts ? siteRetryURL(url) : url; }
+    function failed() {
+        if (cancelled) return;
+        if (++attempts < 2) timer = setTimeout(start, 700);
+        else fail();
+    }
+    img.onerror = failed;
+    img.onload = async () => {
+        try { if (img.decode) await img.decode(); } catch { return failed(); }
+        if (!cancelled && img.naturalWidth) ready(img);
+    };
+    start();
+    return () => {
+        cancelled = true;
+        clearTimeout(timer);
+        img.onload = img.onerror = null;
+        img.removeAttribute('src');
+    };
+};
 
 // ===== SHARED THEME STATE =====
 (function(){
@@ -644,7 +697,7 @@ document.addEventListener('DOMContentLoaded', function(){
         dialog.append(header,toolbar,stage);document.body.append(dialog);
         dialog.addEventListener('close',function(){
             loadVersion++;loaded=false;
-            if(fullRequest){fullRequest.onload=null;fullRequest.onerror=null;fullRequest.removeAttribute('src');fullRequest=null;}
+            if(fullRequest){fullRequest();fullRequest=null;}
             picture.onload=null;picture.onerror=null;picture.removeAttribute('src');picture.hidden=true;
             document.body.style.overflow=bodyOverflow;
             if(trigger && trigger.isConnected) trigger.focus({preventScroll:true});
@@ -688,13 +741,15 @@ document.addEventListener('DOMContentLoaded', function(){
         picture.decoding='async';picture.src=preview;
         if(image.complete&&image.naturalWidth)reveal(image.naturalWidth,image.naturalHeight,null,preview===url);
         if(preview!==url){
-            var high=new Image();fullRequest=high;high.decoding='async';
-            high.onload=function(){
-                var decoded=high.decode?high.decode().catch(function(){}):Promise.resolve();
-                decoded.then(function(){reveal(high.naturalWidth,high.naturalHeight,url,true);if(fullRequest===high)fullRequest=null;});
-            };
-            high.onerror=function(){if(version!==loadVersion||!dialog.open)return;stage.removeAttribute('aria-busy');if(!loaded){message.hidden=false;message.textContent=text.error;}if(fullRequest===high)fullRequest=null;};
-            high.src=url;
+            fullRequest=window.loadSiteOriginal(url,function(high){
+                reveal(high.naturalWidth,high.naturalHeight,high.src,true);
+                fullRequest=null;
+            },function(){
+                if(version!==loadVersion||!dialog.open)return;
+                stage.removeAttribute('aria-busy');
+                if(!loaded){message.hidden=false;message.textContent=text.error;}
+                fullRequest=null;
+            });
         }
     }
     figures.forEach(function(image){
@@ -718,22 +773,18 @@ document.addEventListener('DOMContentLoaded',function(){
     label();
 });
 
-// Start below-fold figures near the reader. Without scripting, picture uses the original image.
+// Native lazy loading controls distance. Promote large figures as the reader approaches.
 (() => {
-    const sources = document.querySelectorAll('picture > source[data-onview]');
-    if (!sources.length) return;
-    if (!('IntersectionObserver' in window)) {
-        sources.forEach(source => source.remove());
-        return;
-    }
+    const images = document.querySelectorAll('img[fetchpriority="low"]');
+    if (!images.length || !('IntersectionObserver' in window)) return;
     const observer = new IntersectionObserver(entries => {
         for (const {target, isIntersecting} of entries) {
             if (!isIntersecting) continue;
             observer.unobserve(target);
-            target.parentElement.querySelector('source[data-onview]')?.remove();
+            target.fetchPriority = 'high';
         }
-    }, {rootMargin: '120px 0px'});
-    sources.forEach(source => observer.observe(source.parentElement.querySelector('img')));
+    }, {rootMargin: '500px 0px'});
+    images.forEach(img => observer.observe(img));
 })();
 
 (() => {

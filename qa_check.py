@@ -454,6 +454,9 @@ def image_delivery_page(dom, route, mapping, sources, previews, errors):
                     for candidate in candidates.split(',') if candidates else []:
                         parts = candidate.strip().split()
                         listed = previews.get(path(parts[0])) if parts else None
+                        if (len(parts)==2 and parts[0]==attrs.get('data-full-src')
+                                and parts[1]==str(item['width'])+'w' and path(parts[0])==item['full']):
+                            continue
                         if (len(parts) != 2 or not listed or listed[0]['full'] != item['full']
                                 or parts[1] != str(listed[1]['width']) + 'w'):
                             errors.append(route + ': invalid preview candidate or declared pixel width')

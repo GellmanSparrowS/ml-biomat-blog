@@ -239,6 +239,10 @@ def person_ld(language, route, biography):
 def write_file(path, content):
     if str(path).endswith('.html'):
         content = image_delivery.rewrite_html(content, str(path))
+        if 'data-demo-preview' in content or '/paper-' in content:
+            # Run before deferred scripts and the first native lazy-load sweep.
+            guard = (ROOT/'content_tools/gallery-lookahead.js').read_text(encoding='utf8')
+            content = content.replace('</body>', '<script>'+guard+'</script></body>', 1)
         if re.search(r'<pre\b[^>]*>\s*<code\b', content):
             highlighter = ('<script src="'+versioned_asset('/static/js/code-highlight.js')+'" defer '
                            'data-highlight-js="'+versioned_asset('/static/vendor/highlightjs/11.11.1/highlight.min.js')+'" '
@@ -604,12 +608,19 @@ def build():
     for language, source, route in [('zh-CN','fibernet-body.html','/fibernet/'),('en','fibernet-en-body.html','/fibernet/en/')]:
         body = (Path('content')/source).read_text(encoding='utf-8')
         body = body.replace('src="/static/js/fibernet-flow.js"', f'src="{versioned_asset("/static/js/fibernet-flow.js")}"')
-        body = re.sub(r'(srcset|data-lite-src|src)="(/static/images/fibernet/homepage/[^"]+(?:\.avif|-progress\.webp))"',
+        body = re.sub(r'(srcset|data-lite-src|src)="(/static/images/fibernet/homepage/[^"]+(?:\.avif|-(?:progress|still)\.webp))"',
                       lambda match: f'{match[1]}="{versioned_asset(match[2])}"', body)
         body = body.replace('data-flow-src="/static/data/fibernet-flow.json"', f'data-flow-src="{versioned_asset("/static/data/fibernet-flow.json")}"')
         desc='纤维网络生成、建模与分析的 Python 工具包。安装、示例与项目资源。' if language=='zh-CN' else 'A Python toolkit for fiber network generation, modeling and analysis. Installation, examples and project resources.'
         alts=f'<link rel="alternate" hreflang="zh-CN" href="{SITE["base_url"]}/fibernet/"><link rel="alternate" hreflang="en" href="{SITE["base_url"]}/fibernet/en/">'
         document=make_head(title='FiberNet',desc=desc,url=SITE['base_url']+route,lang=language,wide=True,en_href='/fibernet/en/',zh_href='/fibernet/',alternates=alts)+body+make_footer(language)
+        # The anchor bypasses the article introduction. Start its first still during parsing.
+        first = re.search(r'srcset="([^"]+)" data-demo-preview',body)
+        if first:
+            hint = ('<script>if(location.hash==="#fibernet-demos"){const hint=document.createElement("link");'
+                    'hint.rel="preload";hint.as="image";hint.href="'+first[1]+'";hint.fetchPriority="high";'
+                    'document.head.append(hint);}</script>')
+            document = document.replace('</title>','</title>'+hint,1)
         write_file(route.lstrip('/')+'index.html',document)
 
     # Separate Chinese and English personal profiles.

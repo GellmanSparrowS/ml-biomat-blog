@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="NumPy: Arrays, Indexing and Broadcasting">
 <meta property="og:description" content="Load experimental measurements into arrays and work with slicing, Boolean masks, broadcasting, and summary statistics. Use these operations to align observations, center columns, fit simple relationships, and save processed numerical results.">
 <meta property="og:type" content="article">
@@ -154,7 +154,7 @@ row_stds = data.std(axis=1)             # Std of each row
 <h2 id="data-manipulation">Data Manipulation</h2>
 <h3 id="5-boolean-indexing-filter-data">5. Boolean Indexing (Filter Data)</h3>
 
-<img src="/static/images/article-guides/comp-guide-boolean-mask-en.svg" alt="The same Boolean mask selects matching entries from the strain and stress arrays" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-boolean-mask-en.svg" alt="The same Boolean mask selects matching entries from the strain and stress arrays" loading="lazy" width="760" height="460" decoding="async">
 
 <p>The same Boolean mask selects matching entries from the strain and stress arrays. In this teaching subset, strain < 0.02 retains the first three observations and excludes the entry exactly equal to 0.02.</p>
 
@@ -184,7 +184,7 @@ idx_where = np.where(stresses &gt; 30)[0]  # Indices where condition is True
 
 <h3 id="6-reshaping-and-combining-arrays">6. Reshaping and Combining Arrays</h3>
 
-<img src="/static/images/article-guides/comp-guide-broadcasting-en.svg" alt="Subtracting mean(axis=0) centers each column of this teaching array" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-broadcasting-en.svg" alt="Subtracting mean(axis=0) centers each column of this teaching array" loading="lazy" width="760" height="460" decoding="async">
 
 <p>Subtracting mean(axis=0) centers each column of this teaching array. NumPy broadcasts the three column means across both rows, producing zero column means without writing a loop.</p>
 
@@ -286,6 +286,6 @@ print(f&quot;Contact stiffness: {contact_stiffness:.3f} nN/nm&quot;)
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="Back to top" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

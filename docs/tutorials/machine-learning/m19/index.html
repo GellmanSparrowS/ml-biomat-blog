@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="图像与文字怎样会合：多模态对齐与融合">
 <meta property="og:description" content="在相册里输入“窗边的一只黑猫”，我们希望系统找到符合这句话的图片，即使文件名没有这些词。视频会议中的字幕要把声音与画面对应起来，机器人则可能同时使用摄像头、触觉和语言指令…">
 <meta property="og:type" content="website">
@@ -41,7 +41,7 @@
 <p>一张图片配一句描述，是一种弱于逐像素标注、又比完全无标签更丰富的监督。描述往往只提到场景中的部分内容，例如“孩子在踢球”没有说出衣服颜色，也没有给出球的位置。训练不能把未提及的物体都当作不存在。反过来，网页旁边的文字也可能是在评论、讲背景或引用别处内容，未必准确描述图片。构造数据集时，应检查图片与文字的关联单位、重复记录和错配比例，再决定把什么作为正例。</p>
 <p>视频与音频还要处理同步。画面帧每秒几十张，声音每秒有几千到几万个样本，字幕又是长短不一的句子；三者不应按相同数组下标硬配。可以给每种模态保留时间戳，再按事件窗口、片段或对齐模型建立对应。若说话声比嘴部动作晚了半秒，模型可能学习到错误的同步关系。多个传感器同样需要统一时钟、空间标定和延迟定义；数据是否配对正确，先于网络是否足够复杂。</p>
 <p>早期多传感器融合常依赖共同物理坐标，把不同测量汇入同一个状态估计；图像描述与跨媒体检索则推动了语义层面的连接。CLIP 的 2021 年工作把大规模图文配对、两个编码器和批内对比目标结合起来，并用文字描述类别，实现无需为每个新数据集重新训练分类头的迁移方式。它将“图片应该归到哪个固定编号”改成“图片与哪些语言概念匹配”，由此使检索与分类可以共享同一套表示。</p>
-<figure class="science-figure" id="M19-F1"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/308a3ca4503f1c7a07803916.png" alt="图像与文字分别编码，训练匹配对角线，使用时与候选描述比较。" data-full-src="/static/tutorials/machine-learning/figures/308a3ca4503f1c7a07803916.png?v=308a3ca4503f" data-image-delivery="original" width="2162" height="762" decoding="async" loading="lazy"></div><figcaption><span class="figure-counter">图 1</span>CLIP 官方图：左侧为图文批内对比训练，右侧为文字类别编码与新图匹配。原图未修改。OpenAI / Alec Radford 等，2021，CLIP 仓库，MIT；Copyright (c) 2021 OpenAI。</figcaption></figure>
+<figure class="science-figure" id="M19-F1"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/308a3ca4503f1c7a07803916.png?v=308a3ca4503f" alt="图像与文字分别编码，训练匹配对角线，使用时与候选描述比较。" data-full-src="/static/tutorials/machine-learning/figures/308a3ca4503f1c7a07803916.png?v=308a3ca4503f" data-image-delivery="original" width="2162" height="762" decoding="async" loading="lazy" fetchpriority="high"></div><figcaption><span class="figure-counter">图 1</span>CLIP 官方图：左侧为图文批内对比训练，右侧为文字类别编码与新图匹配。原图未修改。OpenAI / Alec Radford 等，2021，CLIP 仓库，MIT；Copyright (c) 2021 OpenAI。</figcaption></figure>
 <p>图中的左侧对应训练：一批图片与一批文字形成两两相似度矩阵，原始配对位于对角线上。右侧对应使用：先把候选类别写成描述，再编码成文字向量，与新图片比较。训练目标和使用流程因此相连，但不完全相同。候选标签、提示句和评价数据仍由具体任务定义；当所有正确类别都被排除在候选集合外，系统仍会选出其中最相似的一项。检索系统需要让“相对更像”与“实际符合要求”各有对应的判断步骤。</p>
 </section>
 <section id="M19-contrast"><h2>3. 对比学习把一批配对变成许多个比较</h2>
@@ -78,7 +78,7 @@
 </section>
 <section id="M19-experiment"><h2>7. 完整实验：颜色与形状怎样在两个空间里会合</h2>
 <p>代码生成红、绿、蓝三种颜色与圆、方、三角三种形状的九个组合。每种组合分别生成 32 张训练图、8 张验证图和 12 张测试图，位置、大小、亮度、背景与像素噪声变化，三组随机种子独立。图像分辨率为 28×28，图像编码器有两层卷积，最后输出 24 维向量；文本使用颜色与形状两个词的可训练嵌入，平均后经线性层得到同样维度。两侧向量都归一化，温度固定为 0.12。</p>
-<figure class="science-figure" id="M19-F2"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/c8d0d5cce54f14362f471a56.svg" data-full-src="/static/tutorials/machine-learning/figures/c8d0d5cce54f14362f471a56.svg?v=c8d0d5cce54f" alt="每种颜色—形状组合的一张独立测试图，真实像素为 28×28。位置、大小、亮度与噪声由独立种子生成。" loading="lazy" decoding="async" width="569" height="584" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 2</span>每种颜色—形状组合的一张独立测试图，真实像素为 28×28。位置、大小、亮度与噪声由独立种子生成。</figcaption></figure>
+<figure class="science-figure" id="M19-F2"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/c8d0d5cce54f14362f471a56.svg?v=c8d0d5cce54f" data-full-src="/static/tutorials/machine-learning/figures/c8d0d5cce54f14362f471a56.svg?v=c8d0d5cce54f" alt="每种颜色—形状组合的一张独立测试图，真实像素为 28×28。位置、大小、亮度与噪声由独立种子生成。" loading="lazy" decoding="async" width="569" height="584" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 2</span>每种颜色—形状组合的一张独立测试图，真实像素为 28×28。位置、大小、亮度与噪声由独立种子生成。</figcaption></figure>
 <div class="code-example" id="code-C1" data-filename="main.py"><div class="code-head"><h3>可从头运行的图文对比与缺失信息实验</h3><div class="code-actions"><button data-copy data-i18n="copy">复制</button><button data-download-code data-i18n="download">下载</button></div></div><p class="code-explanation">小型卷积图像编码器与两词文本编码器从头训练，不下载大型权重。输出双向语义检索、矛盾颜色描述与消融结果，保存图、数组和 summary.json。</p><pre tabindex="0"><code><span class="sd">&quot;&quot;&quot;Small paired image-text experiment with explicit candidate sets and ablations.&quot;&quot;&quot;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span><span class="o">,</span><span class="nn">copy</span><span class="o">,</span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -176,9 +176,9 @@
 </code></pre></div>
 <p>程序同时保存 paired-model.pt 与 model.json，包含所选权重、词表、架构说明与温度。重新建立 PairModel 并加载权重后，对同一批图文计算的logit最大差为0；data.npz还保存仅形状文字与全零图像的完整得分矩阵，方便逐样本比较。</p>
 <p>每个优化步从九类中各选一张图，使用对称交叉熵训练，共进行 300 步，并以验证集图像到文字的交叉熵选择检查点。固定种子的实际结果中，108 个图片查询的 Recall@1 与九个文字查询的 Recall@1 都为 1.0。匹配描述的平均余弦相似度为 0.9591；只把颜色换成另一种、保留形状不变后，平均相似度降到 0.2416。后一个比较专门检验颜色是否参与匹配，而不是只报告九分类整体高分。</p>
-<figure class="science-figure" id="M19-F3"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/b854ed093396f44153af1373.svg" data-full-src="/static/tutorials/machine-learning/figures/b854ed093396f44153af1373.svg?v=b854ed093396" alt="左：108 张测试图按真实类别分组后的平均余弦相似度；右：训练的双向交叉熵与验证的图像到文字交叉熵，两个目标方向在图例中区分。" loading="lazy" decoding="async" width="786" height="354" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 3</span>左：108 张测试图按真实类别分组后的平均余弦相似度；右：训练的双向交叉熵与验证的图像到文字交叉熵，两个目标方向在图例中区分。</figcaption></figure>
+<figure class="science-figure" id="M19-F3"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/b854ed093396f44153af1373.svg?v=b854ed093396" data-full-src="/static/tutorials/machine-learning/figures/b854ed093396f44153af1373.svg?v=b854ed093396" alt="左：108 张测试图按真实类别分组后的平均余弦相似度；右：训练的双向交叉熵与验证的图像到文字交叉熵，两个目标方向在图例中区分。" loading="lazy" decoding="async" width="786" height="354" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 3</span>左：108 张测试图按真实类别分组后的平均余弦相似度；右：训练的双向交叉熵与验证的图像到文字交叉熵，两个目标方向在图例中区分。</figcaption></figure>
 <p>图像变成灰度后，形状正确率仍为 1.0，颜色与形状同时正确的比例降为 1/3。文字只保留形状词时也是如此；代码把同一形状的分数复制到三个颜色候选，明确按候选顺序处理并列。全零图像的联合正确率为 1/9。缺失信息没有通过模型凭空补回，剩余形状线索却仍能工作。图中的二维投影只保留前两个主成分，解释约 52.8% 的变化；相近位置用于辅助观察，真正检索仍使用完整 24 维向量。</p>
-<figure class="science-figure" id="M19-F4"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/574629a8bef616fe043069b8.svg" data-full-src="/static/tutorials/machine-learning/figures/574629a8bef616fe043069b8.svg?v=574629a8bef6" alt="左：图像类均值与文本向量共同作 PCA，前两成分解释约 52.8% 方差，实心/空心标记对应两个模态；右：固定模型在缺失颜色、缺失文字颜色词和全零图像条件下的实测正确率。" loading="lazy" decoding="async" width="872" height="332" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 4</span>左：图像类均值与文本向量共同作 PCA，前两成分解释约 52.8% 方差，实心/空心标记对应两个模态；右：固定模型在缺失颜色、缺失文字颜色词和全零图像条件下的实测正确率。</figcaption></figure>
+<figure class="science-figure" id="M19-F4"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/574629a8bef616fe043069b8.svg?v=574629a8bef6" data-full-src="/static/tutorials/machine-learning/figures/574629a8bef616fe043069b8.svg?v=574629a8bef6" alt="左：图像类均值与文本向量共同作 PCA，前两成分解释约 52.8% 方差，实心/空心标记对应两个模态；右：固定模型在缺失颜色、缺失文字颜色词和全零图像条件下的实测正确率。" loading="lazy" decoding="async" width="872" height="332" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 4</span>左：图像类均值与文本向量共同作 PCA，前两成分解释约 52.8% 方差，实心/空心标记对应两个模态；右：固定模型在缺失颜色、缺失文字颜色词和全零图像条件下的实测正确率。</figcaption></figure>
 <p>训练与检索时的矩阵形状也有区别。每批训练是九张图片对九条唯一描述，形成方阵；测试是一百零八张图片对九条描述，形成矩形矩阵。行方向回答图片找文字，列方向回答文字找图片。若把只认对角线的一一匹配规则直接搬到测试矩阵，就会错误惩罚每条描述对应的其他有效图片。代码因此把类别关系与向量一起保存，按语义正例集合评价。维度检查在这里直接关系到指标是否回答了正确问题。</p>
 <p>这些消融按固定模型执行，没有在每种缺失条件下重新训练。因此，它们回答的是当前编码器对输入变化的反应，而不是经过专门适配后的最高性能。若应用经常缺失某种模态，可以在训练中加入模态丢弃、显式缺失标记或可用性门控，再用相同缺失模式评价。灰度、模糊、遮挡与完全缺失也应分别测试，因为它们保留的信息不同；把所有退化输入都叫“噪声”，会掩盖具体该改哪一步。</p>
 </section>
@@ -195,6 +195,6 @@
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/course-plot-loader.js?v=4db5d3b5803b" defer data-lab="M19-lab" data-libraries="" data-script="/static/tutorials/machine-learning/m19.js?v=b93bcd21e1a7"></script><script src="/static/js/biomaterials-courses.js?v=2827fc46fbdb" defer></script><script src="/static/js/python-scientific.js?v=70f7ca084a7f" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

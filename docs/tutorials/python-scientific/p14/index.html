@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="沿着时间整理多批数据">
 <meta property="og:description" content="两批样品依次放进加热装置，温度记录都从室温逐渐升高。第一批9点启动，第二批晚了7分钟。如果直接按钟表时间把两条曲线画在一起，第二批会明显向右移动；如果问题是“启动以后哪批…">
 <meta property="og:type" content="website">
@@ -40,7 +40,7 @@
 <section id="P14-history"><h2>把时间看作数据的身份，而不只是第几行</h2>
 <p>Wes McKinney在2010年介绍pandas的论文中，把不同长度数据的对齐、缺失观测和时间处理列为重要的实际问题。来自不同日期范围的数据，不能因为排在同一行就直接相加；记录缺失时，也需要让空缺在结构中保留下来。早期pandas的设计选择之一，是让数据结构理解时间标签，而不强制所有记录都先变成固定间隔。今天整理不等间隔实验记录时，这个思想仍很直接：保留观测真正发生的时刻，再在需要时明确选择怎样对齐或汇总。</p>
 <p>普通数组的第4个元素只说明位置，时间标签还说明该值发生在什么时候。一个带时间索引的序列，可以把某个温度与它的时间戳绑定；筛选一个时间范围、比较相邻时间差或按5分钟汇总，都可以围绕这一标签执行。索引可以理解为贴在每条记录上的检索标签，它不必是从0开始的整数。时间标签使日历规则和时长运算进入数据结构，但它仍需要正确的单位、时区和实验事件定义。</p>
-<figure class="science-figure" id="P14-F1"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/dc761cd99608544fc94d7e40.svg" data-full-src="/static/tutorials/python-scientific/figures/dc761cd99608544fc94d7e40.svg?v=dc761cd99608" alt="同一组教学温度记录在两种时间坐标下的比较。左图保留B比A晚7分钟启动的事实；右图分别减去各批次启动时刻，对齐过程阶段。连线用于追踪相邻记录，并未增加区间内部的观测。这是带标签时间数据所支持的一种显式对齐。" loading="lazy" decoding="async" width="893" height="403" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 1</span>同一组教学温度记录在两种时间坐标下的比较。左图保留B比A晚7分钟启动的事实；右图分别减去各批次启动时刻，对齐过程阶段。连线用于追踪相邻记录，并未增加区间内部的观测。这是带标签时间数据所支持的一种显式对齐。</figcaption></figure>
+<figure class="science-figure" id="P14-F1"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/dc761cd99608544fc94d7e40.svg?v=dc761cd99608" data-full-src="/static/tutorials/python-scientific/figures/dc761cd99608544fc94d7e40.svg?v=dc761cd99608" alt="同一组教学温度记录在两种时间坐标下的比较。左图保留B比A晚7分钟启动的事实；右图分别减去各批次启动时刻，对齐过程阶段。连线用于追踪相邻记录，并未增加区间内部的观测。这是带标签时间数据所支持的一种显式对齐。" loading="lazy" decoding="async" width="893" height="403" data-image-delivery="original" fetchpriority="high"></div><figcaption><span class="figure-counter">图 1</span>同一组教学温度记录在两种时间坐标下的比较。左图保留B比A晚7分钟启动的事实；右图分别减去各批次启动时刻，对齐过程阶段。连线用于追踪相邻记录，并未增加区间内部的观测。这是带标签时间数据所支持的一种显式对齐。</figcaption></figure>
 <p>图中左侧的两条曲线采用钟表时间，保留了B晚启动7分钟的信息；右侧分别减去各批次的启动时刻，使过程阶段对齐。两边使用完全相同的18个温度值。这个对照体现了数据整理中的一个重要选择：改变的是比较坐标，还是观测本身。本例只改变时间基准，没有修改温度，也没有在空档中制造新观测。连线帮助追踪相邻记录之间的顺序，区间内部是否近似线性，需要额外的过程假设。</p>
 <p>对齐依据应来自可解释的实验事件。如果为了让两条曲线看起来相似，任意移动它们直到峰值重合，原本真实存在的启动延迟或响应时间差也可能被消去。按明确启动事件对齐后，可以继续保留日历时间列，以便检查同一时刻环境是否发生变化。日历时间与经过时间共同保存，比只留下一个重新编号的横轴更有利于理解多批实验。</p>
 </section>
@@ -67,14 +67,14 @@
 </section>
 <section id="P14-coverage"><h2>让空档与平均曲线一起留下来</h2>
 <p>A在[10,15) min内没有记录。这个箱的计数为0，平均值保存为缺失；15 min本身按照左闭右开规则属于下一箱。缺失均值与0 °C差别很大：前者说明没有观测可供计算，后者是一种具体温度。将缺失填成零会制造一次突然降温，再制造随后的升温。图中让均值曲线在空箱处断开，并在下方明确画出记录数0，使空档成为可以直接阅读的信息。</p>
-<figure class="science-figure" id="P14-F2"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/0e818130a13507831ed5202c.svg" data-full-src="/static/tutorials/python-scientific/figures/0e818130a13507831ed5202c.svg?v=0e818130a135" alt="批次A的5分钟与10分钟分箱。每个均值点放在对应区间中心，下排保留记录数；5分钟分箱中的[10,15)为空，均值曲线在这里断开。10分钟箱把这段空缺与后段有观测的时间放在同一箱中。" loading="lazy" decoding="async" width="893" height="576" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 2</span>批次A的5分钟与10分钟分箱。每个均值点放在对应区间中心，下排保留记录数；5分钟分箱中的[10,15)为空，均值曲线在这里断开。10分钟箱把这段空缺与后段有观测的时间放在同一箱中。</figcaption></figure>
+<figure class="science-figure" id="P14-F2"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/0e818130a13507831ed5202c.svg?v=0e818130a135" data-full-src="/static/tutorials/python-scientific/figures/0e818130a13507831ed5202c.svg?v=0e818130a135" alt="批次A的5分钟与10分钟分箱。每个均值点放在对应区间中心，下排保留记录数；5分钟分箱中的[10,15)为空，均值曲线在这里断开。10分钟箱把这段空缺与后段有观测的时间放在同一箱中。" loading="lazy" decoding="async" width="893" height="576" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 2</span>批次A的5分钟与10分钟分箱。每个均值点放在对应区间中心，下排保留记录数；5分钟分箱中的[10,15)为空，均值曲线在这里断开。10分钟箱把这段空缺与后段有观测的时间放在同一箱中。</figcaption></figure>
 <p>箱宽改为10 min以后，[0,10)包含六条记录，[10,20)包含三条记录，两个箱都有平均值。原本[10,15)的空档仍然存在，只是与后半段有记录的时间一起被装入较宽的箱。两个平均值之间的连线看起来更完整，并不意味着仪器补采了空档。比较不同分箱宽度时，观察均值变化之外，也应查看各箱的计数和原始时间分布。宽箱改善了摘要的稳定程度，同时降低了时间定位的细致程度。</p>
 <p>向前填充是一种明确的补值规则：把最近一次观测继续用于后续时间点。它适合描述某些一直保持到下一次更新的状态，例如设备设定值；用于持续变化的样品温度时，则相当于假设温度在这段时间保持不变。线性插值又采用另一种假设，认为相邻观测之间按直线变化。选择补值之前，应说明补出的值承担什么分析用途，并用标记把它与实际观测区分开。本例保留原始空档，让读者先看到数据本身的覆盖情况。</p>
 <p>记录数也不等于独立样品数。一个传感器在某分钟连续读了很多次，能够更细地描述这段时间，却没有增加样品个数；相邻读数还可能彼此相关。把分箱计数保留下来，首先是说明摘要由多少条记录构成。若要估计组间差异的不确定性，还需要回到独立实验批次、样品或其他实际重复单位。这与上一篇区分原始测量数和连接结果行数的思路相通。</p>
 </section>
 <section id="P14-rolling"><h2>最近三条记录，不一定等于最近五分钟</h2>
 <p>滚动窗口与固定分箱的区别，是窗口会跟着当前记录移动。计算“最近3条记录的平均值”，每前进一步就选取当前和此前两条记录；计算“最近5分钟的平均值”，则按真实时间跨度寻找落入区间的记录。在等间隔采样且参数相应匹配时，两者可能接近；不等间隔或有空档时，它们覆盖的过程范围会明显不同。</p>
-<figure class="science-figure" id="P14-F3"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/4540e27822a526b56a934ba1.svg" data-full-src="/static/tutorials/python-scientific/figures/4540e27822a526b56a934ba1.svg?v=4540e27822a5" alt="同一组不等间隔记录的两种滚动平均。在15 min处，最近3条记录覆盖6、9、15 min，而最近5分钟窗口(10,15]内只有15 min的记录。两条曲线的连线帮助追踪结果，未对原始缺口补值。" loading="lazy" decoding="async" width="893" height="410" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 3</span>同一组不等间隔记录的两种滚动平均。在15 min处，最近3条记录覆盖6、9、15 min，而最近5分钟窗口(10,15]内只有15 min的记录。两条曲线的连线帮助追踪结果，未对原始缺口补值。</figcaption></figure>
+<figure class="science-figure" id="P14-F3"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/4540e27822a526b56a934ba1.svg?v=4540e27822a5" data-full-src="/static/tutorials/python-scientific/figures/4540e27822a526b56a934ba1.svg?v=4540e27822a5" alt="同一组不等间隔记录的两种滚动平均。在15 min处，最近3条记录覆盖6、9、15 min，而最近5分钟窗口(10,15]内只有15 min的记录。两条曲线的连线帮助追踪结果，未对原始缺口补值。" loading="lazy" decoding="async" width="893" height="410" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 3</span>同一组不等间隔记录的两种滚动平均。在15 min处，最近3条记录覆盖6、9、15 min，而最近5分钟窗口(10,15]内只有15 min的记录。两条曲线的连线帮助追踪结果，未对原始缺口补值。</figcaption></figure>
 <p>以15 min这一刻为例，最近三条记录发生在6、9、15 min，对应51、58、67 °C，均值约58.6667 °C。它实际回看了9分钟。若使用最近5分钟并包含当前时刻、排除恰好10 min的左端点，窗口是(10,15]，其中只有15 min的67 °C一条记录，均值为67 °C。两个结果都能由各自规则准确得到，差别来自窗口究竟按“条数”还是按“时长”定义。</p>
 <p>代码中的<code>rolling(3)</code>表示三条记录，<code>rolling("5min")</code>表示五分钟跨度。时间窗口需要时间类型的索引，并要求时间按顺序排列。<code>min_periods</code>规定窗口至少有多少条非缺失记录才输出结果；本例明确设为1，使开始阶段已有一条记录时就能计算，并让计数不足三条时的行为保持可读。正式分析可以根据任务设置更多最低记录数，再同时保存窗口覆盖情况。</p>
 <p>滚动平均会让局部波动更平缓，但它也把相邻窗口大量重叠的记录重复用于多个输出点，所以输出点之间相互依赖。窗口越宽，短时变化越容易被平均，趋势响应也可能延后。把窗口放在当前时刻之前，适合逐时读取已有数据；把窗口居中，则会利用当前时刻之后的记录，适合回看完整过程时平滑展示。选择规则时先说明它服务于实时判断还是事后整理，再解释曲线的时间位置。</p>
@@ -229,6 +229,6 @@
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/course-plot-loader.js?v=4db5d3b5803b" defer data-lab="P14-lab" data-libraries="" data-script="/static/tutorials/python-scientific/p14.js?v=f7179b075ebc"></script><script src="/static/js/biomaterials-courses.js?v=2827fc46fbdb" defer></script><script src="/static/js/python-scientific.js?v=70f7ca084a7f" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

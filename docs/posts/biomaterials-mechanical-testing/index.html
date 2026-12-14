@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="Biomaterial Mechanical Testing: Methods and Protocols">
 <meta property="og:description" content="Plan specimen geometry, hydration, gripping and strain measurement for reproducible biomaterial tests. Follow force-to-stress conversion, diameter-error propagation and reporting choices to obtain mechanical properties with clearly defined test conditions.">
 <meta property="og:type" content="article">
@@ -75,13 +75,13 @@
 <p>Compliance correction is the difference between trusting the machine and trusting the specimen. When load is applied, the frame, load cell, grips, and adapters all deform by a small amount that is not part of the sample. Its relative contribution increases when the specimen is stiff compared with the load train: fixture deformation can then be comparable to specimen extension. For a very compliant specimen the frame contribution is often smaller, although grip slip and end effects still require attention. The standard correction is to measure the machine compliance with a rigid dummy specimen, record its force-displacement response, and subtract that displacement from every subsequent test at the same loading configuration. This correction is configuration-specific; changing the grips, the gauge length, or the loading rate usually changes it, which is another reason protocols that omit fixture details cannot be reproduced.</p>
 
 <p>Grip strategy and environment go together because the worst boundary condition is a clamp that tears the specimen while an ambient air current is simultaneously drying it. For films and thin sheets, adhesive-tabbed specimens spread load over a broad area and keep failure away from the clamp face. For fibers, a small drop of compliant adhesive on a rigid template performs the same function without the stress concentration of serrated jaws. For gels and tissues, saline-filled or temperature-controlled chambers are essential not because they are more realistic but because they make the material state stationary during the test. If an environmental chamber is unavailable, the fallback is to perform the mechanical test inside a humidity-controlled enclosure and to weight the specimen immediately before and after, so that later reviewers can see whether the material changed state during the measurement.</p>
-<img src="/static/images/article-guides/mech-testing-geometry-en.svg" alt="Measure strain inside the gauge section" loading="lazy">
+<img src="/static/images/article-guides/mech-testing-geometry-en.svg" alt="Measure strain inside the gauge section" loading="lazy" width="760" height="540" decoding="async">
 
 <p>Optical markers measure extension within the gauge section. Crosshead travel also includes fixture deformation, grip seating and slip, so it should not automatically be treated as specimen extension.</p>
 
 <h2 id="from-force-displacement-to-stress-strain">From Force-Displacement to Stress-Strain</h2>
 
-<img src="/static/images/posts/biomaterials-mechanical-testing/stress-strain-regions-en.webp" alt="Stress-strain curve with toe, linear, and failure regions annotated" loading="lazy" data-full-src="/static/images/posts/biomaterials-mechanical-testing/stress-strain-regions-en.webp?v=10b63dc8b265" data-image-delivery="original" width="1012" height="693" decoding="async">
+<img src="/static/images/posts/biomaterials-mechanical-testing/stress-strain-regions-en.webp?v=10b63dc8b265" alt="Stress-strain curve with toe, linear, and failure regions annotated" loading="lazy" data-full-src="/static/images/posts/biomaterials-mechanical-testing/stress-strain-regions-en.webp?v=10b63dc8b265" data-image-delivery="original" width="1012" height="693" decoding="async">
 
 <p>Stress is force divided by the cross-sectional area over which it acts, and strain is the change in length divided by an initial reference length. Both definitions hide choices. For engineering stress and strain, the reference geometry is the initial geometry; for true stress and strain, it is the instantaneous current geometry. The two are similar in the small-strain regime and diverge substantially at large extensions, which is precisely the regime that matters for soft materials. A clear statement of which convention is used prevents a 50% disagreement at high strain from being mistaken for a material difference.</p>
 
@@ -97,7 +97,7 @@
 <p>Cyclic loading extends this logic from one curve to a family of curves. Loading a specimen to 5 percent, unloading, loading to 10 percent, unloading, and so on exposes whether the linear-region slope is stable, whether the residual strain accumulates, and whether the hysteresis area grows with each cycle. For many biomaterials the second cycle is much softer than the first, and the third is close to the second; this is exactly the signature of a material that has "remembered" its preparation history in the first cycle and then behaves more reproducibly. Reporting only the first cycle therefore describes the handling history rather than the material, while reporting the third cycle describes a state that is more likely to be reproduced by another laboratory that preconditions in the same way.</p>
 
 <p>For anisotropic materials, the meaning of "one modulus" disappears entirely. A tendon, an aligned electrospun mat, or a woven silk fabric has at least two principal directions, and the ratio between them is often more mechanistically informative than either value alone. Testing should therefore include specimens cut along and across the preferred axis, and the orientation must be defined relative to an unambiguous anatomical or fabrication reference. When only one orientation is possible, the report should say so explicitly, because a "modulus" without an orientation in an anisotropic material is closer to a single sample from a high-dimensional object than to a material constant.</p>
-<img src="/static/images/article-guides/mech-testing-bias-en.svg" alt="Diameter error propagates into modulus" loading="lazy">
+<img src="/static/images/article-guides/mech-testing-bias-en.svg" alt="Diameter error propagates into modulus" loading="lazy" width="760" height="540" decoding="async">
 
 <p>For a circular fiber with fixed force and strain, the calculated modulus scales as d⁻². A diameter overestimate of 10% gives Ereported/Etrue = 1/1.1² ≈ 0.826, or a 17.4% underestimate. The curve is an analytic error-propagation example.</p>
 
@@ -145,6 +145,6 @@
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="Back to top" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script></body>
 </html>

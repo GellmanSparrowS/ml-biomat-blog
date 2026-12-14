@@ -37,16 +37,30 @@ def rewrite_html(content,route=''):
     data=manifest()
     if not data or '<img' not in content:return content
     homepage=route.strip('/') in {'','index.html','en','en/index.html','zh','zh/index.html'}
+    first_figure = True
     def image(match):
+        nonlocal first_figure
         tag=match[0]
         if not tag.lower().startswith('<img'):return tag
         attrs={name.lower():unescape(value) for name,_,value in ATTR.findall(tag)}
         source=attrs.get('data-full-src') or attrs.get('src','')
         key=unquote(urlsplit(source).path)
+        if key.startswith(('/static/images/article-guides/','/static/tutorials/polymer-ai/assets/')) and key.endswith('.svg'):
+            # Reserve the viewBox before the browser evaluates the lazy-load distance.
+            path = (ROOT/key.lstrip('/')).resolve()
+            if path.is_relative_to(ROOT/'static') and path.is_file():
+                with path.open(encoding='utf8') as f:
+                    box = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"',f.read(2048))
+                if box:
+                    factor = 4/3 if '/polymer-ai/' in key else 1
+                    for attr, value in zip(('width','height'),box.groups()):
+                        tag = set_attr(tag,attr,round(float(value)*factor))
+            return set_attr(set_attr(tag,'decoding','async'),'loading','lazy')
         item=data.get(key)
         if not item or not valid_source(item['full'],item['source_sha256']):return tag
         full=item['full'];is_profile='/images/profile/' in full
         is_portrait=full.endswith('/photo-sq.jpg')
+        original=full+'?v='+item['source_sha256'][:12]
         limit=640 if is_portrait else 1280
         variants=[v for v in item['variants'] if v['width']<=limit]
         # The fallback is intentionally a clear medium preview, never a blurry placeholder.
@@ -54,26 +68,37 @@ def rewrite_html(content,route=''):
             fallback_limit=640 if is_profile and not homepage else 960 if is_profile else 1280
             selected=next((v for v in reversed(variants) if v['width']<=fallback_limit),variants[0])
             tag=set_attr(tag,'src',selected['src'])
-            tag=set_attr(tag,'srcset',', '.join(v['src']+' '+str(v['width'])+'w' for v in variants))
+            candidates=[v['src']+' '+str(v['width'])+'w' for v in variants]
+            # Scientific figures can benefit from an extra high-DPI candidate.
+            # Keep full album photos (e.g. 720 -> 2400 px) for the viewer.
+            if ((not is_profile or '/paper-' in full) and
+                    variants[-1]['width'] < item['width'] <= 2*variants[-1]['width']
+                    and item['source_bytes']<=650000):
+                candidates.append(original+' '+str(item['width'])+'w')
+            tag=set_attr(tag,'srcset',', '.join(candidates))
             if is_portrait:sizes='(max-width:760px) clamp(65px, 20vw, 132px), 168px'
             elif homepage and is_profile and '/paper-' not in full:
                 sizes='(max-width:760px) calc(38vw - 26px), (min-width:1160px) 333px, calc((100vw - 162px) / 3)'
             elif is_profile:sizes='(max-width:760px) calc(100vw - 34px), '+('520px' if homepage else '360px')
             else:sizes='(max-width:760px) calc(100vw - 34px), (max-width:1100px) calc(100vw - 90px), 960px'
-            tag=set_attr(tag,'sizes',sizes)
-        tag=set_attr(tag,'data-full-src',full+'?v='+item['source_sha256'][:12])
+            tag=set_attr(tag,'sizes',sizes if is_portrait else 'auto, '+sizes)
+        else:
+            # The lightbox and the inline original must reuse the same cache key.
+            tag=set_attr(tag,'src',original)
+        tag=set_attr(tag,'data-full-src',original)
         tag=set_attr(tag,'data-image-delivery','preview' if variants else 'original')
         if 'width' not in attrs:tag=set_attr(tag,'width',item['width'])
         if 'height' not in attrs:tag=set_attr(tag,'height',item['height'])
         tag=set_attr(tag,'decoding','async')
-        if is_portrait and '/YunhaoYang/' in '/'+route:tag=set_attr(tag,'loading','eager')
+        if is_portrait:
+            tag=set_attr(set_attr(tag,'loading','eager'),'fetchpriority','high')
         else:tag=set_attr(tag,'loading','lazy')
-        if is_profile and '/paper-' in full and (homepage or 'YunhaoYang/' in route):
-            # Reserve the intrinsic ratio before the image approaches the viewport.
-            placeholder = (f"data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'"
-                           f"%20width='{item['width']}'%20height='{item['height']}'/%3E")
-            return (f'<picture style="display:contents"><source media="(scripting: enabled)" '
-                    f'srcset="{placeholder}" data-onview>{tag}</picture>')
+        if '/tutorials/' in full or '/paper-' in full:
+            if first_figure:
+                tag=set_attr(tag,'fetchpriority','high')
+                first_figure=False
+            elif item['source_bytes']>400000 and not variants:
+                tag=set_attr(tag,'fetchpriority','low')
         return tag
     content=TOKENS.sub(image,content)
     # Hidden gallery alternatives need no network request before they are opened.

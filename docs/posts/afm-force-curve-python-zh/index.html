@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="AFM力曲线分析：信号标定与弹性模量拟合">
 <meta property="og:description" content="从 AFM 偏转信号转换为力，完成基线校正与接触点识别，再对压入数据进行拟合。标定几何、解析 Hertz 曲线与 Python 函数共同说明测量通道如何转换为黏附力和具有明确单位的弹性模量。">
 <meta property="og:type" content="article">
@@ -55,7 +55,7 @@
 
 <table><tr><th>阶段</th><th>物理含义</th><th>提取参数</th></tr><tr><td>逼近</td><td>针尖向样品靠近</td><td>接触点、样品刚度</td></tr><tr><td>接触</td><td>针尖压入样品</td><td>弹性模量 (通过拟合)</td></tr><tr><td>回退</td><td>针尖拉离样品</td><td>粘附力、解结合事件</td></tr></table>
 
-<img src="/static/images/posts/afm-force-curve-python/force-curve-zh.webp" alt="AFM力-距离曲线示意图：显示基线、接触点、逼近、回退与粘附回拉" loading="lazy" data-full-src="/static/images/posts/afm-force-curve-python/force-curve-zh.webp?v=32aa9c5b8184" data-image-delivery="original" width="1029" height="711" decoding="async">
+<img src="/static/images/posts/afm-force-curve-python/force-curve-zh.webp?v=32aa9c5b8184" alt="AFM力-距离曲线示意图：显示基线、接触点、逼近、回退与粘附回拉" loading="lazy" data-full-src="/static/images/posts/afm-force-curve-python/force-curve-zh.webp?v=32aa9c5b8184" data-image-delivery="original" width="1029" height="711" decoding="async">
 
 <pre><code class="language-python">
 import numpy as np
@@ -121,7 +121,7 @@ sensitivity = 45.0  # nm/V，偏转灵敏度
 force = deflection_to_force(deflection, k, sensitivity)
 </code></pre>
 
-<img src="/static/images/article-guides/mech-afm-calibration-zh.svg" alt="区分悬臂偏转与样品压入" loading="lazy">
+<img src="/static/images/article-guides/mech-afm-calibration-zh.svg" alt="区分悬臂偏转与样品压入" loading="lazy" width="760" height="540" decoding="async">
 
 <p>标定后由偏转 d = SV 得到力 F = kd。取压向样品为压电位移正方向并扣除偏移后，压入深度为 δ = Δz − d；几何关系明确了压电位移与样品压入的区别。</p>
 
@@ -240,7 +240,7 @@ def fit_youngs_modulus(z_piezo, force, contact_idx,
     return E, E_std
 </code></pre>
 
-<img src="/static/images/article-guides/mech-afm-hertz-zh.svg" alt="由明确参数计算 Hertz 曲线" loading="lazy">
+<img src="/static/images/article-guides/mech-afm-hertz-zh.svg" alt="由明确参数计算 Hertz 曲线" loading="lazy" width="760" height="540" decoding="async">
 
 <p>取 R = 5 μm、ν = 0.5、E = 10 或 30 kPa 计算 Hertz 曲线，可比较相同压入深度下模量对力的影响。模型采用刚性球形压头、均匀弹性半空间与可忽略黏附的假设，图中为解析教学曲线。</p>
 
@@ -334,6 +334,6 @@ def sneddon_cone(indentation, E_star, alpha_deg=18):
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

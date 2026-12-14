@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="常用的机器学习回归模型：从线性基准到梯度提升">
 <meta property="og:description" content="沿着线性回归、正则化、核方法、树集成与梯度提升，理解各类回归模型如何表达输入和数值目标之间的关系。结合残差、交叉验证与误差指标，判断模型复杂度并选择适合数据的方案。">
 <meta property="og:type" content="article">
@@ -143,7 +143,7 @@ plt.show()
 <h2 id="正则化与非线性模型">正则化与非线性模型</h2>
 <h3 id="三-岭回归与-lasso-正则化的艺术">三、岭回归与 Lasso——正则化的艺术</h3>
 
-<img src="/static/images/article-guides/comp-guide-regularization-zh.svg" alt="图中为单位尺度下的 L1 与 L2 约束区域" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-regularization-zh.svg" alt="图中为单位尺度下的 L1 与 L2 约束区域" loading="lazy" width="760" height="500" decoding="async">
 
 <p>图中为单位尺度下的 L1 与 L2 约束区域。L1 边界在坐标轴上有尖角，有助于理解为什么它容易得到部分系数恰好为零的解。</p>
 
@@ -213,7 +213,7 @@ _, coef_path, _ = lasso_path(X_train_sc, y_train, alphas=alphas)
 
 <h3 id="四-多项式回归与特征工程-突破线性枷锁">四、多项式回归与特征工程——突破线性枷锁</h3>
 
-<img src="/static/images/posts/regression-models-ml/poly-zh.webp" alt="多项式回归拟合示意：1 次欠拟合，3 次捕捉非线性趋势" loading="lazy" data-full-src="/static/images/posts/regression-models-ml/poly-zh.webp?v=a8f44b282ee6" data-image-delivery="original" width="1019" height="693" decoding="async">
+<img src="/static/images/posts/regression-models-ml/poly-zh.webp?v=a8f44b282ee6" alt="多项式回归拟合示意：1 次欠拟合，3 次捕捉非线性趋势" loading="lazy" data-full-src="/static/images/posts/regression-models-ml/poly-zh.webp?v=a8f44b282ee6" data-image-delivery="original" width="1019" height="693" decoding="async">
 
 <p>线性回归假设目标值是特征的线性函数，这在很多实际问题中过于简单。应力-应变关系在塑性阶段是非线性的，酶催化反应遵循 Michaelis-Menten 动力学，材料疲劳寿命与应力幅呈幂律关系——这些都是明显的非线性现象。多项式回归（Polynomial Regression）是引入非线性的最简单方式：把原始特征的多项式组合作为新特征，喂给一个普通的线性回归。这个看似简单的思路实际上揭示了机器学习中一个深刻的一般性原理：<strong>特征工程（Feature Engineering）</strong>——通过变换和组合原始特征来提升模型表达能力，往往比直接换用更复杂的模型更有效，且在样本量有限时尤为重要。</p>
 
@@ -265,7 +265,7 @@ evaluate(&quot;Poly(3) + Ridge&quot;, y_test, best_pipe.predict(X_test))
 
 <h3 id="五-支持向量回归-容忍误差的-管道">五、支持向量回归——容忍误差的ε管道</h3>
 
-<img src="/static/images/article-guides/comp-guide-svr-tube-zh.svg" alt="教学示例取 f(x) = x、固定 ε = 0.6" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-svr-tube-zh.svg" alt="教学示例取 f(x) = x、固定 ε = 0.6" loading="lazy" width="760" height="500" decoding="async">
 
 <p>教学示例取 f(x) = x、固定 ε = 0.6。容忍带内的点不产生 ε 不敏感损失；橙色线段只表示误差超过 ε 的部分。</p>
 
@@ -609,6 +609,6 @@ def regression_diagnostics(y_true, y_pred, title=&quot;&quot;):
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

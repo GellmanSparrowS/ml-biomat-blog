@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="让分析程序经得起检查与复用">
 <meta property="og:description" content="一个分析程序往往从解决眼前问题开始：读一张图，找出一个区域，算出面积。后来输入变成几十张图，像素间隔也有不同，函数又被接入报告程序。代码越来越有用，修改它时需要确认的事情…">
 <meta property="og:type" content="website">
@@ -65,14 +65,14 @@
 </section>
 <section id="geometry"><h2>先准备一个能独立算答案的对象</h2>
 <p>测试矩形放在一张 8 行、10 列的空白掩膜里，其中第 2 到第 4 行、第 1 到第 4 列设为真。Python 切片的终点不包含在结果中，所以 <code>mask[2:5, 1:5]</code> 选中三行、四列，共 12 个像素。行间距取 0.2 μm，列间距取 0.3 μm，于是矩形高 0.6 μm、宽 1.2 μm，几何面积为 0.72 μm²。这个期望值从长乘宽得到，独立于函数内部怎样数像素。</p>
-<figure class="science-figure" id="P27-F1"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/19fd269a421abd409c96f874.svg" data-full-src="/static/tutorials/python-scientific/figures/19fd269a421abd409c96f874.svg?v=19fd269a421a" alt="用明确几何定义建立独立期望：12 个选中像素处在 80 个像素的网格中，两个方向间隔不同。" loading="lazy" decoding="async" width="648" height="382" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 1</span>用明确几何定义建立独立期望：12 个选中像素处在 80 个像素的网格中，两个方向间隔不同。</figcaption></figure>
+<figure class="science-figure" id="P27-F1"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/19fd269a421abd409c96f874.svg?v=19fd269a421a" data-full-src="/static/tutorials/python-scientific/figures/19fd269a421abd409c96f874.svg?v=19fd269a421a" alt="用明确几何定义建立独立期望：12 个选中像素处在 80 个像素的网格中，两个方向间隔不同。" loading="lazy" decoding="async" width="648" height="382" data-image-delivery="original" fetchpriority="high"></div><figcaption><span class="figure-counter">图 1</span>用明确几何定义建立独立期望：12 个选中像素处在 80 个像素的网格中，两个方向间隔不同。</figcaption></figure>
 <p>把背景保留在测试图中很有用。如果测试输入恰好全部为真，那么数选中像素与数整个数组元素会得到相同结果，一个错误实现也可能通过。当前矩形周围有背景，数组总共 80 个像素，而选中区域只有 12 个。两种计数在这里明显分开。测试数据的价值因此来自它能区分哪些行为，而不只是它包含多少个数。一个小而有针对性的输入，往往比一张复杂但答案未知的图更能定位问题。</p>
 <p>数值结果可能显示为 <code>0.7200000000000001</code>，这是浮点表示带来的细小差异。pytest 的 <code>approx</code> 用容差比较浮点结果，表达“在约定精度内等于几何期望”。容差应与计算的数值性质相配：计数可以精确比较，经过浮点乘法或较长数值算法的结果则需要相应容差。把一个明显错误的 2.4 或 4.8 放进很宽的容差范围，会掩盖单位或计数错误，因此容差也应服务于科学定义。</p>
 <p>这份测试显式设置相对容差 <code>rel=1e-12</code> 和绝对容差 <code>abs=1e-12</code>。前者允许误差随期望值的大小按万亿分之一缩放，后者给出 10 的负十二次方 μm² 的绝对尺度，比较时采用两者中较大的允许差异。对期望值 0.72 μm²，相对项为 0.72×10 的负十二次方，绝对项更大，因此最终允许差异为 10 的负十二次方 μm²。这个尺度足以容纳本例几次双精度乘法的舍入差异，又远小于漏乘尺度产生的差异。若函数以后加入近似求解或数值积分，应根据相应算法的精度重新选择容差。</p>
 </section>
 <section id="framework"><h2>测试框架怎样把一次检查变成长期保留的能力</h2>
 <p>测试框架的历史积累，形成了几种很实用的分工。Python 标准库的 <code>unittest</code> 受 JUnit 启发，将输入准备、单个检查、检查集合和执行器分别组织起来；它的官方文档也保留了 Kent Beck 关于 Smalltalk 测试模式的早期论文入口。这套思路适合科学代码：准备一个重复使用的几何对象，将不同性质写成独立用例，再由程序统一执行和报告。pytest 在这种自动测试工作方式上提供了简洁的函数与断言写法，使小型分析项目也能方便地保留检查。</p>
-<figure class="science-figure" id="P27-F3"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/7930b97a136dd362cb0c8312.svg" data-full-src="/static/tutorials/python-scientific/figures/7930b97a136dd362cb0c8312.svg?v=7930b97a136d" alt="同一个矩形的几何期望、真实 pytest 失败片段和正确函数通过记录。报告文字来自示例实际运行，指出漏乘列间距如何把0.72变成2.4。" loading="lazy" decoding="async" width="950" height="526" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 2</span>同一个矩形的几何期望、真实 pytest 失败片段和正确函数通过记录。报告文字来自示例实际运行，指出漏乘列间距如何把0.72变成2.4。</figcaption></figure>
+<figure class="science-figure" id="P27-F3"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/7930b97a136dd362cb0c8312.svg?v=7930b97a136d" data-full-src="/static/tutorials/python-scientific/figures/7930b97a136dd362cb0c8312.svg?v=7930b97a136d" alt="同一个矩形的几何期望、真实 pytest 失败片段和正确函数通过记录。报告文字来自示例实际运行，指出漏乘列间距如何把0.72变成2.4。" loading="lazy" decoding="async" width="950" height="526" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 2</span>同一个矩形的几何期望、真实 pytest 失败片段和正确函数通过记录。报告文字来自示例实际运行，指出漏乘列间距如何把0.72变成2.4。</figcaption></figure>
 <p>在本例中，<code>fixture</code> 准备那张带背景的矩形掩膜，每次需要它的测试都获得同样定义的输入。以 <code>test_</code> 开头的函数表示检查条件，<code>assert</code> 写出期望关系。执行 pytest 后，它发现这些函数，逐个运行，并将失败定位到具体断言。为矩形创建一个 fixture，能够避免在多个测试里重复复制数组构造代码；几何对象的定义集中在一处，读者也更容易核对每个检查使用的是同一个输入。</p>
 <p>参数化把一类检查的多个输入列出来。零标定、负标定、非有限标定和尺度数量不正确，都属于标定输入违反定义的情况。<code>pytest.mark.parametrize</code> 让同一个检查函数分别接收这些参数，每种情况独立报告。<code>pytest.raises(ValueError)</code> 则表示这次调用应当明确拒绝输入。这里抛出预期异常就是正确行为，因此测试成功包含两类结果：有效输入得到正确面积，以及无效输入得到明确说明。</p>
 <div class="code-example" id="code-C2" data-filename="test_measurement.py"><div class="code-head"><h3>独立几何、输入边界与规律检查</h3><div class="code-actions"><button data-copy data-i18n="copy">复制</button><button data-download-code data-i18n="download">下载</button></div></div><p class="code-explanation">13 项 pytest 检查实际运行，期望值来自几何和对象定义。</p><pre tabindex="0"><code><span class="sd">&quot;&quot;&quot;Expected values come from geometry and input definitions.&quot;&quot;&quot;</span>
@@ -130,7 +130,7 @@
 </section>
 <section id="diagnosis"><h2>看清一组测试究竟发现了什么</h2>
 <p>下面的矩阵来自实际执行的八类诊断条件。列分别对应正确实现和三种有意改变过的实现，行对应具体输入，单元格中的 PASS 或 FAIL 表示该实现是否符合这一行的预期。第一行的单位方格恰好让四种实现都通过：它没有背景、尺度都为 1、输入也有效。接下来增加带背景的非等间距矩形，漏乘尺度和数完整数组两种错误便显现出来；再加入无效标定与错误数组类型，省略输入检查的问题也能被区分。</p>
-<figure class="science-figure" id="P27-F2"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/9a1f42d910af94c4153af11d.svg" data-full-src="/static/tutorials/python-scientific/figures/9a1f42d910af94c4153af11d.svg?v=9a1f42d910af" alt="八类条件实际运行得到的诊断矩阵。每个 PASS 表示满足该行预期，包括有效输入的数值与无效输入的预期异常。" loading="lazy" decoding="async" width="893" height="461" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 3</span>八类条件实际运行得到的诊断矩阵。每个 PASS 表示满足该行预期，包括有效输入的数值与无效输入的预期异常。</figcaption></figure>
+<figure class="science-figure" id="P27-F2"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/9a1f42d910af94c4153af11d.svg?v=9a1f42d910af" data-full-src="/static/tutorials/python-scientific/figures/9a1f42d910af94c4153af11d.svg?v=9a1f42d910af" alt="八类条件实际运行得到的诊断矩阵。每个 PASS 表示满足该行预期，包括有效输入的数值与无效输入的预期异常。" loading="lazy" decoding="async" width="893" height="461" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 3</span>八类条件实际运行得到的诊断矩阵。每个 PASS 表示满足该行预期，包括有效输入的数值与无效输入的预期异常。</figcaption></figure>
 <p>矩阵中的失败信息应沿着输入与期望来解释，而不是只数有多少个绿色格子。漏乘尺度的实现通过了六类条件，是因为它仍保留输入检查，也恰好能处理零面积与单位方格；真正揭示其几何错误的是非单位尺度的矩形和双向尺度加倍条件。省略验证的实现则能够算对有效输入，但会继续接受无效标定、三维数组和灰度数组。不同错误留下不同的失败形状，矩阵把这些区别集中呈现出来。</p>
 <p>交互中可以选择启用哪些条件，观察哪些改动会被当前测试集合发现。先只保留单位方格，再加入矩形，最后加入负标定，诊断能力会随之变化。点击某个用例或切换实现后，输入说明、独立期望和实际结果同时更新。这里的数据来自 Python 对各实现的真实执行；页面通过选择已有结果帮助理解检查组合，而不把测试数量直接换成一个泛化的可靠性分数。</p>
 <p>阅读一次真实失败时，可以先找函数名 <code>test_missing_column_spacing</code>，再看报告中的 <code>Obtained</code> 和 <code>Expected</code>。本例观察值为 2.4000000000000004，期望是 0.72±1.0e-12；输入仍是那块 12 像素矩形。回到几何关系，12 乘行间距 0.2 恰好得到 2.4，说明列间距 0.3 漏掉了。补回这一乘法得到 0.72，再运行独立测试集即可核对修正。<code>failure_demo.py</code> 专门保留这个教学失败，由主程序单独调用；其返回状态为 1，正确函数的测试集返回状态为 0。</p>
@@ -301,6 +301,6 @@ python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> <
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/course-plot-loader.js?v=4db5d3b5803b" defer data-lab="P27-lab" data-libraries="" data-script="/static/tutorials/python-scientific/p27.js?v=d952ae670649"></script><script src="/static/js/biomaterials-courses.js?v=2827fc46fbdb" defer></script><script src="/static/js/python-scientific.js?v=70f7ca084a7f" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

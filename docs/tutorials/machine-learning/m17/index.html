@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="让回答带着证据：检索、工具与智能体">
 <meta property="og:description" content="一家人准备周五去天文馆：两名成人、三名六至十五岁的儿童，白天参观后还想上屋顶看星星。他们需要知道总票价、夜间开放时间，以及是否要预约。把这些问题交给语言模型，流畅的句子很…">
 <meta property="og:type" content="website">
@@ -36,14 +36,14 @@
 <p>一家人准备周五去天文馆：两名成人、三名六至十五岁的儿童，白天参观后还想上屋顶看星星。他们需要知道总票价、夜间开放时间，以及是否要预约。把这些问题交给语言模型，流畅的句子很容易得到，准确的答案却取决于几件具体的事：票价属于哪一家场馆、网页是不是现行版本、白天开放时间能否用于夜间活动，以及儿童是否落在优惠年龄范围内。检索增强生成与工具调用，就是把这些需要外部信息和实际计算的环节接进回答过程。</p>
 <p>可以把系统想成一名带着资料夹的讲解员。资料夹负责提供可定位的记录，计算器负责可靠地计算人数与价格，讲解员负责把问题拆开、选择记录、组织说明。资料夹里放错版本，讲解员再熟练也会引用旧票价；计算器的数字输错，算得再精确也回答不了原问题。设计系统时，要把“找到相关材料”“读懂材料”“使用合适工具”和“解释结果”分开观察，这样才知道下一步应改善哪一部分。</p>
 <p>本章用十八条原创的虚构参观指南搭建一个完全离线的小系统，场馆、规则和 credits 票价都是教学设定。其中一条是旧版票价，一条属于工作人员，两条记录专门用来区分相近主题和不可信指令。实验真正运行关键词检索、低维向量检索、混合排序、一个可训练重排器和有类型的工具调用。最终回答由证据抽取与固定模板组成，控制器按明确规则执行；这使每个结果都能逐条核对。随后把同样的数据接口扩展到语言模型生成与多步决策，理解两者增加的能力和评价工作。</p>
-<figure class="science-figure" id="M17-F1"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/bd7d412ee4aa0b43ff21f022.svg" data-full-src="/static/tutorials/machine-learning/figures/bd7d412ee4aa0b43ff21f022.svg?v=bd7d412ee4aa" alt="虚构参观指南中的实际证据流：版本与权限筛选、候选排序、票价计算和两条引用各有可检查输入输出。" loading="lazy" decoding="async" width="628" height="319" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 1</span>虚构参观指南中的实际证据流：版本与权限筛选、候选排序、票价计算和两条引用各有可检查输入输出。</figcaption></figure>
+<figure class="science-figure" id="M17-F1"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/bd7d412ee4aa0b43ff21f022.svg?v=bd7d412ee4aa" data-full-src="/static/tutorials/machine-learning/figures/bd7d412ee4aa0b43ff21f022.svg?v=bd7d412ee4aa" alt="虚构参观指南中的实际证据流：版本与权限筛选、候选排序、票价计算和两条引用各有可检查输入输出。" loading="lazy" decoding="async" width="628" height="319" data-image-delivery="original" fetchpriority="high"></div><figcaption><span class="figure-counter">图 1</span>虚构参观指南中的实际证据流：版本与权限筛选、候选排序、票价计算和两条引用各有可检查输入输出。</figcaption></figure>
 </section>
 <section id="M17-documents"><h2>2. 文档先变成可以正确引用的片段</h2>
 <p>读入文档与读懂文档结构并非同一件事。PDF 的双栏文字可能被抽取成交错顺序，表格中的价格可能离开行标题，扫描页需要文字识别，而网页菜单和页脚又会反复出现。解析阶段应保存标题、段落、表格行列和页码等关系，再清理重复装饰。比如“儿童：6 credits”若被拆成只剩数字的一行，后续模型很难判断这是票价、年龄还是开放时间。表格可以连同行列标题转成一句完整记录，图中的条件和单位也应跟随内容保留。</p>
 <p>每块内容都要带上稳定编号、所属文档、版本、可见范围和原文位置。本例 D02 是现行票价，D14 是旧版票价；它们可能共享大量关键词，但是否可用由版本字段决定。D15 的工作人员记录在建立访客检索集时就被排除，读取工具还会再次检查范围。前一次过滤避免不适合的内容进入候选和缓存，后一次检查保护直接按编号读取的入口。权限不是检索相似度中的一个小加分项，而是候选能否进入计算的条件。</p>
 <p>分块的目标是让一段内容既能独立理解，又不会被大量无关材料稀释。过短的块容易丢掉主语、例外条款和相邻数值；过长的块提高上下文成本，并可能把多个不同问题揉在一起。按标题和段落切分通常比固定字符数更贴近文档意义，长段落再按长度细分。相邻窗口保留重叠，可以让跨边界的句子完整出现，但同一事实会多次入库，需要在评价和上下文拼接时去重。中文还需区别字数与模型 token 数，后者才对应实际上下文预算。</p>
 <p>图中用一个明确的边界实验说明这个取舍：两个价格出现在从零编号的第十四与第十九个词上。八词无重叠窗口把它们切开，八词窗口保留四词重叠后，起点为十二的窗口便能同时容纳二者；块数量也由四个增加为七个。十六词无重叠窗口同样在两个价格之间切开，因此更长并不保证这一对信息恰好完整。实际应在一组代表性问题上检查所需事实能否被找齐，并保留能够回到原段落的链接。</p>
-<figure class="science-figure" id="M17-F4"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/0e5dd95124e80801456b52a7.svg" data-full-src="/static/tutorials/machine-learning/figures/0e5dd95124e80801456b52a7.svg?v=0e5dd95124e8" alt="两个价格在零起点的第14与19词。左图0/1表示是否至少有一块包含两者，右图显示窗口数量；重叠改变覆盖也增加块数。" loading="lazy" decoding="async" width="728" height="246" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 2</span>两个价格在零起点的第14与19词。左图0/1表示是否至少有一块包含两者，右图显示窗口数量；重叠改变覆盖也增加块数。</figcaption></figure>
+<figure class="science-figure" id="M17-F4"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/0e5dd95124e80801456b52a7.svg?v=0e5dd95124e8" data-full-src="/static/tutorials/machine-learning/figures/0e5dd95124e80801456b52a7.svg?v=0e5dd95124e8" alt="两个价格在零起点的第14与19词。左图0/1表示是否至少有一块包含两者，右图显示窗口数量；重叠改变覆盖也增加块数。" loading="lazy" decoding="async" width="728" height="246" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 2</span>两个价格在零起点的第14与19词。左图0/1表示是否至少有一块包含两者，右图显示窗口数量；重叠改变覆盖也增加块数。</figcaption></figure>
 </section>
 <section id="M17-retrieval"><h2>3. 关键词与向量，怎样给同一批资料排序</h2>
 <p>搜索引擎长期面对一个朴素问题：哪段文字更值得先读。倒排索引把一个词映射到包含它的文档，避免每次查询都扫描全部文字；BM25 再考虑词是否稀有、在某篇文档里出现多少次，以及文档是否很长。它的词频增益会逐渐饱和：同一个词重复十遍，不应自动获得出现一次时十倍的相关性。长度修正则减少长文仅靠词多就占优势的现象。Apache Lucene 的实现保留了这一方法与早期信息检索研究的联系，今天它仍是很实用的检索起点。</p>
@@ -61,7 +61,7 @@
 <p>本例的重排器采用四个可解释特征：按当前查询最大值归一化的 BM25、TF–IDF 余弦、八维 LSA 余弦，以及查询词在段落中出现的比例。标准化后由逻辑回归学习相关与不相关的区别。十五个训练问题各对应十六个候选，共二百四十对，其中十五对为相关标签；类别权重用于平衡正负样本。评价使用另外十五种问法，文档集合相同。这测试的是在同一资料库内改写问题后的排序，不是面对全新领域或全新资料库的迁移。</p>
 <p>它只重排 RRF 的前六个候选，其他候选保持原顺序。这个限制揭示了重排的边界：若真正需要的证据没有进入前六，再好的候选比较器也无从把它选回来。因此应先看候选召回，再看重排后的前位精度，并记录两阶段各自的时间。对大型模型还应评价上下文长度、截断位置和批处理大小；一个把关键例外条款截掉的交叉编码器，可能对剩下的相似文字给出很高分数。</p>
 <p>实验的关键词检索在十五个评价问题上都把指定证据排第一；LSA 为十三个，RRF 为十四个，特征重排后为十五个。四种方法的前三位召回都为一。图中逐问题名次能让读者看到差异来自哪一行，而不会被一个均值掩盖。这里的问题仍有较明显的关键词线索，压缩表示带来的泛化并非必须；真实项目可以补充同义改写、否定、数字约束和跨段组合问题，再检查是否需要更复杂的表示与阅读模型。</p>
-<figure class="science-figure" id="M17-F2"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/aa3d07e8edd9d6b2e6441e84.svg" data-full-src="/static/tutorials/machine-learning/figures/aa3d07e8edd9d6b2e6441e84.svg?v=aa3d07e8edd9" alt="十五个评价问题，每个指定一块相关片段。左图为名次，右图为同一批问题的Recall@1、Recall@3与MRR；Ranker只重排RRF前六块。" loading="lazy" decoding="async" width="872" height="397" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 3</span>十五个评价问题，每个指定一块相关片段。左图为名次，右图为同一批问题的Recall@1、Recall@3与MRR；Ranker只重排RRF前六块。</figcaption></figure>
+<figure class="science-figure" id="M17-F2"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/aa3d07e8edd9d6b2e6441e84.svg?v=aa3d07e8edd9" data-full-src="/static/tutorials/machine-learning/figures/aa3d07e8edd9d6b2e6441e84.svg?v=aa3d07e8edd9" alt="十五个评价问题，每个指定一块相关片段。左图为名次，右图为同一批问题的Recall@1、Recall@3与MRR；Ranker只重排RRF前六块。" loading="lazy" decoding="async" width="872" height="397" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 3</span>十五个评价问题，每个指定一块相关片段。左图为名次，右图为同一批问题的Recall@1、Recall@3与MRR；Ranker只重排RRF前六块。</figcaption></figure>
 </section>
 <section id="M17-rag"><h2>5. 找到材料后，怎样让回答保留证据关系</h2>
 <p>RAG 将可更新的外部资料与语言模型的生成能力联系起来。Lewis 等人在二〇二〇年的工作中把参数化语言模型和可检索的非参数记忆组合训练，并讨论整段生成使用同一证据或逐 token 使用不同证据的方式。今天常见的工程管线通常先固定检索，再把少量片段放进提示；这与原论文中的联合训练和概率处理存在实现差别。它们共有的关键问题是：回答如何依赖取回的内容，以及改变资料后，答案是否跟着证据变化。</p>
@@ -82,7 +82,7 @@
 <p>记忆也应按用途保存。当前任务的工作记忆包括尚缺的屋顶时间、已读取的价格版本和已完成的计算；跨任务记忆可能保存用户明确给出的稳定偏好；资料库则保存有来源和版本的外部知识。把这三者混成一个聊天历史，容易让旧条件进入新任务。摘要可以节约上下文，但数字、否定和未完成状态应保留为结构化字段。例如“屋顶需预约，天气差取消”若被压缩成“可上屋顶”，后续行动已经改变了条件。</p>
 <p>多步流程需要停止条件与错误恢复。一次工具超时后，可以按有上限的策略重试；读取发现资料已过期，应重新检索有效版本；同一问题和同一结果反复出现，则可以识别循环并改换查询。对有外部副作用的工具，还需区分“请求没有完成”和“请求完成但回复丢失”，通过操作编号避免重复执行。这样的状态管理来自可靠软件系统的经验，与模型选词能力共同决定任务是否最终完成。</p>
 <p>图中五次实际工具调用得到票价四十二 credits 和周五二十点至二十二点的屋顶时段。代码中的决策分支是可读的固定控制器，检索与重排才是其中实际计算和学习的部分。将控制器替换为模型后，可保留同一工具契约和状态记录，再测量任务完成率、平均调用次数、循环次数和费用。多个智能体适合拥有不同工具、知识或检查职责的任务；若它们只是重复同一份上下文和同一判断，数量增加并没有增加独立证据。</p>
-<figure class="science-figure" id="M17-F3"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/1185e26bfb322fa4ea2d2678.svg" data-full-src="/static/tutorials/machine-learning/figures/1185e26bfb322fa4ea2d2678.svg?v=1185e26bfb32" alt="左图是保存到trace.json的五次真实调用；右图是五个程序权限/契约检查。测试结果描述这些明确条件，不是语言模型注入抵抗率。" loading="lazy" decoding="async" width="800" height="332" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 4</span>左图是保存到trace.json的五次真实调用；右图是五个程序权限/契约检查。测试结果描述这些明确条件，不是语言模型注入抵抗率。</figcaption></figure>
+<figure class="science-figure" id="M17-F3"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/1185e26bfb322fa4ea2d2678.svg?v=1185e26bfb32" data-full-src="/static/tutorials/machine-learning/figures/1185e26bfb322fa4ea2d2678.svg?v=1185e26bfb32" alt="左图是保存到trace.json的五次真实调用；右图是五个程序权限/契约检查。测试结果描述这些明确条件，不是语言模型注入抵抗率。" loading="lazy" decoding="async" width="800" height="332" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 4</span>左图是保存到trace.json的五次真实调用；右图是五个程序权限/契约检查。测试结果描述这些明确条件，不是语言模型注入抵抗率。</figcaption></figure>
 </section>
 <section id="M17-evaluation"><h2>8. 完整实验与评价：从相关片段到最终答案</h2>
 <p>完整程序创建十八条记录，过滤旧版与工作人员记录后，用十六条建立索引。TF–IDF 与八维 LSA 只拟合文档；逻辑回归重排器使用十五个训练问题，另十五个问题用于评价，问法彼此不同。所有排序、标签、语料和工具轨迹都保存下来。查询文本使用英语以保持这个最小分词器清楚可读，中文正文与英文正文展示同一实验；换成中文资料时，应采用适合中文的分词或字符特征，并重新建立评价问题。</p>
@@ -250,6 +250,6 @@
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/course-plot-loader.js?v=4db5d3b5803b" defer data-lab="M17-lab" data-libraries="" data-script="/static/tutorials/machine-learning/m17.js?v=46ad36bbd4ab"></script><script src="/static/js/biomaterials-courses.js?v=2827fc46fbdb" defer></script><script src="/static/js/python-scientific.js?v=70f7ca084a7f" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

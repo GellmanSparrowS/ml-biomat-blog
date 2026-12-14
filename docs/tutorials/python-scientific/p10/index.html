@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="坐标、矩阵与一把可靠的图像尺">
 <meta property="og:description" content="给一根细纤维拍照后，我们很容易在图上数出它跨过了多少个像素。像素是图像中的采样位置，它还没有告诉我们纤维在现实中有多长。同一根纤维换一个放大倍数，可以占据完全不同的像素数…">
 <meta property="og:type" content="website">
@@ -44,7 +44,7 @@
 <p>如果把整支箭头逆时针转90°，它会指向(-1,2) mm。新位置的横坐标为负，表示在原点左边；它并没有产生“负长度”。转动前后的距离都是根号5 mm，约2.236 mm。这个手算例子很适合检查程序：如果旋转后得到(1,-2)，方向转反了；如果得到(0,0)，则很可能把矩阵运算误写成了另一种操作。理解坐标的几何含义之后，几行数字就具有了可检验的物理意义。</p>
 <p>在NumPy中，我们把多个点排成一个二维数组，每一行是一点，每一列是一种坐标分量。矩形的四个顶点因此构成形状为(4,2)的数组。这里的4表示点数，2表示每一点有两个分量；它与上一章“每一行是一轮实验”的数组外形相似，但两条轴的含义已经不同。对这个数组调用<code>np.linalg.norm(points, axis=1)</code>，就是在每行内部把两个分量合成一个长度，结果有四个数。省略轴参数会把整个数组合成一个数，回答的便不是逐个顶点离原点多远。</p>
 <p>原点的选择也要始终一致。矩形四个顶点到左下角的距离依次是0、10、约10.770、4 mm；若把原点改成矩形中心，这四个距离都会改变，而任意两顶点之间的距离保持不变。计算两点距离时，先用终点坐标减去起点坐标，再对所得位移向量求长度，就会自然消去共同的坐标原点。这也是图像测量常常先求两点之差的原因。</p>
-<figure class="science-figure" id="P10-F1"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/8554335f5254083deae87940.svg" data-full-src="/static/tutorials/python-scientific/figures/8554335f5254083deae87940.svg?v=8554335f5254" alt="原始蓝色矩形与红色旋转矩形、单位方向箭头和保持不变的四个距离。" loading="lazy" decoding="async" width="901" height="563" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 1</span>同一矩形在标定后的毫米坐标中逆时针旋转30°。右上角画出旋转矩阵两列对应的单位方向；右下角逐个比较顶点到原点的距离。几何面板横纵等比例。</figcaption></figure></section>
+<figure class="science-figure" id="P10-F1"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/8554335f5254083deae87940.svg?v=8554335f5254" data-full-src="/static/tutorials/python-scientific/figures/8554335f5254083deae87940.svg?v=8554335f5254" alt="原始蓝色矩形与红色旋转矩形、单位方向箭头和保持不变的四个距离。" loading="lazy" decoding="async" width="901" height="563" data-image-delivery="original" fetchpriority="high"></div><figcaption><span class="figure-counter">图 1</span>同一矩形在标定后的毫米坐标中逆时针旋转30°。右上角画出旋转矩阵两列对应的单位方向；右下角逐个比较顶点到原点的距离。几何面板横纵等比例。</figcaption></figure></section>
 
 <section id="P10-matrix-section"><h2>矩阵的两列，描述两根方向箭头怎样转动</h2>
 <p>一个平面方向可以由“向右一单位”和“向上一单位”这两根基本箭头组合出来。点(2,1)就是两根水平单位箭头，加上一根竖直单位箭头。旋转时，只要知道这两根基本箭头分别转到哪里，就能把原来的组合一起转过去。旋转矩阵的第一列记录水平单位箭头的新分量，第二列记录竖直单位箭头的新分量。矩阵乘法所做的，正是按原来两个分量给这两列加权，再相加。</p>
@@ -59,7 +59,7 @@
 <p>从第一条与最后一条记录可以算出斜率为20 px/mm、截距为1 px。这条线在本例中恰好也是使用所有记录的最小二乘解，但其他两点连线不一定给出同一结果。例如用0 mm和2 mm处的读数，会得到20.5 px/mm。选择哪两个点会影响答案，正说明我们需要一种利用全部记录的共同规则。六条记录对应的拟合读数为1、41、81、121、161、201 px，观测值减去拟合值后得到0、1、-1、-1、1、0 px。</p>
 <p>这些差值叫残差。正残差表示该次读数位于拟合线的上方，负残差表示位于下方。残差与测量中不可直接知道的真实误差并不是同一个概念：残差以所选模型的拟合值为参照，可以从现有数据直接计算。把残差单独画出来尤其有用，因为纵坐标从原图的两百多像素缩小到几个像素，小差异便清楚可见。如果残差随长度持续弯曲，就值得检查线性关系、镜头畸变或读数方法；这种形状信息不会从一条看似很直的标定曲线自动显现。</p>
 <p>获得20 px/mm的尺度后，200 px的位移对应10 mm，80 px对应4 mm。这里换算的是相对某个图像点的位移，所以两端读数相减时，1 px的共同截距已经抵消。若要把标尺上的某个绝对像素读数还原为标尺位置，则需要先减去截距，再除以斜率。例如81 px还原为4 mm。把位置与位移区分开，就能解释为什么完整的标定模型里有截距，而矩形边长的计算只用了斜率。</p>
-<figure class="science-figure" id="P10-F2"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/4c9884108de262cd3ea821c1.svg" data-full-src="/static/tutorials/python-scientific/figures/4c9884108de262cd3ea821c1.svg?v=4c9884108de2" alt="带单位的标定直线、六个有正负号的残差及设计矩阵数据表。" loading="lazy" decoding="async" width="901" height="584" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 2</span>六条构造的标定记录给出20 px/mm与1 px。完整读数与残差分别绘图，并与设计矩阵逐行对应；残差平方和为4 px²。</figcaption></figure></section>
+<figure class="science-figure" id="P10-F2"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/4c9884108de262cd3ea821c1.svg?v=4c9884108de2" data-full-src="/static/tutorials/python-scientific/figures/4c9884108de262cd3ea821c1.svg?v=4c9884108de2" alt="带单位的标定直线、六个有正负号的残差及设计矩阵数据表。" loading="lazy" decoding="async" width="901" height="584" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 2</span>六条构造的标定记录给出20 px/mm与1 px。完整读数与残差分别绘图，并与设计矩阵逐行对应；残差平方和为4 px²。</figcaption></figure></section>
 
 <section id="P10-squares-section"><h2>最小二乘从观测问题中长出来</h2>
 <p>十九世纪初的天文学和大地测量已经面对同一种困难：观测可以做很多次，却很难让所有读数同时精确符合少数几个未知参数。勒让德在1805年出版的彗星轨道研究中讨论了这种不完全吻合，并在附录中提出最小二乘方法，还将它用于法国子午线测量。方法的关键是为所有残差建立一个共同目标，让它们的平方和尽可能小。今天的显微标定与当时研究的具体对象相差很大，但“多条观测共同确定少数参数”的结构延续了下来。</p>
@@ -67,7 +67,7 @@
 <p>直接把正负残差相加会互相抵消：本例六个残差加起来是0 px，却仍有四个读数偏离拟合线。平方之后，每项贡献都非负，1 px和-1 px都贡献1 px²，最后得到4 px²。平方还会让较大的偏离受到更强的强调，例如3 px的偏离贡献9 px²。绝对值之和也能作为另一种目标，但对应不同的优化问题。最小二乘的名称明确告诉我们，这里选定的衡量标准是平方和。</p>
 <p>下面的等高线图把斜率与截距作为两个坐标轴，每一组参数都能产生一条标定线，并据此算出一个残差平方和。同一条等高线上的参数组合具有相同的总平方偏离，向中心移动时这个数逐渐减小。长而倾斜的椭圆说明两种参数可以部分补偿：斜率略微提高时，降低截距能让中间区域的预测变化较小。选择较宽的标定范围，可以让比例与零点的作用更容易区分。</p>
 <p>如果强制截距为0，参数只能沿图中截距为0的水平线变化。程序得到的斜率约20.136364 px/mm，残差平方和约5.909091 px²，超过自由拟合的4 px²。这里的差别来自我们对零点的约束，而不是程序忽然更不精确了。只有实验定义确实保证两套零点重合时，固定零截距才表达了合适的关系。本例对六条读数采用同等权重，并把已知标尺位置当作足够准确的输入；若读数精度明显不同，可以按各自的不确定度建立加权拟合，若横坐标本身也有显著误差，则需要同时处理两方向的误差结构。</p>
-<figure class="science-figure" id="P10-F3"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/91409af48bdc170394803433.svg" data-full-src="/static/tutorials/python-scientific/figures/91409af48bdc170394803433.svg?v=91409af48bdc" alt="斜率与截距平面上的残差平方和等高线及两种模型的残差比较。" loading="lazy" decoding="async" width="901" height="548" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 3</span>以本章数据演示勒让德1805年提出的平方和目标。等高线来自实际计算的残差平方和；固定零截距限制了参数选择，使平方和从4增至约5.909 px²。</figcaption></figure></section>
+<figure class="science-figure" id="P10-F3"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/91409af48bdc170394803433.svg?v=91409af48bdc" data-full-src="/static/tutorials/python-scientific/figures/91409af48bdc170394803433.svg?v=91409af48bdc" alt="斜率与截距平面上的残差平方和等高线及两种模型的残差比较。" loading="lazy" decoding="async" width="901" height="548" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 3</span>以本章数据演示勒让德1805年提出的平方和目标。等高线来自实际计算的残差平方和；固定零截距限制了参数选择，使平方和从4增至约5.909 px²。</figcaption></figure></section>
 
 <section id="P10-solving-section"><h2>把六条关系排成矩阵，让NumPy求解</h2>
 <p>一条直线只有斜率与截距两个未知量，我们却有六条记录。把每个长度与一个常数1排成一行，就得到形状为(6,2)的设计矩阵。第一列乘斜率，第二列乘截距，逐行相加后恰好得到六个预测像素读数。这里的1表示每条记录都包含同一个零点项；它不表示多测了一种物理量。设计矩阵的两列还具有不同单位，长度列为mm，常数列无量纲，各自乘上对应系数后统一得到px。</p>
@@ -254,6 +254,6 @@
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/course-plot-loader.js?v=4db5d3b5803b" defer data-lab="P10-lab" data-libraries="" data-script="/static/tutorials/python-scientific/p10.js?v=67abf4ff9fa1"></script><script src="/static/js/biomaterials-courses.js?v=2827fc46fbdb" defer></script><script src="/static/js/python-scientific.js?v=70f7ca084a7f" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

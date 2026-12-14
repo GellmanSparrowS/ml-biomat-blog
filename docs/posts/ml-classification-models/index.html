@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="Classification Models, Metrics and Validation">
 <meta property="og:description" content="Compare logistic regression, support vector machines, trees, ensembles, nearest neighbors, and naive Bayes. Read class probabilities and confusion matrices, then choose metrics and validation procedures that match the cost of classification errors.">
 <meta property="og:type" content="article">
@@ -46,7 +46,7 @@
 <div class="content">
 <details class="toc" open><summary>Contents</summary><ul><li class="toc-h2"><a href="#1-what-is-classification-from-labels-to-decision-boundaries">1. What Is Classification — From Labels to Decision Boundaries</a></li><li class="toc-h2"><a href="#core-algorithms">Core Algorithms</a></li><li class="toc-h3"><a href="#2-logistic-regression-linear-classification-through-a-probabilistic-lens">2. Logistic Regression — Linear Classification Through a Probabilistic Lens</a></li><li class="toc-h3"><a href="#3-support-vector-machines-the-widest-possible-margin">3. Support Vector Machines — The Widest Possible Margin</a></li><li class="toc-h3"><a href="#4-decision-trees-transparent-rule-based-classification">4. Decision Trees — Transparent, Rule-Based Classification</a></li><li class="toc-h3"><a href="#5-random-forests-and-ensemble-learning-the-wisdom-of-crowds">5. Random Forests and Ensemble Learning — The Wisdom of Crowds</a></li><li class="toc-h3"><a href="#6-k-nearest-neighbors-the-laziest-learner">6. k-Nearest Neighbors — The Laziest Learner</a></li><li class="toc-h3"><a href="#7-naive-bayes-the-minimalist-philosophy-of-probabilistic-inference">7. Naive Bayes — The Minimalist Philosophy of Probabilistic Inference</a></li><li class="toc-h2"><a href="#evaluation-and-model-selection">Evaluation and Model Selection</a></li><li class="toc-h3"><a href="#8-evaluation-metrics-accuracy-is-just-the-beginning">8. Evaluation Metrics — Accuracy Is Just the Beginning</a></li><li class="toc-h3"><a href="#9-a-practical-model-selection-guide-no-free-lunch">9. A Practical Model-Selection Guide — No Free Lunch</a></li><li class="toc-h2"><a href="#references">References</a></li></ul></details><h2 id="1-what-is-classification-from-labels-to-decision-boundaries">1. What Is Classification — From Labels to Decision Boundaries</h2>
 
-<img src="/static/images/posts/ml-classification-models/boundary-en.webp" alt="Two-class points separated by a decision boundary in a 2D feature space" loading="lazy" data-full-src="/static/images/posts/ml-classification-models/boundary-en.webp?v=2607cff0b088" data-image-delivery="original" width="1024" height="712" decoding="async">
+<img src="/static/images/posts/ml-classification-models/boundary-en.webp?v=2607cff0b088" alt="Two-class points separated by a decision boundary in a 2D feature space" loading="lazy" data-full-src="/static/images/posts/ml-classification-models/boundary-en.webp?v=2607cff0b088" data-image-delivery="original" width="1024" height="712" decoding="async">
 
 <p>Classification is the most fundamental and widely applied task in supervised machine learning. Its goal is straightforward: given an input sample, determine which predefined category it belongs to. This description may sound deceptively simple, but nearly every scientific or engineering problem that requires a "judgment call" can be framed within this structure. Distinguishing healthy cells from cancerous ones in microscopy images, identifying cracks versus intact regions in X-ray scans, differentiating fatigue fracture from ductile failure in materials testing — all of these are classification problems. Whether a classification model can be built that is accurate, interpretable, and computationally efficient often determines the scientific ceiling of a computational research project.</p>
 
@@ -84,7 +84,7 @@ X_test  = scaler.transform(X_test)   # Apply training statistics only
 <h2 id="core-algorithms">Core Algorithms</h2>
 <h3 id="2-logistic-regression-linear-classification-through-a-probabilistic-lens">2. Logistic Regression — Linear Classification Through a Probabilistic Lens</h3>
 
-<img src="/static/images/article-guides/comp-guide-sigmoid-en.svg" alt="Logistic regression maps the linear score z to a probability through the sigmoid function" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-sigmoid-en.svg" alt="Logistic regression maps the linear score z to a probability through the sigmoid function" loading="lazy" width="760" height="500" decoding="async">
 
 <p>Logistic regression maps the linear score z to a probability through the sigmoid function. A threshold of 0.5 corresponds to z = 0; changing the threshold changes the class decision without changing the fitted probabilities.</p>
 
@@ -373,7 +373,7 @@ print(&quot;Feature means per class:\n&quot;, gnb.theta_)
 <h2 id="evaluation-and-model-selection">Evaluation and Model Selection</h2>
 <h3 id="8-evaluation-metrics-accuracy-is-just-the-beginning">8. Evaluation Metrics — Accuracy Is Just the Beginning</h3>
 
-<img src="/static/images/article-guides/comp-guide-confusion-matrix-en.svg" alt="The 20 teaching predictions contain eight true positives, nine true negatives, two false positives, and one false negative" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-confusion-matrix-en.svg" alt="The 20 teaching predictions contain eight true positives, nine true negatives, two false positives, and one false negative" loading="lazy" width="760" height="460" decoding="async">
 
 <p>The 20 teaching predictions contain eight true positives, nine true negatives, two false positives, and one false negative. Precision, recall, and accuracy use different denominators and therefore answer different questions.</p>
 
@@ -499,6 +499,6 @@ plt.show()
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="Back to top" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

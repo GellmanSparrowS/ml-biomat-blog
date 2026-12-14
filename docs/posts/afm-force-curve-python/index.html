@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="Practical AFM Force Curve Analysis with Python">
 <meta property="og:description" content="Convert AFM deflection into force, correct the baseline and identify contact before fitting indentation data. Calibration geometry, analytic Hertz curves and Python functions connect measured channels to adhesion and elastic modulus with explicit units.">
 <meta property="og:type" content="article">
@@ -57,7 +57,7 @@
 
 <table><tr><th>Segment</th><th>What happens</th><th>What you extract</th></tr><tr><td>Approach</td><td>Tip approaches surface</td><td>Contact point, sample stiffness</td></tr><tr><td>Contact</td><td>Tip presses into sample</td><td>Elastic modulus (via fitting)</td></tr><tr><td>Retract</td><td>Tip pulls away</td><td>Adhesion force, unbinding events</td></tr></table>
 
-<img src="/static/images/posts/afm-force-curve-python/force-curve-en.webp" alt="Schematic AFM force-distance curve showing baseline, contact point, approach, retract, and adhesion pull-off" loading="lazy" data-full-src="/static/images/posts/afm-force-curve-python/force-curve-en.webp?v=2411ebb7ea0e" data-image-delivery="original" width="1029" height="711" decoding="async">
+<img src="/static/images/posts/afm-force-curve-python/force-curve-en.webp?v=2411ebb7ea0e" alt="Schematic AFM force-distance curve showing baseline, contact point, approach, retract, and adhesion pull-off" loading="lazy" data-full-src="/static/images/posts/afm-force-curve-python/force-curve-en.webp?v=2411ebb7ea0e" data-image-delivery="original" width="1029" height="711" decoding="async">
 
 <pre><code class="language-python">
 import numpy as np
@@ -112,7 +112,7 @@ sensitivity = 45.0  # nm/V
 force = deflection_to_force(deflection, k, sensitivity)
 </code></pre>
 
-<img src="/static/images/article-guides/mech-afm-calibration-en.svg" alt="Separate cantilever bending from indentation" loading="lazy">
+<img src="/static/images/article-guides/mech-afm-calibration-en.svg" alt="Separate cantilever bending from indentation" loading="lazy" width="760" height="540" decoding="async">
 
 <p>After calibration, deflection d = SV gives force F = kd. With piezo advance defined positive into contact and offsets removed, indentation is δ = Δz − d. This geometry prevents piezo motion from being mistaken for sample indentation.</p>
 
@@ -210,7 +210,7 @@ def fit_youngs_modulus(z_piezo, force, contact_idx,
     return E, E_std
 </code></pre>
 
-<img src="/static/images/article-guides/mech-afm-hertz-en.svg" alt="Hertz curves from stated model parameters" loading="lazy">
+<img src="/static/images/article-guides/mech-afm-hertz-en.svg" alt="Hertz curves from stated model parameters" loading="lazy" width="760" height="540" decoding="async">
 
 <p>Hertz curves calculated with R = 5 μm, ν = 0.5 and E = 10 or 30 kPa show how modulus changes force at the same indentation. The model assumes a rigid spherical tip, a homogeneous elastic half-space and negligible adhesion; the curves are calculated analytic examples.</p>
 
@@ -277,6 +277,6 @@ def sneddon_cone(indentation, E_star, alpha_deg=18):
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="Back to top" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

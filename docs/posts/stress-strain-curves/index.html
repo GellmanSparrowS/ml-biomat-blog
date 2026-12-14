@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="Stress–Strain Analysis: Modulus, Strength and Energy">
 <meta property="og:description" content="Distinguish engineering and true stress, identify curve regions and calculate elastic modulus, strength and energy density in Python. Geometry and analytic hysteresis diagrams clarify reference-area choices and the meaning of cyclic dissipation.">
 <meta property="og:type" content="article">
@@ -55,7 +55,7 @@ Stress = F / A0
 Strain = (L - L0) / L0
 </code></pre>
 
-<img src="/static/images/article-guides/mech-stress-definitions-en.svg" alt="Choose the reference geometry" loading="lazy">
+<img src="/static/images/article-guides/mech-stress-definitions-en.svg" alt="Choose the reference geometry" loading="lazy" width="760" height="540" decoding="async">
 
 <p>Engineering stress and strain use the initial geometry A₀ and L₀, whereas true stress uses the instantaneous area A. The sketch separates these definitions before curve fitting or property extraction.</p>
 
@@ -63,7 +63,7 @@ Strain = (L - L0) / L0
 
 <table><tr><th>Region</th><th>What Happens</th><th>Key Parameter</th></tr><tr><td>Elastic</td><td>Reversible deformation</td><td>Young's Modulus E</td></tr><tr><td>Yield</td><td>Permanent deformation begins</td><td>Yield Strength</td></tr><tr><td>Plastic</td><td>Permanent deformation accumulates</td><td>Strain Hardening</td></tr><tr><td>Ultimate</td><td>Maximum stress capacity</td><td>Ultimate Tensile Strength (UTS)</td></tr><tr><td>Fracture</td><td>Material breaks</td><td>Elongation at Break</td></tr></table>
 
-<img src="/static/images/posts/stress-strain-curves/curve-en.webp" alt="Schematic stress-strain curve showing the toe, elastic, yield, plastic/strain-hardening, ultimate tensile strength, and fracture regions" loading="lazy" data-full-src="/static/images/posts/stress-strain-curves/curve-en.webp?v=805cccb5abe8" data-image-delivery="original" width="1034" height="711" decoding="async">
+<img src="/static/images/posts/stress-strain-curves/curve-en.webp?v=805cccb5abe8" alt="Schematic stress-strain curve showing the toe, elastic, yield, plastic/strain-hardening, ultimate tensile strength, and fracture regions" loading="lazy" data-full-src="/static/images/posts/stress-strain-curves/curve-en.webp?v=805cccb5abe8" data-image-delivery="original" width="1034" height="711" decoding="async">
 
 <table><tr><th>Material</th><th>Young's modulus (MPa)</th><th>UTS (MPa)</th><th>Elongation at break (%)</th></tr><tr><td>Mild steel</td><td>~200,000</td><td>~400</td><td>~25</td></tr><tr><td>Cortical bone</td><td>~17,000</td><td>~120</td><td>~2</td></tr><tr><td>Silk fibroin fiber</td><td>~8,000</td><td>~500</td><td>~20</td></tr><tr><td>Tendon (collagen)</td><td>~1,200</td><td>~100</td><td>~10</td></tr><tr><td>Rubber</td><td>~1.5</td><td>~20</td><td>~500</td></tr></table>
 
@@ -101,7 +101,7 @@ def tangent_modulus(strain, stress, at_strain=0.05):
 </code></pre>
 
 </ol>
-<img src="/static/images/article-guides/mech-stress-hysteresis-en.svg" alt="Hysteresis is an area, not a slope" loading="lazy">
+<img src="/static/images/article-guides/mech-stress-hysteresis-en.svg" alt="Hysteresis is an area, not a slope" loading="lazy" width="760" height="540" decoding="async">
 
 <p>The teaching loop uses σ<em>load = 2e + e² and σ</em>unload = e + 2e², where e = ε/εmax. Its enclosed normalized area is 1/6; dimensional energy density additionally requires the stress and strain scales. It illustrates cyclic dissipation rather than work to fracture.</p>
 
@@ -137,6 +137,6 @@ def tangent_modulus(strain, stress, at_strain=0.05):
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="Back to top" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

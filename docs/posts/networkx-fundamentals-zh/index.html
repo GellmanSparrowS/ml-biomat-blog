@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="NetworkX 基础：用 Python 理解、构建与分析网络">
 <meta property="og:description" content="用 NetworkX 表达节点、连边、方向与权重，再计算度数、中心性、聚类和最短路径。结合邻接矩阵、经典网络模型与社区发现，说明不同指标回答什么问题，以及如何把结构数据转成可分析的图。">
 <meta property="og:type" content="article">
@@ -86,7 +86,7 @@ import matplotlib.pyplot as plt
 
 <h3 id="三-构建图-节点-边与属性的核心操作">三、构建图——节点、边与属性的核心操作</h3>
 
-<img src="/static/images/article-guides/comp-guide-adjacency-zh.svg" alt="四节点图和矩阵按 A、B、C、D 的顺序记录同一组连边" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-adjacency-zh.svg" alt="四节点图和矩阵按 A、B、C、D 的顺序记录同一组连边" loading="lazy" width="760" height="460" decoding="async">
 
 <p>四节点图和矩阵按 A、B、C、D 的顺序记录同一组连边。无向图的邻接矩阵对称，C 行元素之和为 3，对应节点 C 的度数。</p>
 
@@ -275,7 +275,7 @@ print(&quot;Top by Eigenvector: &quot;, top_node(eigenvector))
 
 <h3 id="六-最短路径算法-从-dijkstra-到-floyd">六、最短路径算法——从 Dijkstra 到 Floyd</h3>
 
-<img src="/static/images/article-guides/comp-guide-weighted-path-zh.svg" alt="最短路径取决于要最小化的量" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-weighted-path-zh.svg" alt="最短路径取决于要最小化的量" loading="lazy" width="760" height="460" decoding="async">
 
 <p>最短路径取决于要最小化的量。在这个教学网络中，直接走 A–D 只需一跳；按边权求和时，A–B–D 的总权重为 1 + 2 = 3，更小。</p>
 
@@ -540,6 +540,6 @@ print(nx.info(G_hex))
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

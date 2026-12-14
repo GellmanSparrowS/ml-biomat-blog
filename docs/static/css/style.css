@@ -277,8 +277,8 @@ pre:hover .copy-btn{opacity:1}
 ::-moz-selection{background:var(--c-primary-soft);color:var(--c-primary)}
 
 /* === Image progressive loading === */
-img[loading="lazy"]{opacity:0;transition:opacity .4s ease}
-img[loading="lazy"].loaded,img[loading="lazy"][complete]{opacity:1}
+/* Show the native image as soon as decoded, even when scripts are blocked. */
+img[loading="lazy"]{opacity:1}
 img{transition:opacity .3s ease}
 
 /* === Table horizontal scroll === */

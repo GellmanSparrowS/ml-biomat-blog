@@ -131,79 +131,170 @@
 })();
 
 
-// Keep nearby demos warm without making a quick scroll download the entire gallery.
+// Keep the native poster in place until the matching animation is available.
 (() => {
-  const previews = [...document.querySelectorAll('source[data-demo-preview]')];
-  if (!previews.length) return;
-  if (navigator.connection?.saveData) {
-    for (const preview of previews) {
-      const compact = preview.parentElement.querySelector('source[data-lite-src]');
-      compact.srcset = compact.dataset.liteSrc;
-      compact.media = 'all';
+  const posters = [...document.querySelectorAll('source[data-demo-preview]')];
+  if (!posters.length) return;
+  const policy = window.siteMotion || matchMedia('(prefers-reduced-motion: reduce)');
+  function quiet() {
+    if (policy.matches) return true;
+    try { return policy.systemReduced && !localStorage.getItem('ml-biomat-motion'); }
+    catch { return policy.systemReduced; }
+  }
+  const save = navigator.connection?.saveData;
+  const zh = document.documentElement.lang.startsWith('zh');
+  const items = posters.map(source => {
+    const box = source.parentElement, still = box.querySelector('img');
+    const inert = document.createElement('template');
+    inert.innerHTML = box.outerHTML;
+    const template = inert.content.firstElementChild;
+    template.querySelectorAll('source:not([type])').forEach(node => node.remove());
+    template.querySelector('img').removeAttribute('loading');
+    if (save) {
+      const lite = template.querySelector('[data-lite-src]');
+      if (lite) { lite.media = 'all'; lite.srcset = lite.dataset.liteSrc; }
     }
+    // Freeze the existing img as the fallback, including during media-query changes.
+    still.src = source.srcset;
+    if (source === posters[0]) still.fetchPriority = 'high';
+    box.querySelectorAll('source:not([data-wait])').forEach(node => node.remove());
+    const wrap = box.parentElement;
+    wrap.style.position = 'relative';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.style.cssText = 'font:inherit;background:none;color:inherit;border:0;padding:0 .4rem;text-decoration:underline;cursor:pointer';
+    button.hidden = true;
+    wrap.querySelector('figcaption').insertBefore(button,wrap.querySelector('figcaption a'));
+    const item = {box, template, button, tries:0, state:'idle'};
+    button.onclick = () => {item.manual = true; item.tries = 0; reset(item); pump();};
+    return item;
+  });
+  function reset(item) {
+    clearTimeout(item.timer);
+    item.active?.remove();
+    item.active = null;
+    item.button.hidden = true;
+    item.state = 'idle';
   }
-  if (!('IntersectionObserver' in window)) {
-    previews.forEach(source => source.remove());
-    return;
+  function action(item, label) {
+    item.button.textContent = label;
+    item.button.hidden = false;
   }
-  const pending = new Map(previews.map(source => [source.parentElement.querySelector('img'), source]));
-  const nearby = new Set();
-  const loading = new Map();
-  const margin = Math.min(600, Math.round(innerHeight * 0.65));
-
-  function schedule() {
-    const candidates = [...nearby].filter(img => pending.has(img)).map(img => {
-      const {top, bottom} = img.getBoundingClientRect();
-      return {img, visible: top < innerHeight && bottom > 0,
-              distance: Math.abs((top + bottom - innerHeight) / 2)};
-    }).sort((a, b) => a.distance - b.distance);
-
-    for (const {img, visible} of candidates) {
-      if (loading.size >= (visible ? 2 : 1)) break;
-      const preview = pending.get(img);
-      pending.delete(img);
-      const request = {preview, next: preview.nextElementSibling};
-      loading.set(img, request);
-      img.fetchPriority = visible ? 'high' : 'auto';
-      img.loading = 'eager';
-      preview.remove();
-      // Wait for picture selection to settle before decoding the new source.
-      requestAnimationFrame(() => img.decode().catch(() => {}).finally(() => {
-        if (loading.get(img) !== request) return;
-        loading.delete(img);
-        nearby.delete(img);
-        observer.unobserve(img);
-        viewport.unobserve(img);
-        schedule();
-      }));
+  function start(item, visible) {
+    const layer = item.template.cloneNode(true), img = layer.querySelector('img');
+    if (item.tries) {
+      for (const source of layer.querySelectorAll('source'))
+        source.srcset += (source.srcset.includes('?') ? '&' : '?') + 'retry=1';
+      img.src += (img.src.includes('?') ? '&' : '?') + 'retry=1';
     }
+    item.active = layer;
+    item.state = 'loading';
+    item.started = performance.now();
+    img.fetchPriority = visible ? 'high' : 'low';
+    layer.setAttribute('aria-hidden','true');
+    layer.style.cssText = 'position:absolute;inset:0 0 auto;visibility:hidden;pointer-events:none';
+    const failed = () => {
+      if (item.active !== layer) return;
+      reset(item);
+      if (++item.tries < 2) {
+        item.state = 'waiting';
+        item.timer = setTimeout(() => {item.state = 'idle'; pump();}, 800);
+      } else {
+        item.state = 'failed';
+        action(item, zh ? '重试动图' : 'Retry animation');
+      }
+      pump();
+    };
+    img.onerror = failed;
+    img.onload = async () => {
+      const selected = img.currentSrc;
+      try { if (img.decode) await img.decode(); }
+      catch {
+        if (selected !== img.currentSrc || !img.complete) return;
+        failed(); return;
+      }
+      if (item.active !== layer || img.currentSrc !== selected) return;
+      if (!img.naturalWidth) return failed();
+      clearTimeout(item.timer);
+      layer.style.visibility = 'visible';
+      item.state = 'ready';
+      item.button.hidden = true;
+      pump();
+    };
+    item.timer = setTimeout(() => {
+      if (item.state === 'loading') {
+        action(item, zh ? '重新加载动图' : 'Reload animation');
+        pump();
+      }
+    }, 12000);
+    item.box.after(layer);
+    // Give the first visible demo a head start; never wait indefinitely for it.
+    setTimeout(pump, 500);
   }
-  const observer = new IntersectionObserver(entries => {
-    for (const {target, isIntersecting} of entries) {
-      if (isIntersecting) nearby.add(target);
-      else {
-        nearby.delete(target);
-        const request = loading.get(target);
-        if (request && !target.complete) {
-          // The reader skipped this figure. Restore its poster and free the download slot.
-          loading.delete(target);
-          target.fetchPriority = 'auto';
-          target.loading = 'lazy';
-          request.next.before(request.preview);
-          pending.set(target, request.preview);
+  let lastY = 0, direction = 1;
+  function pump() {
+    if (document.hidden) return;
+    if (scrollY !== lastY) direction = scrollY > lastY ? 1 : -1;
+    lastY = scrollY;
+    let busy = 0, warmed = false, onscreen = 0, slow = 0, oldest = Infinity;
+    const constrained = save || navigator.connection?.effectiveType?.includes('2g') ||
+      navigator.hardwareConcurrency <= 4 || navigator.deviceMemory <= 2;
+    const list = [];
+    for (const item of items) {
+      if (quiet() && !item.manual) {
+        if (item.state !== 'idle') reset(item);
+        action(item, zh ? '播放动图' : 'Play animation');
+        continue;
+      }
+      if (item.state === 'failed' || item.state === 'waiting') continue;
+      const r = item.box.getBoundingClientRect();
+      const visible = r.top < innerHeight && r.bottom > 0 && r.width > 0;
+      const distance = direction > 0 ? r.top-innerHeight : -r.bottom;
+      const nearby = distance >= 0 && distance < innerHeight * .8;
+      if (item.state === 'ready') { if (nearby) warmed = true; continue; }
+      if (item.state === 'loading') {
+        if (performance.now()-item.started >= 11950) slow++;
+        item.active.querySelector('img').fetchPriority = visible ? 'high' : 'low';
+        if (visible) {
+          onscreen++;
+          oldest = Math.min(oldest,item.started);
         }
+        busy++; continue;
+      }
+      item.button.hidden = true;
+      if (visible || (!constrained && nearby)) {
+        const fraction = (Math.min(innerHeight,r.bottom)-Math.max(0,r.top))/r.height;
+        // Direction only controls lookahead. Anchor settling must not reorder visible demos.
+        const rank = visible ? Math.max(r.top,0)+(fraction<.25 ? innerHeight : 0) : 2*innerHeight+distance;
+        list.push({item,visible,fraction,rank:item.manual && visible ? -1 : rank});
       }
     }
-    schedule();
-  }, {rootMargin: margin + 'px 0px'});
-  const viewport = new IntersectionObserver(entries => {
-    for (const {target, isIntersecting} of entries) {
-      if (isIntersecting && loading.has(target)) target.fetchPriority = 'high';
+    list.sort((a,b) => a.rank-b.rank);
+    const next = list[0];
+    if (!next || (!next.visible && warmed)) return;
+    const companion = !constrained && next.fraction >= .5 && performance.now()-oldest >= 480;
+    // One spare slot when a stalled download would otherwise block the viewport.
+    if (!busy || (next.visible && busy < 3 && slow === busy) ||
+        (next.visible && busy < 2 && (!onscreen || companion || next.item.manual)))
+      start(next.item,next.visible);
+  }
+  let delay;
+  function schedule() {clearTimeout(delay); delay = setTimeout(pump, 75);}
+  if ('IntersectionObserver' in window) {
+    for (const rootMargin of ['0px', Math.round(innerHeight*.8)+'px 0px']) {
+      const io = new IntersectionObserver(schedule,{rootMargin,threshold:[0,.25,.5]});
+      items.forEach(i => io.observe(i.box));
     }
+  } else addEventListener('scroll',schedule,{passive:true});
+  policy.addEventListener('change',()=>{for (const i of items) {
+    i.manual=false;
+    if (quiet()) reset(i);
+  } pump();});
+  for (const name of ['resize','pageshow']) addEventListener(name,schedule);
+  addEventListener('online',()=>{
+    for (const item of items) if (item.state === 'failed') {reset(item);item.tries=0;}
     schedule();
   });
-  for (const img of pending.keys()) {
-    observer.observe(img);
-    viewport.observe(img);
-  }
+  document.addEventListener('visibilitychange',schedule);
+  schedule();
 })();

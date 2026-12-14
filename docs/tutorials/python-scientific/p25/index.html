@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="从公开接口获取可追溯的数据">
 <meta property="og:description" content="准备比较蛋白质或核酸结构时，我们常常先做一张表：每个结构叫什么名字，用哪种实验方法得到，包含多少个原子，结构的分辨率是多少。如果只有两条记录，打开网页抄写似乎很快；当记录…">
 <meta property="og:type" content="website">
@@ -40,7 +40,7 @@
 <section id="archive"><h2>从共享坐标到可以连接的数据记录</h2>
 <p>蛋白质数据库在 1971 年宣布建立。结构研究需要共享的核心成果之一，是原子在三维空间中的坐标；有了坐标，其他研究者才能查看分子形状、计算距离、比较结合位点，并将结构用于新的问题。随着档案积累，坐标之外的说明也变得越来越重要。同样叫“泛素”的分子，可以通过不同实验方法研究，可以在不同条件下测量，也可能有多份独立提交的结构。因此，科学数据的组织需要一个稳定的条目身份，以及与身份连接的实验方法、分子组成和文献等信息。本章的四字符编号就是条目入口，编号对应的是一条档案记录，而不是一种蛋白质在所有条件下的唯一形状。</p>
 <p>这种组织方式解释了为什么网页、坐标文件和 API 可以互相配合。网页帮助人阅读，坐标文件保存空间结构，接口则帮助程序提取结构化信息。它们围绕同一条目连接，但承担的任务不同。本章访问的是 <code>core/entry</code> 入口，返回条目层面的说明；其中的原子数是一项档案元数据。若下一步要计算两个原子之间的距离，还需要下载并读取坐标文件。先明确当前层级，可以避免把“有一条结构记录”误解为“已经把分子坐标读进 Python”。</p>
-<figure class="science-figure" id="P25-F3"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/6e451c3dc032223b2b658089.svg" data-full-src="/static/tutorials/python-scientific/figures/6e451c3dc032223b2b658089.svg?v=6e451c3dc032" alt="共享结构档案的发展与条目实体实例层级。" loading="lazy" decoding="async" width="1140" height="480" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 1</span>原创档案结构图：1971 年 PDB 建立、1977 年计算机档案论文，以及今天围绕条目连接的网页、接口和坐标。下方区分条目、实体与实例。</figcaption></figure>
+<figure class="science-figure" id="P25-F3"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/6e451c3dc032223b2b658089.svg?v=6e451c3dc032" data-full-src="/static/tutorials/python-scientific/figures/6e451c3dc032223b2b658089.svg?v=6e451c3dc032" alt="共享结构档案的发展与条目实体实例层级。" loading="lazy" decoding="async" width="1140" height="480" data-image-delivery="original" fetchpriority="high"></div><figcaption><span class="figure-counter">图 1</span>原创档案结构图：1971 年 PDB 建立、1977 年计算机档案论文，以及今天围绕条目连接的网页、接口和坐标。下方区分条目、实体与实例。</figcaption></figure>
 <p>一个条目还可以继续分成聚合物实体和结构中的链。实体描述某一种聚合物分子，例如某条特定氨基酸序列；链描述结构中出现的实例。同一种实体可以在结构中出现多次。血红蛋白条目 4HHB 的 <code>polymer_entity_count</code> 为 2，表达的是两种聚合物实体，不能直接读成“两条链”。这种差异看似属于生物学，却会直接决定代码怎样命名列、怎样连接表。我们把结果列命名为 <code>polymer_entities</code>，就是要让数据对象的名字保留原字段的科学层级。</p>
 </section>
 <section id="http-json"><h2>把一次请求拆成能够检查的步骤</h2>
@@ -226,7 +226,7 @@
 </section>
 <section id="meaning"><h2>空值也有科学含义：怎样比较四条记录</h2>
 <p>示例快照中的原子数分别为 660、4779、566 和 602。这里使用的是数据库返回的 <code>deposited_atom_count</code>，所以图中写成“存档原子数”。这个指标帮助了解条目规模，涉及具体的存档模型、分子组成和记录规则；它与蛋白质序列长度并不是一回事。一个氨基酸含有多个原子，记录还可能包含水分子或其他组分。为保证比较口径一致，代码对每条记录都提取同一个字段，而不是对某些条目数氨基酸、对另一些条目数坐标行。</p>
-<figure class="science-figure" id="P25-F1"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/8e3cc8b4d324948dd086f752.svg" data-full-src="/static/tutorials/python-scientific/figures/8e3cc8b4d324948dd086f752.svg?v=8e3cc8b4d324" alt="原子数点图、三条衍射分辨率及核磁条目说明。" loading="lazy" decoding="async" width="878" height="540" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 2</span>四条公开记录的存档原子数与实验方法；分辨率面板保留 Å 单位，并明确标记 NMR 条目没有本例使用的衍射分辨率。</figcaption></figure>
+<figure class="science-figure" id="P25-F1"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/8e3cc8b4d324948dd086f752.svg?v=8e3cc8b4d324" data-full-src="/static/tutorials/python-scientific/figures/8e3cc8b4d324948dd086f752.svg?v=8e3cc8b4d324" alt="原子数点图、三条衍射分辨率及核磁条目说明。" loading="lazy" decoding="async" width="878" height="540" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 2</span>四条公开记录的存档原子数与实验方法；分辨率面板保留 Å 单位，并明确标记 NMR 条目没有本例使用的衍射分辨率。</figcaption></figure>
 <p>三个 X 射线衍射条目的分辨率依次为 1.80、1.74 和 1.90 Å，Å 是埃，1 Å 等于 0.1 nm。这个指标描述衍射数据能够分辨的空间尺度，在相应实验语境下，较小的数值对应更精细的空间信息。阅读时要同时看方法和结构用途：分辨率是一项重要描述，还需要结合模型检验指标和具体区域的实验支持来判断某个结构问题。图中把分辨率放在独立的面板内，横轴保留单位，并直接标出条目，读者便能看清比较的是哪一种量。</p>
 <p>1D3Z 的方法是溶液核磁共振。它没有本例所用的衍射分辨率字段，因此表中保存 <code>None</code>，写 CSV 时留下空单元格，图上则说明当前记录没有该指标。如果把空值填成 0，排序时它会被排到最小值一端，产生“分辨率最好”的错误解释；如果把整行删除，又会丢掉一个真实有效的结构条目。这里需要保留记录身份，将缺失状态与实验方法一起展示。空值处理因此属于科学建模的一部分，不能只根据哪种写法方便绘图来决定。</p>
 <p>本例比较选定四条记录的元数据，并通过它们说明接口、档案层级和实验方法的差异。研究某类蛋白质在数据库中的分辨率分布时，应先明确检索条件、重复结构处理、实验方法筛选以及样本范围，再收集相应条目。先写出问题对应的总体，才能判断当前数据表是否包含了足够的信息。这一步会直接影响后续代码中的筛选条件和分组方式。</p>
@@ -238,7 +238,7 @@
 </section>
 <section id="trace"><h2>让下一次分析仍然找得到这一次的输入</h2>
 <p>网络数据库会修订条目、补充字段和改进服务。重复运行一段网址相同的程序，并不自动保证收到的字节完全一样。一个可重复的分析目录因此需要同时保存原始响应和提取后的表格：前者记录当时实际收到什么，后者表达这次研究选用了什么。程序中的 JSON 快照、输入摘要和字段路径将这两件事接在一起。原始文件保持完整，分析脚本则可以不断改进，例如加入发布日期、分子名称或相关文献，而不必为了每个新问题重新下载全部输入。</p>
-<figure class="science-figure" id="P25-F2"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/e27c45e00983a181c4c8353c.svg" data-full-src="/static/tutorials/python-scientific/figures/e27c45e00983a181c4c8353c.svg?v=e27c45e00983" alt="真实 JSON 的嵌套字段、提取路径与四记录表逐项对应；下方追踪 1D3Z 缺失分辨率在 Python、JSON、CSV 和图中的一致表达。" loading="lazy" decoding="async" width="1008" height="518" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 3</span>真实 JSON 的嵌套字段、提取路径与四记录表逐项对应；下方追踪 1D3Z 缺失分辨率在 Python、JSON、CSV 和图中的一致表达。</figcaption></figure>
+<figure class="science-figure" id="P25-F2"><div class="figure-stage"><img src="/static/tutorials/python-scientific/figures/e27c45e00983a181c4c8353c.svg?v=e27c45e00983" data-full-src="/static/tutorials/python-scientific/figures/e27c45e00983a181c4c8353c.svg?v=e27c45e00983" alt="真实 JSON 的嵌套字段、提取路径与四记录表逐项对应；下方追踪 1D3Z 缺失分辨率在 Python、JSON、CSV 和图中的一致表达。" loading="lazy" decoding="async" width="1008" height="518" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 3</span>真实 JSON 的嵌套字段、提取路径与四记录表逐项对应；下方追踪 1D3Z 缺失分辨率在 Python、JSON、CSV 和图中的一致表达。</figcaption></figure>
 <p>图中的三列把这条追踪关系展开：左侧从真实原始响应中选出相关字段，中间写出嵌套路径及结果列名，右侧将同一路径用于四条记录。颜色沿着原子数、实体数和分辨率三个字段保持一致，因此可以直接追踪 1UBQ 的 1.8 怎样进入结果表。下方单独追踪 1D3Z：原始记录没有分辨率字段，Python 保存为 None，导出的 JSON 保存为 null，CSV 保留空单元格，比较图则保留方法说明。这些表示方式服务于不同文件格式，保存的是同一个科学状态。调整表格定义时，应同时更新路径和列名，使后来的读者能够区分直接读取、筛选取得和进一步计算的数值。</p>
 <p>在实际研究中，还应把接口地址、获取时间、数据许可和使用的字段定义与结果一起保存。公开 PDB 档案数据采用 CC0，RCSB 页面同时说明部分整合的外部资源遵循各自的使用条款。本章使用的是四条核心结构记录，保留其公开身份和学术引用入口。对于另一个数据库，可以沿用相同的代码结构，但应先读它的接口和数据使用说明，再安排缓存、请求频率与引用方式。清楚记录输入身份，能够让合作者把精力放在科学问题上，而不用猜测一列数值是从哪里来的。</p>
 </section>
@@ -254,6 +254,6 @@
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/course-plot-loader.js?v=4db5d3b5803b" defer data-lab="P25-lab" data-libraries="" data-script="/static/tutorials/python-scientific/p25.js?v=41290acd9b38"></script><script src="/static/js/biomaterials-courses.js?v=2827fc46fbdb" defer></script><script src="/static/js/python-scientific.js?v=70f7ca084a7f" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

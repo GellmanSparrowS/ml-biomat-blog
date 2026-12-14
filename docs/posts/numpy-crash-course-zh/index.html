@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="NumPy实验数据处理：数组、索引与广播运算">
 <meta property="og:description" content="把实验测量整理为数组，逐步使用切片、布尔筛选、广播运算和统计聚合。通过应变与应力数据、逐列中心化及简单拟合示例，理解形状和索引如何影响计算，并将处理结果保存为后续分析可用的数据。">
 <meta property="og:type" content="article">
@@ -88,7 +88,7 @@ z_piezo = raw[:, 0]; deflection_V = raw[:, 1]
 
 <h2 id="四-向量化运算">四、向量化运算</h2>
 
-<img src="/static/images/article-guides/comp-guide-broadcasting-zh.svg" alt="对这个教学数组减去 mean(axis=0)，即可逐列中心化" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-broadcasting-zh.svg" alt="对这个教学数组减去 mean(axis=0)，即可逐列中心化" loading="lazy" width="760" height="460" decoding="async">
 
 <p>对这个教学数组减去 mean(axis=0)，即可逐列中心化。NumPy 将三个列均值广播到两行，得到列均值为零的新数组，无需逐行编写循环。</p>
 
@@ -114,7 +114,7 @@ percentile_95 = np.percentile(stresses, 95)
 
 <h2 id="六-布尔索引">六、布尔索引</h2>
 
-<img src="/static/images/article-guides/comp-guide-boolean-mask-zh.svg" alt="同一个布尔掩码用于应变和应力数组时，会保留彼此对应的观测值" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-boolean-mask-zh.svg" alt="同一个布尔掩码用于应变和应力数组时，会保留彼此对应的观测值" loading="lazy" width="760" height="460" decoding="async">
 
 <p>同一个布尔掩码用于应变和应力数组时，会保留彼此对应的观测值。这个教学子集中，strain < 0.02 保留前三项，排除恰好等于 0.02 的一项。</p>
 
@@ -221,6 +221,6 @@ np.save(&quot;processed.npy&quot;, data); loaded = np.load(&quot;processed.npy&q
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

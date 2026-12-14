@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="SciPy Curve Fitting: Models, Residuals and Uncertainty">
 <meta property="og:description" content="Fit linear trends, stress relaxation, and indentation models with SciPy while tracking parameter units and initial guesses. Interpret residuals, covariance matrices, and confidence intervals to turn a fitted curve into an inspectable physical calculation.">
 <meta property="og:type" content="article">
@@ -66,7 +66,7 @@ import matplotlib.pyplot as plt
 </ol>
 <h3 id="2-linear-regression-the-foundation">2. Linear Regression: The Foundation</h3>
 
-<img src="/static/images/article-guides/comp-guide-residuals-en.svg" alt="The five teaching points are fitted by y = 1.97x + 1.06" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-residuals-en.svg" alt="The five teaching points are fitted by y = 1.97x + 1.06" loading="lazy" width="760" height="500" decoding="async">
 
 <p>The five teaching points are fitted by y = 1.97x + 1.06. The lower panel shows observed minus fitted values, separating the remaining errors from the trend so that their signs and magnitudes are easy to compare.</p>
 
@@ -111,7 +111,7 @@ plt.legend(); plt.tight_layout()
 <h2 id="fitting-physical-models">Fitting Physical Models</h2>
 <h3 id="3-exponential-decay-stress-relaxation">3. Exponential Decay: Stress Relaxation</h3>
 
-<img src="/static/images/posts/scipy-curve-fitting/relaxation-en.webp" alt="Measured stress-relaxation data with an exponential decay fit and equilibrium stress level" loading="lazy" data-full-src="/static/images/posts/scipy-curve-fitting/relaxation-en.webp?v=348f9865164a" data-image-delivery="original" width="1008" height="693" decoding="async">
+<img src="/static/images/posts/scipy-curve-fitting/relaxation-en.webp?v=348f9865164a" alt="Measured stress-relaxation data with an exponential decay fit and equilibrium stress level" loading="lazy" data-full-src="/static/images/posts/scipy-curve-fitting/relaxation-en.webp?v=348f9865164a" data-image-delivery="original" width="1008" height="693" decoding="async">
 
 <p>When you hold a biomaterial at constant strain, the stress decays over time. This stress relaxation follows an exponential model. Understanding the relaxation time is critical for applications like tissue scaffolds and drug delivery systems.</p>
 
@@ -204,7 +204,7 @@ print(f&quot;Branch viscosity: {E_branch * tau_sls:.2f} kPa*s&quot;)
 <h2 id="uncertainty-and-beyond">Uncertainty and Beyond</h2>
 <h3 id="6-confidence-intervals">6. Confidence Intervals</h3>
 
-<img src="/static/images/article-guides/comp-guide-covariance-en.svg" alt="This illustrative covariance matrix gives standard errors of 0.2 for the slope and 0.1 for the intercept, with correlation −0.75" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-covariance-en.svg" alt="This illustrative covariance matrix gives standard errors of 0.2 for the slope and 0.1 for the intercept, with correlation −0.75" loading="lazy" width="760" height="460" decoding="async">
 
 <p>This illustrative covariance matrix gives standard errors of 0.2 for the slope and 0.1 for the intercept, with correlation −0.75. Converting these standard errors into confidence intervals also requires a confidence level and an appropriate model-based multiplier.</p>
 
@@ -267,6 +267,6 @@ print(f&quot;Constrained result: {result.x}&quot;)
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="Back to top" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

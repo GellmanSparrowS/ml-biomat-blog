@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="语言模型怎样学会续写与回答">
 <meta property="og:description" content="输入法预测下一个词，搜索系统改写查询，程序助手补全函数，这些用途都需要根据已有文字判断接下来可能出现什么。语言模型把这个问题写成条件概率：给定前文，为下一个 token …">
 <meta property="og:type" content="website">
@@ -218,11 +218,11 @@
 </code></pre></div>
 <p>运行后会保存底座权重 base.pt、合并适配后的权重 merged.pt，以及记录十八词词表、架构、适配目标层、秩与缩放的 model.json。代码重新建立一个全新的 TinyLM，载入 merged.pt，在同一组原始 token 上得到与保存前完全一致的 logits，最大差为零。完成训练后，执行 <code>python main.py --load output/merged.pt --prompt "&lt;bos&gt; color of the red fox ? :"</code>，即可读回模型并得到 <code>red &lt;eos&gt;</code>；其中 output 应与训练时选择的输出目录一致。这条命令直接使用已保存权重，不再训练模型。</p>
 <p>固定种子的实际运行选择第 50 步的底座，五条独立完整测试句的平均 token 损失为 0.72775，困惑度为 2.0704。贪心生成得到“the red dog runs .”。继续把底座训练到最后并没有改善验证表现，图中可以看到训练与验证曲线逐渐分开。小语料也会过拟合，因此选择检查点同样应依赖独立验证，而不是最后一个训练步或最低训练损失。</p>
-<figure class="science-figure" id="M16-F1"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/b53d7002ecc1010209df94d7.svg" data-full-src="/static/tutorials/machine-learning/figures/b53d7002ecc1010209df94d7.svg?v=b53d7002ecc1" alt="实际预训练与 LoRA 曲线。底座按验证损失选择第 50 步，虚线表示所选检查点；适配曲线只统计颜色回答与结束符的损失。" loading="lazy" decoding="async" width="800" height="296" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 1</span>实际预训练与 LoRA 曲线。底座按验证损失选择第 50 步，虚线表示所选检查点；适配曲线只统计颜色回答与结束符的损失。</figcaption></figure>
+<figure class="science-figure" id="M16-F1"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/b53d7002ecc1010209df94d7.svg?v=b53d7002ecc1" data-full-src="/static/tutorials/machine-learning/figures/b53d7002ecc1010209df94d7.svg?v=b53d7002ecc1" alt="实际预训练与 LoRA 曲线。底座按验证损失选择第 50 步，虚线表示所选检查点；适配曲线只统计颜色回答与结束符的损失。" loading="lazy" decoding="async" width="800" height="296" data-image-delivery="original" fetchpriority="high"></div><figcaption><span class="figure-counter">图 1</span>实际预训练与 LoRA 曲线。底座按验证损失选择第 50 步，虚线表示所选检查点；适配曲线只统计颜色回答与结束符的损失。</figcaption></figure>
 <p>未适配的底座没有在这套问句格式上给出正确颜色；训练 712 个 LoRA 参数后，六个训练问句组合与三个适配留出组合的颜色回答全部正确。留出的是适配阶段的问句组合，底座预训练中可能已经见过同样颜色和动物组成的陈述句；测试衡量的是在这个小任务上读取提示中的颜色并按格式回答。完整词表有十八项，概率图只显示三个颜色项，其数值仍使用完整词表归一化。</p>
-<figure class="science-figure" id="M16-F2"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/1972107a08975644a33fa8a5.svg" data-full-src="/static/tutorials/machine-learning/figures/1972107a08975644a33fa8a5.svg?v=1972107a0897" alt="九种问句的三个颜色 token 概率，按完整十八词表归一化；星号标记适配阶段留出的三个问句组合。前后使用同样提示。" loading="lazy" decoding="async" width="799" height="368" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 2</span>九种问句的三个颜色 token 概率，按完整十八词表归一化；星号标记适配阶段留出的三个问句组合。前后使用同样提示。</figcaption></figure>
+<figure class="science-figure" id="M16-F2"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/1972107a08975644a33fa8a5.svg?v=1972107a0897" data-full-src="/static/tutorials/machine-learning/figures/1972107a08975644a33fa8a5.svg?v=1972107a0897" alt="九种问句的三个颜色 token 概率，按完整十八词表归一化；星号标记适配阶段留出的三个问句组合。前后使用同样提示。" loading="lazy" decoding="async" width="799" height="368" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 2</span>九种问句的三个颜色 token 概率，按完整十八词表归一化；星号标记适配阶段留出的三个问句组合。前后使用同样提示。</figcaption></figure>
 <p>初始适配输出与底座差为零，所有冻结参数训练后的最大变化为零，改变句子后缀也没有影响之前位置的输出。LoRA 合并前后 logits 最大差约为 7.63×10⁻⁶，与浮点运算次序差异相符。输出层增量的数值秩为 4；图中的奇异值让这一结构可见。输出层逐行 int8 权重与尺度共占 648 字节，原浮点权重为 2304 字节，最大权重误差约 0.00635；这里统计的是这一层的权重与尺度，未把其他模型状态计入。</p>
-<figure class="science-figure" id="M16-F3"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/a89f602a6081615320013cc2.svg" data-full-src="/static/tutorials/machine-learning/figures/a89f602a6081615320013cc2.svg?v=a89f602a6081" alt="输出词表层的真实 LoRA 增量、奇异值与参数数量。秩为 4，前四个奇异值之后出现数值舍入尺度；右图比较原模型参数与可训练适配参数。" loading="lazy" decoding="async" width="872" height="260" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 3</span>输出词表层的真实 LoRA 增量、奇异值与参数数量。秩为 4，前四个奇异值之后出现数值舍入尺度；右图比较原模型参数与可训练适配参数。</figcaption></figure>
+<figure class="science-figure" id="M16-F3"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/a89f602a6081615320013cc2.svg?v=a89f602a6081" data-full-src="/static/tutorials/machine-learning/figures/a89f602a6081615320013cc2.svg?v=a89f602a6081" alt="输出词表层的真实 LoRA 增量、奇异值与参数数量。秩为 4，前四个奇异值之后出现数值舍入尺度；右图比较原模型参数与可训练适配参数。" loading="lazy" decoding="async" width="872" height="260" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 3</span>输出词表层的真实 LoRA 增量、奇异值与参数数量。秩为 4，前四个奇异值之后出现数值舍入尺度；右图比较原模型参数与可训练适配参数。</figcaption></figure>
 </section>
 <section id="M16-use"><h2>9. 推理计算、能力评价与可复用模型</h2>
 <p>生成多个候选时，应区分“候选里是否有正确答案”和“系统最后是否选对”。前者描述给定采样预算下的覆盖，后者还包含选择器的能力。代码任务可以用执行测试筛选候选，但筛选用测试与最终独立测试应分开；其他任务的验证器也可能与生成模型共享盲点。记录候选数量与筛选过程，才能判断收益来自生成器本身、更多搜索，还是更好的检查方法。</p>
@@ -237,6 +237,6 @@
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/course-plot-loader.js?v=4db5d3b5803b" defer data-lab="M16-lab" data-libraries="" data-script="/static/tutorials/machine-learning/m16.js?v=9ad3234cc7c8"></script><script src="/static/js/biomaterials-courses.js?v=2827fc46fbdb" defer></script><script src="/static/js/python-scientific.js?v=70f7ca084a7f" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

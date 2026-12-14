@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="从照片走向三维：相机、辐射场与点云">
 <meta property="og:description" content="伸出一根手指，先闭左眼，再闭右眼，手指会相对远处背景跳动。近物跳得明显，远物跳得较少，这个日常体验就是双目深度的重要线索。照片把三维世界压到平面上，同一条视线上的许多位置…">
 <meta property="og:type" content="website">
@@ -50,7 +50,7 @@
 <p>对于没有校正的相机，两幅图中的对应点遵循极线约束。第一幅图的一个像素对应一条空间射线，这条射线投到第二幅图上成为一条极线，因此对应点的搜索从整个二维图像缩到一条线附近。极线约束提供的是几何可能性，具体匹配还需要纹理和局部特征。重复窗格、光滑墙面和反光表面会使对应关系变得含糊。相机之间只有旋转、几乎没有平移时，射线缺少足够的视差，空间距离也就难以稳定确定。</p>
 <p>从运动恢复结构 SfM 同时估计多张照片的相机姿态与稀疏空间点。一个典型流程先提取并匹配图像特征，再用几何一致性排除错误匹配，选择合适的初始视图，逐步加入新相机并三角化新点，最后用光束法平差共同优化相机与点的位置。Schönberger 与 Frahm 在 2016 年的工作系统讨论了这种增量重建，并给出开源 COLMAP 实现。它回应的是大量无序照片中的匹配、可靠初始化和持续优化问题，而不是为每一张照片单独猜出一个深度图。</p>
 <p>多视图立体在已知相机附近进一步估计稠密深度，再融合成点云或表面。相机覆盖不足的背面不会凭空获得同等观测约束，透明与反光区域也未必服从简单的外观一致性。单目 SfM 通常只有相对尺度：把场景和相机平移距离一起放大，投影可以保持不变。要得到米或毫米，需要已知基线、标尺、可靠位姿或其他尺度信息。下面的深度—视差曲线显示，远处物体的视差变化越来越小，同样一个像素的匹配误差便会引起更大的距离误差。</p>
-<figure class="science-figure" id="M14-F1"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/da3d6d5dca5686c78a589553.svg" data-full-src="/static/tutorials/machine-learning/figures/da3d6d5dca5686c78a589553.svg?v=da3d6d5dca56" alt="左：已知焦距800px和基线0.12m时的深度—视差关系，3m对应32px。右：测试集中的球面与立方体表面点云，每份64点，颜色表示归一化z坐标；坐标已居中并以最远点距离缩放。" loading="lazy" decoding="async" width="849" height="300" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 1</span>左：已知焦距800px和基线0.12m时的深度—视差关系，3m对应32px。右：测试集中的球面与立方体表面点云，每份64点，颜色表示归一化z坐标；坐标已居中并以最远点距离缩放。</figcaption></figure>
+<figure class="science-figure" id="M14-F1"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/da3d6d5dca5686c78a589553.svg?v=da3d6d5dca56" data-full-src="/static/tutorials/machine-learning/figures/da3d6d5dca5686c78a589553.svg?v=da3d6d5dca56" alt="左：已知焦距800px和基线0.12m时的深度—视差关系，3m对应32px。右：测试集中的球面与立方体表面点云，每份64点，颜色表示归一化z坐标；坐标已居中并以最远点距离缩放。" loading="lazy" decoding="async" width="849" height="300" data-image-delivery="original" fetchpriority="high"></div><figcaption><span class="figure-counter">图 1</span>左：已知焦距800px和基线0.12m时的深度—视差关系，3m对应32px。右：测试集中的球面与立方体表面点云，每份64点，颜色表示归一化z坐标；坐标已居中并以最远点距离缩放。</figcaption></figure>
 </section>
 <section id="M14-representations"><h2>4. 点、面和场，各自保留什么信息</h2>
 <p>点云把观察到的位置记录成一组坐标，常附带颜色、法向或强度。它简单直接，适合激光扫描和多视图重建，但点之间没有默认连线，采样密度也可能不均匀。网格额外给出顶点如何组成三角形，因此便于计算表面法向、面积与渲染；连接错了，几何外形也会改变。体素把空间切成规则小格，便于使用三维卷积，但分辨率每个方向翻倍，格子数量会增加八倍。表示选择同时决定能保存的细节和需要承担的计算量。</p>
@@ -66,7 +66,7 @@
 
 <p>Mildenhall 等人在 2020 年的 NeRF 工作中，用一个神经网络表示连续辐射场：输入空间位置和观察方向，输出密度与依赖方向的颜色。相机像素对应一条射线，网络沿线接受查询，再经过可微体渲染得到像素；预测图像与真实照片之间的误差，通过这条计算链更新网络参数。位置编码把坐标扩展成多频率信号，帮助网络表达细节；更密集地采样重要区域，则把计算集中到可能影响像素的位置。方向相关颜色用于表达视角变化带来的外观差异，例如一定程度的高光变化。</p>
 <p>本章先把“场是什么”与“怎样学习场”拆开。代码直接规定两个三维高斯形状的密度团及其颜色，从三个相机方向渲染，不进行 NeRF 拟合。这样得到的图像与射线深度可以逐项对照已知场，并检查增加采样数量时数值误差怎样下降。进一步学习 NeRF 时，需要把这个已知函数替换成可训练网络，使用训练视图提供像素损失，把留出的相机视图用于评价。已见视图的拟合、新视图的图像质量，以及几何尺寸准确性，应分别检查。</p>
-<figure class="science-figure" id="M14-F2"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/3ab6736d7ed799c5f9075181.svg" data-full-src="/static/tutorials/machine-learning/figures/3ab6736d7ed799c5f9075181.svg?v=3ab6736d7ed7" alt="已知三维密度场的三个相机视图，每射线96个中点采样" loading="lazy" decoding="async" width="674" height="409" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 2</span>已知三维密度场的三个相机视图，每射线96个中点采样。上：归一化RGB合成；下：用Tiαi加权的射线距离除以总不透明度，表示条件加权距离；总不透明度小于0.05的射线隐藏。密度场由两个有色高斯团组成，图像为数值渲染，并非训练得到的NeRF重建。</figcaption></figure>
+<figure class="science-figure" id="M14-F2"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/3ab6736d7ed799c5f9075181.svg?v=3ab6736d7ed7" data-full-src="/static/tutorials/machine-learning/figures/3ab6736d7ed799c5f9075181.svg?v=3ab6736d7ed7" alt="已知三维密度场的三个相机视图，每射线96个中点采样" loading="lazy" decoding="async" width="674" height="409" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 2</span>已知三维密度场的三个相机视图，每射线96个中点采样。上：归一化RGB合成；下：用Tiαi加权的射线距离除以总不透明度，表示条件加权距离；总不透明度小于0.05的射线隐藏。密度场由两个有色高斯团组成，图像为数值渲染，并非训练得到的NeRF重建。</figcaption></figure>
 <p>渲染图中柔和的边缘来自我们规定的连续密度分布。高斯团的密度向外平滑衰减，所以边缘处透明度逐渐降低，更多白色背景透过来；这与训练不足造成的模糊是不同机制。增加射线样本会更准确地积分同一个柔和场，不会把它变成硬边球面。若希望验证硬表面的重建，应另行规定尖锐表面或有符号距离作为真值，再检查采样与网络是否能恢复该边界。区分目标场本身的性质与数值误差，是解释图像的重要一步。</p>
 </section>
 <section id="M14-gaussians"><h2>6. 3D Gaussian Splatting：把场景写成可投影的椭球</h2>
@@ -242,7 +242,7 @@
 <span class="k">if</span> <span class="vm">__name__</span><span class="o">==</span><span class="s1">&#39;__main__&#39;</span><span class="p">:</span><span class="n">main</span><span class="p">()</span>
 </code></pre></div>
 <p>代码同时保存体渲染和点云分类的数据。渲染中每射线使用 8、16、32、64、96 个中点采样，与 256 个采样的结果比较，RGB 均方根差从约 0.00558 降到 0.0000175。所有射线上的颜色权重加剩余背景透射率，与 1 的最大差约为 1.55×10⁻¹⁵。点云图展示的是模型真实输入，混淆矩阵展示 60 份测试点云的结果，颜色块则把前后顺序改变时的两层合成算例单独画出。它们分别检查学习效果、数值积分和遮挡逻辑。</p>
-<figure class="science-figure" id="M14-F3"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/fbef665715974bcbf9ffa70f.svg" data-full-src="/static/tutorials/machine-learning/figures/fbef665715974bcbf9ffa70f.svg?v=fbef66571597" alt="左：共享逐点网络的训练与验证交叉熵；中上：60份测试点云的混淆矩阵，类别0球面、1立方体；中下：射线采样与256采样参考的RGB均方根差；右：两层透明度均0.5、白背景时，红蓝顺序改变得到的RGB色块" loading="lazy" decoding="async" width="825" height="422" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 3</span>左：共享逐点网络的训练与验证交叉熵；中上：60份测试点云的混淆矩阵，类别0球面、1立方体；中下：射线采样与256采样参考的RGB均方根差；右：两层透明度均0.5、白背景时，红蓝顺序改变得到的RGB色块。</figcaption></figure>
+<figure class="science-figure" id="M14-F3"><div class="figure-stage"><img src="/static/tutorials/machine-learning/figures/fbef665715974bcbf9ffa70f.svg?v=fbef66571597" data-full-src="/static/tutorials/machine-learning/figures/fbef665715974bcbf9ffa70f.svg?v=fbef66571597" alt="左：共享逐点网络的训练与验证交叉熵；中上：60份测试点云的混淆矩阵，类别0球面、1立方体；中下：射线采样与256采样参考的RGB均方根差；右：两层透明度均0.5、白背景时，红蓝顺序改变得到的RGB色块" loading="lazy" decoding="async" width="825" height="422" data-image-delivery="original"></div><figcaption><span class="figure-counter">图 3</span>左：共享逐点网络的训练与验证交叉熵；中上：60份测试点云的混淆矩阵，类别0球面、1立方体；中下：射线采样与256采样参考的RGB均方根差；右：两层透明度均0.5、白背景时，红蓝顺序改变得到的RGB色块。</figcaption></figure>
 <p>最大值读出还带来一个可手算的特点：重复加入一个已经存在的点，不会改变任何通道的最大值。这个性质适合把输入看作形状采样，而不适合直接从重复点数量推断物体质量。若点的数量本身携带信息，求和或额外计数特征可能更合适。最大值的各通道也可能由少量不同点贡献，因此可以记录这些贡献点在空间中的位置，观察模型依赖的轮廓区域。这样的可视化比只画一个分类概率，更接近网络究竟从点云中读取了什么。</p>
 </section>
 <section id="M14-evaluation"><h2>8. 让模型回答几何问题，也回答观测覆盖的问题</h2>
@@ -257,6 +257,6 @@
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/course-plot-loader.js?v=4db5d3b5803b" defer data-lab="M14-lab" data-libraries="" data-script="/static/tutorials/machine-learning/m14.js?v=0a5e7c7998d7"></script><script src="/static/js/biomaterials-courses.js?v=2827fc46fbdb" defer></script><script src="/static/js/python-scientific.js?v=70f7ca084a7f" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>

@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="生物分子网络的粗粒化建模：从映射方案到验证方法">
 <meta property="og:description" content="围绕生物分子网络选择珠子映射、有效相互作用与平衡策略，并规划独立验证。通过原子分组、参考分布与有效势的示意，说明粗粒化模型需要保留哪些结构信息和力学观测量。">
 <meta property="og:type" content="article">
@@ -58,7 +58,7 @@
 <p>一个很有用的起飞前练习，是把模拟“允许算错的最细观测量”和“必须算对的最粗观测量”两条线先写下来。如果模型必须算对网络模量、但可以算错侧链堆积，那么网络级或残基级的映射就合适；如果它必须算对一条氢键界面，映射就得慢下来、保留取向信息。在选定任何参数之前先写清这两条边界，就能避免粗粒化最常见的一种失败：把一个为某个观测量而生的模型，悄悄搬去回答一个低于其分辨率的另一个问题。</p>
 <h2 id="从原子到珠子-如何设计映射">从原子到珠子：如何设计映射</h2>
 
-<img src="/static/images/posts/coarse-grained-biomolecular-networks/mapping-zh.webp" alt="生物分子网络的全原子、粗粒化与网络映射层次" loading="lazy" data-full-src="/static/images/posts/coarse-grained-biomolecular-networks/mapping-zh.webp?v=76275b330c40" data-image-delivery="original" width="1140" height="531" decoding="async">
+<img src="/static/images/posts/coarse-grained-biomolecular-networks/mapping-zh.webp?v=76275b330c40" alt="生物分子网络的全原子、粗粒化与网络映射层次" loading="lazy" data-full-src="/static/images/posts/coarse-grained-biomolecular-networks/mapping-zh.webp?v=76275b330c40" data-image-delivery="original" width="1140" height="531" decoding="async">
 
 <p>好的映射从一个清晰的目标量开始。如果目标是重现网络的弹性模量，那么映射可以放弃绝大多数分子内化学细节，只保留连接性、排除体积和交联密度。如果目标是区分结晶区与无定形区，那么映射就必须保留足够的珠子特异性，以便同时编码两种状态及其界面。</p>
 
@@ -68,7 +68,7 @@
 
 <table><tr><th>映射层次</th><th>代表性单元</th><th>保留的信息</th><th>通常会丢失的信息</th></tr><tr><td>全原子</td><td>每个原子</td><td>电荷、化学键、精细构象</td><td>可达的时间与长度尺度</td></tr><tr><td>MARTINI 类</td><td>数个重原子对应一个珠子</td><td>极性与氢键倾向</td><td>扭转化学细节</td></tr><tr><td>残基 / 单体</td><td>每个残基或单体一个珠子</td><td>链连接性与天然接触</td><td>侧链堆积</td></tr><tr><td>网络</td><td>每个 Kuhn 链段一个位点</td><td>拓扑与交联密度</td><td>局部结构信息</td></tr></table>
 
-<img src="/static/images/article-guides/mech-coarse-centers-zh.svg" alt="从原子分组到珠子质心" loading="lazy">
+<img src="/static/images/article-guides/mech-coarse-centers-zh.svg" alt="从原子分组到珠子质心" loading="lazy" width="760" height="540" decoding="async">
 
 <p>将等质量原子分组并映射到质心，同时保留链连接关系。质量不同时采用 R = Σ(mᵢrᵢ)/Σmᵢ；珠子类型编码需要保留的化学差异。</p>
 
@@ -84,7 +84,7 @@
 <p>构建力场可以走自下而上、自上而下或混合路线，三者与“真实”的关系并不相同。自下而上以全原子模拟为参考：先对同一化学体系跑一段短的全原子轨迹，把珠心之间的对距、键长与键角分布投影出来，再用玻尔兹曼反演或迭代玻尔兹曼反演把分布反推出有效势。这样得到的模型对参考点很忠实，但只在参考生成的那个状态点成立；温度、密度或组分变化太大，势就不得不重建。</p>
 
 <p>自上而下则直接拿宏观实验标定：弹簧刚度、非键排斥和交联密度都被调到一个能重现模量、网孔尺寸或转变温度的程度。这条路不继承任何短程化学，却常常是做出工程可用模型的最快方式，前提是那个目标实验不能同时是唯一的验证。混合路线越来越常见：先自上而下匹配整体力学，再在化学真正起作用的局部，用全原子分布自下而上精修势函数。无论哪条路，工作流都应当脚本化，把参考分布、拟合出的势和验证观测量与最终轨迹一起保存；缺少这份来源记录的粗粒化论文，几乎无法审计。</p>
-<img src="/static/images/article-guides/mech-coarse-potential-zh.svg" alt="由分布理解有效势" loading="lazy">
+<img src="/static/images/article-guides/mech-coarse-potential-zh.svg" alt="由分布理解有效势" loading="lazy" width="760" height="540" decoding="async">
 
 <p>对无量纲笛卡尔坐标 q，高斯分布对应 U/kBT = q²/2 的谐和有效势，允许相差一个加法常数。若反演键长或键角分布，还须处理相应坐标测度的修正。</p>
 
@@ -128,6 +128,6 @@
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script></body>
 </html>

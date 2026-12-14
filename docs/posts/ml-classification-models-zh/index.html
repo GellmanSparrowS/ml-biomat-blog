@@ -14,7 +14,7 @@
 <meta name="baidu-site-verification" content="codeva-PBR3uMEnYw" />
 <meta name="google-adsense-account" content="ca-pub-7464969092761889">
 
-<link rel="stylesheet" href="/static/css/style.css?v=51161271b495">
+<link rel="stylesheet" href="/static/css/style.css?v=5af76bbe36e3">
 <meta property="og:title" content="常用的机器学习分类模型：从逻辑回归到梯度提升">
 <meta property="og:description" content="比较逻辑回归、支持向量机、决策树、集成模型、近邻与朴素贝叶斯的判断方式。结合概率阈值、混淆矩阵和交叉验证，理解分类错误的类型，并按实际问题选择评价指标与模型。">
 <meta property="og:type" content="article">
@@ -46,7 +46,7 @@
 <div class="content">
 <details class="toc" open><summary>目录</summary><ul><li class="toc-h2"><a href="#一-分类问题的本质-从标签到决策边界">一、分类问题的本质——从标签到决策边界</a></li><li class="toc-h2"><a href="#核心算法">核心算法</a></li><li class="toc-h3"><a href="#二-逻辑回归-概率视角下的线性分类">二、逻辑回归——概率视角下的线性分类</a></li><li class="toc-h3"><a href="#三-支持向量机-最宽的-隔离带">三、支持向量机——最宽的"隔离带"</a></li><li class="toc-h3"><a href="#四-决策树-透明可解释的树形判断">四、决策树——透明可解释的树形判断</a></li><li class="toc-h3"><a href="#五-随机森林与集成学习-群体智慧">五、随机森林与集成学习——群体智慧</a></li><li class="toc-h3"><a href="#六-k-近邻-最懒惰的学习者">六、k 近邻——最懒惰的学习者</a></li><li class="toc-h3"><a href="#七-朴素贝叶斯-概率推断的极简哲学">七、朴素贝叶斯——概率推断的极简哲学</a></li><li class="toc-h2"><a href="#评估与模型选择">评估与模型选择</a></li><li class="toc-h3"><a href="#八-评估指标-准确率只是起点">八、评估指标——准确率只是起点</a></li><li class="toc-h3"><a href="#九-模型选择指南-没有免费的午餐">九、模型选择指南——没有免费的午餐</a></li><li class="toc-h2"><a href="#参考文献">参考文献</a></li></ul></details><h2 id="一-分类问题的本质-从标签到决策边界">一、分类问题的本质——从标签到决策边界</h2>
 
-<img src="/static/images/posts/ml-classification-models/boundary-zh.webp" alt="二维特征空间中两类样本与决策边界示意" loading="lazy" data-full-src="/static/images/posts/ml-classification-models/boundary-zh.webp?v=fdf6fe9d5e97" data-image-delivery="original" width="1024" height="712" decoding="async">
+<img src="/static/images/posts/ml-classification-models/boundary-zh.webp?v=fdf6fe9d5e97" alt="二维特征空间中两类样本与决策边界示意" loading="lazy" data-full-src="/static/images/posts/ml-classification-models/boundary-zh.webp?v=fdf6fe9d5e97" data-image-delivery="original" width="1024" height="712" decoding="async">
 
 <p>分类（Classification）是监督学习中最基础、应用最广泛的任务类型。它的目标简单而明确：给定一个输入样本，判断它属于哪个预定义的类别。这个描述听起来平淡，但几乎所有需要"做判断"的科学和工程问题都可以被归入这个框架。细胞图像中的健康细胞与癌变细胞，X 射线图像中的裂纹与正常区域，材料测试结果中的疲劳断裂与韧性断裂——这些都是分类问题。能否建立一个准确、可解释、计算高效的分类模型，往往决定了一项计算科研工作的价值上限。</p>
 
@@ -84,7 +84,7 @@ X_test  = scaler.transform(X_test)   # Use training statistics only
 <h2 id="核心算法">核心算法</h2>
 <h3 id="二-逻辑回归-概率视角下的线性分类">二、逻辑回归——概率视角下的线性分类</h3>
 
-<img src="/static/images/article-guides/comp-guide-sigmoid-zh.svg" alt="逻辑回归通过 sigmoid 函数，把线性得分 z 映射为概率" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-sigmoid-zh.svg" alt="逻辑回归通过 sigmoid 函数，把线性得分 z 映射为概率" loading="lazy" width="760" height="500" decoding="async">
 
 <p>逻辑回归通过 sigmoid 函数，把线性得分 z 映射为概率。概率阈值 0.5 对应 z = 0；改变阈值会改变分类结果，但不会改变模型给出的概率。</p>
 
@@ -380,7 +380,7 @@ print(&quot;Per-class feature means:\n&quot;, gnb.theta_)
 <h2 id="评估与模型选择">评估与模型选择</h2>
 <h3 id="八-评估指标-准确率只是起点">八、评估指标——准确率只是起点</h3>
 
-<img src="/static/images/article-guides/comp-guide-confusion-matrix-zh.svg" alt="这组教学数据包含 8 个真阳性、9 个真阴性、2 个假阳性和 1 个假阴性" loading="lazy">
+<img src="/static/images/article-guides/comp-guide-confusion-matrix-zh.svg" alt="这组教学数据包含 8 个真阳性、9 个真阴性、2 个假阳性和 1 个假阴性" loading="lazy" width="760" height="460" decoding="async">
 
 <p>这组教学数据包含 8 个真阳性、9 个真阴性、2 个假阳性和 1 个假阴性。精确率、召回率与准确率采用不同分母，分别回答不同的评价问题。</p>
 
@@ -503,6 +503,6 @@ plt.show()
 </div></footer>
 <div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:var(--c-primary);z-index:9999;width:0;transition:width .1s"></div>
 <button id="back-to-top" aria-label="返回顶部" style="position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;border:none;cursor:pointer;display:none;font-size:1.2rem;z-index:999;box-shadow:var(--shadow-md)">↑</button>
-<script src="/static/js/main.js?v=62bb7b1cb60f" defer></script>
+<script src="/static/js/main.js?v=06872a9d5b00" defer></script>
 <script src="/static/js/paypal-support.js?v=d8e5c16b0db8" defer></script><script src="/static/js/sponsor.js?v=8151d9de54fa" defer></script><script src="/static/js/code-highlight.js?v=8f9a57135ede" defer data-highlight-js="/static/vendor/highlightjs/11.11.1/highlight.min.js?v=c4a399dd6f48" data-highlight-css="/static/vendor/highlightjs/11.11.1/github-dark.min.css?v=9f208d022102"></script></body>
 </html>
