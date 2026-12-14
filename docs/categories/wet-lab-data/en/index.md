@@ -195,7 +195,7 @@ Experimental Characterization & Data Analysis
 
 ## [Fracture testing: Why a crack advances](https://ml-biomat.com/tutorials/experimental-methods/m03/en/)
 
-Follow a small cut into energy release, initiation, stable growth, compliance calibration and gel tearing.
+Starting from a small cut, explore the physical mechanisms of crack growth, learn how to observe cracks, calculate energy release rates, and assess growth stability. Through double cantilever beam tests, hydrogel pure-shear experiments, and practical Python exercises, develop the ability to select appropriate experimental methods and evaluate the reliability of fracture measurements.
 
 Experimental Characterization & Data Analysis
 

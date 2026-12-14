@@ -67,6 +67,9 @@ def render(data, make_head, make_footer, write_file, versioned_asset, categories
             head=re.sub(r'<link\b[^>]*href="[^\"]*highlightjs[^\"]*"[^>]*>','',head)
             head=head.replace('</head>','<link rel="stylesheet" href="'+versioned_asset('/static/css/biomaterials-courses.css')+'"></head>')
             head=head.replace('</head>','<link rel="stylesheet" href="'+versioned_asset('/static/css/python-scientific.css')+'"></head>')
+            if item.get('stylesheet'):
+                css = versioned_asset('/static/tutorials/experimental-methods/' + item['stylesheet'])
+                head = head.replace('</head>', '<link rel="stylesheet" href="' + escape(css, quote=True) + '"></head>')
             links=''.join('<a href="#'+s['id']+'">'+escape(s['title'][lang])+'</a>' for s in item['sections'])
             toc_title='Contents' if en else '本页目录'
             crumb='<nav class="bc-crumb" aria-label="'+('Breadcrumb' if en else '当前位置')+'"><a href="'+catalog+'">'+('Tutorials' if en else '教程')+'</a><span aria-hidden="true">/</span><a href="'+topic+'">'+escape(category_name)+'</a></nav>'

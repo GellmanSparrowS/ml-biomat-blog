@@ -88,8 +88,20 @@ short_english={
     'P05':'Protein adsorption at material–biological interfaces',
     'S04':'Fluorescence spectroscopy: Intensity and lifetime',
 }
+# Lessons revised on the site have an independent source, script, and illustrated edition.
+# Keep their archived links to the original figures valid across subsequent course imports.
+manifest = CONTENT / 'manifest.json'
+current = json.loads(manifest.read_text(encoding='utf8'))['lessons'] if manifest.exists() else []
+revised = {item['id']: item for item in current if item.get('site_revision')}
 for course in catalog['courses']:
-    identifier=course['id'];source=(SOURCE/course['file']).read_text(encoding='utf8')
+    identifier = course['id']
+    if identifier in revised:
+        lessons.append(revised[identifier])
+        for lang in ('zh', 'en'):
+            page = (CONTENT / f'{identifier.lower()}-{lang}.html').read_text(encoding='utf8')
+            USED_MEDIA.update(re.findall(re.escape(BASE + 'figures/') + r'([a-f0-9]{24}\.[a-z]+)', page))
+        continue
+    source = (SOURCE/course['file']).read_text(encoding='utf8')
     def script(name):return re.search(r'<script[^>]*id="'+name+r'"[^>]*>(.*?)</script>',source,re.S)[1]
     meta=json.loads(script('lesson-meta'));bodies=json.loads(script('lesson-content'))
     assert meta['id'] == identifier and set(bodies) == {'zh','en'}

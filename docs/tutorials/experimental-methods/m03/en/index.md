@@ -3,23 +3,71 @@
 Source: https://ml-biomat.com/tutorials/experimental-methods/m03/en/
 Language: en
 
-Follow a small cut into energy release, initiation, stable growth, compliance calibration and gel tearing.
+Starting from a small cut, explore the physical mechanisms of crack growth, learn how to observe cracks, calculate energy release rates, and assess growth stability. Through double cantilever beam tests, hydrogel pure-shear experiments, and practical Python exercises, develop the ability to select appropriate experimental methods and evaluate the reliability of fracture measurements.
 
-## Why a small cut can change the fate of a whole object
+## 1. Why does a crack make a material easier to break?
 
-An intact plastic film may be difficult to pull apart, yet a small cut at its edge makes it easy to tear. Dressings, hydrogel patches, flexible sensors and laminated composites face the same practical question: does a high breaking load in an intact specimen imply durability after scratching or damage? A tensile test describes the overall deformation and failure of a specimen. A fracture test focuses on an existing crack, asking when it starts to advance and what drives further growth. The two measurements complement each other because useful materials usually need both load-bearing capacity and some tolerance of defects introduced during manufacture, handling or service.
+When opening a food package, you may notice something interesting: pulling directly on the plastic film can make it difficult to break, yet a small cut at its edge may allow you to tear it apart easily. The cut has not changed the composition of the film, but it can substantially reduce the force required to break it. Why can such a small defect have such a large effect on the failure of an entire material?
 
-A crack redistributes load into a small region around its tip. Imagine pedestrians being diverted around a gap in a road: average traffic far away can remain unchanged while the routes beside the gap become crowded. In a material, stress is redistributed, and the local response may involve chain stretching, plastic deformation, cavities, fibre bridging or bond rupture. A sharper tip usually produces greater concentration, but a mathematical prediction of infinite stress at an ideal tip does not by itself tell us when the whole specimen will break. We also need to ask how much mechanical energy becomes available when the crack advances and how much energy that advance requires.
+We can explore this phenomenon through a simple experiment. Cut two specimens of identical dimensions from the same film. Leave one specimen intact and introduce a small cut along the edge of the other. Slowly stretch both specimens in the same direction. Observe where significant deformation occurs, where failure begins, and how it develops. In many films, tearing is more likely to begin near the tip of an existing cut. Different materials, however, may deform and fail in different ways, which is precisely why experimental investigation is important.
 
-Griffith's 1921 paper connected crack extension with elastic energy and the creation of new surfaces. In 1953, Rivlin and Thomas developed a characteristic tearing-energy description for rubber, bringing the energetic approach into large-deformation polymers. The connection is useful because glass and rubber deform very differently, yet both invite an experiment organised around the energy required to advance a crack. Later tough-hydrogel studies highlighted network bridging and surrounding dissipation. The original diagrams below connect these questions without applying a small-strain glass calculation directly to a highly stretched gel. History here explains why several experimental geometries share a common physical question.
+![An illustrative comparison of deformation and crack growth in intact and notched films under equal grip displacement. The notch redistributes forces, concentrates deformation near the crack tip, and may promote crack growth. The forces carried by the two specimens need not be equal.](https://ml-biomat.com/static/tutorials/experimental-methods/illustrations/71aef87bf9c2927eb74b0ffa.svg?v=71aef87bf9c2)
 
-![Original historical and mechanistic diagrams: Griffith’s 1921 crack-energy approach, Rivlin–Thomas rubber tearing energy in 1953, and network bridging with surrounding dissipation. Conceptual diagrams, not historical data.](https://ml-biomat.com/static/tutorials/experimental-methods/figures/c89ff309956913a6ea48c303.svg?v=c89ff3099569)
+Figure 1An illustrative comparison of deformation and crack growth in intact and notched films under equal grip displacement. The notch redistributes forces, concentrates deformation near the crack tip, and may promote crack growth. The forces carried by the two specimens need not be equal.
 
-Figure 1Original historical and mechanistic diagrams: Griffith’s 1921 crack-energy approach, Rivlin–Thomas rubber tearing energy in 1953, and network bridging with surrounding dissipation. Conceptual diagrams, not historical data.
+Why is the crack tip so important? In an intact material, forces can be transmitted through the continuous material. When a crack appears, some of these load-bearing paths are interrupted, and forces must redistribute around the crack. Consequently, the material near the crack tip may experience much greater local stress and deformation than regions farther away. In polymers, these localized deformations may lead to molecular chain stretching, network damage, cavitation, or other changes associated with the material's microstructure.
 
-## Three different denominators give three different energy quantities
+This also explains why a conventional tensile test cannot fully determine whether a material is durable. A material may have high tensile strength but be highly sensitive to scratches and cracks. Another material may be less stiff yet resist further crack growth through local deformation and energy dissipation. The stress a material can withstand and its resistance to crack growth are related but distinct properties.
 
-Mechanical work involves both force and displacement. Slowly opening a linear spring increases force from zero, and the triangular area under its force–displacement curve is stored elastic energy. Its unit is a joule; N·mm is also an energy unit, equal to one thousandth of a joule. Divide work by original specimen volume and the result is energy per volume, often J/m³. Divide the relevant energy change during crack advance by newly added crack-plane area and the result is J/m². Much confusion between tensile toughness, total fracture work and fracture energy begins by treating these different denominators as if they were interchangeable.
+Fracture experiments address precisely this distinction. Rather than simply observing when an entire specimen breaks, we focus on an existing crack. As the applied load increases, when does the crack begin to advance? Once it starts growing, does it continue to propagate, or does it stop after a short extension? Would the crack be more difficult to propagate in another material?
+
+To answer these questions, we need an experiment in which loading can be controlled, crack positions can be observed, and crack growth can be analyzed quantitatively. We will begin with the double cantilever beam experiment, which provides a simple geometry and an observable crack, before developing the physical quantities used to describe crack growth and exploring how they apply to different materials.
+
+## 2. How can we design an experiment to observe crack growth?
+
+Imagine a book with some of its pages glued together, while the portions near the outer edge remain free to open. As we slowly pull the pages apart, we can clearly distinguish the separated region from the region that remains bonded. If we continue pulling, the bonded region may gradually separate, causing the boundary between the two regions to move. This closely resembles the process of observing crack growth in a fracture experiment.
+
+The double cantilever beam (DCB) experiment uses a similar geometry to study fracture. The specimen consists of two slender beams bonded along an interface, with an initially separated region at one end forming a pre-existing crack. During the experiment, a loading system pulls the free ends of the two beams in opposite directions, opening the crack. As loading gradually increases, we can observe the crack tip from the side of the specimen and determine whether crack growth has begun.
+
+Before causing the cracks to grow, let us make a simple comparison. Prepare two double cantilever beam specimens with identical materials, widths, thicknesses, and overall lengths. The only difference is their initial crack lengths. Apply the same small force to both specimens, ensuring that neither crack propagates. Which specimen do you expect to open further, and why?
+
+![Loading and measurement in a double cantilever beam experiment, together with a comparison of elastic deformation in specimens with different initial crack lengths under the same small force. The specimen with the longer crack exhibits a larger opening displacement. Neither crack propagates during the comparison.](https://ml-biomat.com/static/tutorials/experimental-methods/illustrations/6e33f6ba5ac1dd3edab1b9ea.svg?v=6e33f6ba5ac1)
+
+Figure 2Loading and measurement in a double cantilever beam experiment, together with a comparison of elastic deformation in specimens with different initial crack lengths under the same small force. The specimen with the longer crack exhibits a larger opening displacement. Neither crack propagates during the comparison.
+
+As Figure 2 illustrates, the specimen with the longer initial crack has longer freely bending arms and therefore develops a larger opening displacement under the same force. A simple ruler provides a useful analogy. Hold one end of a ruler against a table, vary the length extending beyond the edge, and press down with approximately the same force. The longer the unsupported portion, the more easily the ruler bends. The two arms of a double cantilever beam behave in a similar way.
+
+To turn this intuitive understanding into measurable quantities, we need to define several basic experimental variables. Let P denote the magnitude of the force applied to each arm, δ the increase in separation between the two loading points relative to their initial positions, and a the distance from the loading line to the crack tip. The specimen width is denoted by B, and the thickness of each arm by h. Note that P is the force magnitude on a single arm, whereas δ is the total relative opening displacement between the two arms.
+
+Under small-deformation, linear elastic conditions, the ratio of opening displacement to applied force describes how easily the specimen opens. This quantity is called compliance, denoted by C. A higher compliance means that the specimen develops a larger opening displacement under the same force. Therefore, with all other conditions being equal, a double cantilever beam with a longer initial crack has a higher compliance.
+
+In an actual experiment, we need to record not only the force measured by the testing machine, but also the specimen opening displacement and the crack-tip position, using a camera or another imaging system. The movement of the machine crosshead does not necessarily equal the specimen opening because the fixtures and machine frame may also deform. Synchronizing force, specimen opening, and crack position allows us to determine what is happening to the specimen at each loading state.
+
+We have now established an important physical connection: a crack changes not only the local deformation near its tip but also the mechanical response of the entire specimen. When the crack actually advances, how is this change in mechanical response related to the energy required for crack growth? This is the question we will explore next.
+
+## 3. Where does the energy for crack growth come from?
+
+In the previous section, we found that a double cantilever beam becomes easier to open as its crack becomes longer. Crack length therefore influences not only the local deformation near the crack tip but also the mechanical response of the entire specimen. Now consider what happens to the energy within the specimen when the crack actually advances. Why do some cracks continue growing while others remain stationary even under an applied load?
+
+First, consider a double cantilever beam whose crack has not yet grown. Slowly opening the two arms requires an applied force that causes them to bend. During this process, the loading system does work on the specimen, supplying mechanical energy. Some of this energy can be stored within the deformed material, much like a stretched spring that tends to return to its original shape. When the applied force decreases, this energy can be released through elastic recovery. We call it stored elastic energy.
+
+How can we determine how much mechanical energy has been supplied? During an experiment, we can record the relationship between force and opening displacement. The area under the force–displacement curve represents the mechanical work supplied during loading. For an ideal elastic material, loading and unloading follow the same curve, and the supplied mechanical work is fully recoverable. Many polymeric materials, however, can recover their original shape after unloading while dissipating some energy through internal friction, molecular motion, and other processes. Shape recovery and energy recovery are therefore distinct concepts that must be assessed using the loading and unloading curves.
+
+Next, imagine opening the double cantilever beam to a certain displacement and then fixing the positions of the loading points so that the opening remains unchanged. If the crack advances slightly under this condition, previously bonded material separates, increasing the freely bending length of both arms. As the specimen becomes more compliant, less force is required to maintain the original opening. For an ideal elastic beam, the stored elastic energy also decreases.
+
+Where does this decrease in stored elastic energy go? Crack growth requires the formation of new crack surfaces and may involve molecular chain rupture, network damage, fiber bridging, and other dissipative processes near the crack tip. Mechanical energy released by the specimen can supply these processes. Crack growth is therefore not simply a change in geometry; it also involves the release and consumption of energy.
+
+If we change the loading condition and maintain a constant force instead of a fixed opening, the situation becomes different. Crack growth makes the specimen more compliant, allowing the two arms to open further under the same force. Because the loading points continue moving, the loading system continues doing work on the specimen. The mechanical energy available for crack growth therefore depends not only on the energy already stored in the specimen but also on additional external work. To describe energy changes consistently under different loading conditions, we need to consider the potential energy of the system.
+
+![Sources of energy during crack growth. A: External work stores elastic energy in an ideal elastic specimen. B: Assuming a small crack extension, fixed opening leads to a decrease in force and stored elastic energy, whereas constant force leads to increased opening and continued external work. C: The newly created projected area swept by the crack front provides the basis for defining the energy release rate. The comparison in B does not imply that spontaneous crack growth necessarily occurs.](https://ml-biomat.com/static/tutorials/experimental-methods/illustrations/00c7b28fa081dddab0cb4282.svg?v=00c7b28fa081)
+
+Figure 2 supplementSources of energy during crack growth. A: External work stores elastic energy in an ideal elastic specimen. B: Assuming a small crack extension, fixed opening leads to a decrease in force and stored elastic energy, whereas constant force leads to increased opening and continued external work. C: The newly created projected area swept by the crack front provides the basis for defining the energy release rate. The comparison in B does not imply that spontaneous crack growth necessarily occurs.
+
+One more question remains. If two specimens have different widths, their cracks create different amounts of new crack area even when advancing by the same distance. Directly comparing the total energy released is therefore inappropriate. Instead, we divide the decrease in system potential energy associated with crack growth by the newly created projected crack area. This gives the mechanical energy available per unit crack area. In the limit of an infinitesimal crack extension, this quantity is called the energy release rate, commonly denoted by G.
+
+The energy release rate has units of J/m². Here, the word “rate” refers to the change in energy with crack area, rather than energy released per unit time. For a double cantilever beam with a straight crack front, the newly created projected crack area is the product of specimen width and crack extension. Although crack growth creates two new free surfaces, we use the area of a single projected crack plane. The definition of fracture resistance must follow the same area convention.
+
+Having defined G as the driving force for crack growth, we also need a quantity describing the material's resistance to crack growth, denoted by R. In a simple quasistatic fracture model, a crack does not propagate spontaneously according to the model if the available mechanical energy is insufficient to overcome the fracture resistance. When the driving force reaches the resistance, the energetic condition for crack growth is satisfied. In an ideal model with constant fracture resistance, this resistance can be represented by the critical energy release rate G_{c}. In real materials, resistance may vary with crack extension, loading rate, and environmental conditions.
 
 $$
 G=-\frac{\partial\Pi}{\partial A_c}=-\frac{1}{B}\frac{\partial\Pi}{\partial a},\qquad G\geq G_c
@@ -34,31 +82,29 @@ $$
 | ![Formula](https://ml-biomat.com/static/agent-math/349015631ec44ef653936c85.svg) | Crack length for one advancing front, m. |
 | ![Formula](https://ml-biomat.com/static/agent-math/cb6f84da03b8ec08dfd05485.svg) | Crack-growth resistance under the specified conditions, J/m². |
 
-Quasistatic energetic criterion; projected crack area is paired with resistance accounting for two newly created faces. B=0.02 m, Δa=0.001 m and a potential-energy decrease of 0.006 J give G=300 J/m².
+The energy release rate describes the decrease in system potential energy per unit increase in projected crack area under specified loading conditions. In a quasistatic model with constant fracture resistance, G≥G_{c} indicates that the energetic condition for crack growth is satisfied. When resistance evolves with crack extension, the current G should instead be compared with R. Crack area and fracture resistance must follow a consistent convention, without counting the two newly formed free surfaces twice.
 
-The word rate in energy release rate means change with crack area, not energy released per second. The quantity G measures mechanical energy available for a small increment of crack-plane area. Area is counted as the projected area of one crack plane. The two free faces created by separation are already accounted for in the corresponding resistance definition; adding an extra factor of two changes the convention. For a crack front 20 mm wide advancing 1 mm, the added plane area is 20 mm². If available energy falls by 0.006 J, G is 300 J/m². This normalisation puts energy changes from different specimen sizes onto a comparable area scale.
+We can now reconsider the film-tearing phenomenon observed in the first section from an energy perspective. Whether a crack grows depends both on how much energy the specimen and loading conditions can provide and on how much energy is required to overcome the material's resistance. Together, these factors govern crack behavior. However, a testing machine typically records only force and displacement directly, while a camera observes the crack position. How can we use these measurable quantities to calculate the energy release rate? In the next section, we will establish this connection using the concept of compliance introduced earlier.
 
-The resistance to extension is described by a critical value or a resistance curve. In ideal brittle separation, creating new surfaces is central. In a toughened polymer, surrounding processes can also consume energy through chain pull-out, reversible-bond opening, particle cavitation or fibre bridging. A macroscopic resistance therefore often combines several mechanisms. Observing the zone around the tip can be as informative as following the crack itself. Temperature, speed, hydration and loading history alter which processes participate. Those conditions belong to the meaning of the reported value. Assigning all measured energy to backbone-bond rupture would overlook the other mechanisms that a toughening strategy may deliberately introduce.
+## 4. How can we calculate the energy release rate from experimental data?
 
-Available energy also depends on external control. Under a maintained load, crack growth makes the structure more compliant, the load point moves and the loading system continues to do work. With opening held fixed during the increment, external work is zero and stored energy is released instead. Potential energy combines elastic storage and external work in a single calculation. The two controls can give the same G at one instant while producing opposite trends after the crack advances farther. Consequently, reaching an initiation condition and immediately breaking all the way across are separate questions. The interactive experiment makes this distinction visible by comparing both controls at the same initial state.
+In the previous section, we introduced the energy release rate G, which describes the mechanical energy available per unit increase in crack area. In an actual experiment, however, the testing machine does not directly tell us the value of G. What we can measure are force, displacement, specimen dimensions, and crack length. Our task in this section is to establish a connection between these measurable quantities and the energy release rate.
 
-## Put crack length, force and opening in the same drawing
+Let us first revisit the definition of the energy release rate. Suppose a specimen is 20 mm wide and its crack advances by 1 mm, creating a projected crack area of 20 mm². If the system potential energy decreases by 0.006 J during this process, dividing the energy decrease by the newly created area gives 300 J/m². Because we are considering a finite crack extension, this result represents the average energy release rate over that interval. The local energy release rate at a particular crack length is obtained in the limit of an infinitesimal crack extension. Here, the change in potential energy is evaluated for crack growth under specified loading conditions, rather than between two arbitrary loading states.
 
-Begin with a double-cantilever-beam specimen. Two slender arms are joined along an interface, a crack separates them at one end, and opposite forces open the arms like a partly glued book. Crack length is measured from the load line to the tip. Each arm experiences a force of magnitude P, and the relative motion between its loading point and the other arm's loading point is the opening displacement. P is not the sum of the magnitudes of the two opposite forces. Force and displacement form a matched pair. Doubling force while retaining the same total opening changes the definitions used to calculate compliance and energy.
+The calculation itself is straightforward. The real difficulty lies in determining how the system potential energy changes as the crack advances. To address this problem, we can use the concept of compliance introduced in Section 2. Recall the two double cantilever beam specimens with different initial crack lengths. Under the same small force, the specimen with the longer crack develops a larger opening displacement. This readily observable phenomenon provides an important route to measuring the energy changes associated with crack growth.
 
-![Matched definitions for an ideal DCB: P is each-arm load, δ is relative opening between load points and a runs from load line to tip. Right shading is stored elastic energy at fixed crack length.](https://ml-biomat.com/static/tutorials/experimental-methods/figures/dffbf7221565c5c2e57e61e7.svg?v=dffbf7221565)
+First, we need to establish the relationship between crack length and compliance, a process known as compliance calibration. This can be done using a series of specimens with different known crack lengths or, where appropriate, by measuring the same specimen at different crack lengths. For each measurement, apply a small force that does not cause further crack growth and record the relationship between force and opening displacement. Within the approximately linear elastic regime, the ratio of opening displacement to force gives the specimen compliance.
 
-Figure 2Matched definitions for an ideal DCB: P is each-arm load, δ is relative opening between load points and a runs from load line to tip. Right shading is stored elastic energy at fixed crack length.
+Plotting the measured compliance against crack length gives a curve describing how the specimen becomes more compliant as the crack grows. What matters is not only the compliance at a particular crack length but also the slope of the curve at that position. A steeper slope means that the same small crack extension produces a greater increase in compliance. As we will see, this slope is precisely the quantity needed to calculate the energy release rate.
 
-This geometry is particularly useful for interfacial or interlaminar opening, but not every material can be tested in that form. Compact-tension or notched-bend specimens suit many stiff solids, while notched strips and tear geometries suit thin rubbers and gels. Choose a geometry that directs the crack through the region of interest, permits observation and supports an appropriate analysis. NASA's account of testing a complex ablative material describes a crack wandering away from the specimen mid-plane. That example illustrates a practical point: a fixture that works well for one composite architecture may require reconsideration when the material structure changes. Observe the path rather than assuming it from the drawing.
+![From double cantilever beam measurements to the calculation of the energy release rate. Force and opening measurements at different fixed crack lengths establish the compliance calibration curve. Its slope at the current crack length, together with the corresponding force measurement, determines the energy release rate. All curves and data shown are constructed from a teaching model.](https://ml-biomat.com/static/tutorials/experimental-methods/illustrations/c71b38cefb95538fc6ff76c7.svg?v=c71b38cefb95)
 
-A notch is also different from a sharp crack. A saw cut or moulded notch has a finite root radius and therefore a different local stress concentration. Depending on the material, experiments use a blade, fatigue precracking or controlled initial extension to prepare a suitable tip. Record that initial state. A blade can compress or damage a gel near the cut, while the end of a release film in a laminate can create a resin-rich region unlike a naturally propagated tip. Keep preparation consistent when comparing materials and distinguish initiation resistance from resistance after appreciable growth. This separates an initial preparation effect from the subsequent propagation behaviour.
+Figure 3From double cantilever beam measurements to the calculation of the energy release rate. Force and opening measurements at different fixed crack lengths establish the compliance calibration curve. Its slope at the current crack length, together with the corresponding force measurement, determines the energy release rate. All curves and data shown are constructed from a teaching model.
 
-Crack length commonly comes from images. Calibrate pixels in the specimen plane, identify the load line and tip, and synchronise image time with force and displacement. A crack visible on one surface may not describe the entire front through the specimen width. The front can curve or advance internally before reaching an observed surface. Compare both sides when useful and combine images with suitable fracture-surface marks or internal observations. If a crack jumps between widely spaced frames, several growth events can appear as one. Choose imaging frequency from the expected motion, because a precise force record cannot compensate for an unobserved crack position at the same instant.
+Why does the slope of the compliance curve reflect an energy change? First consider a constant-force condition. For a linear elastic double cantilever beam, the stored elastic energy is half the product of force and opening displacement. Under constant force, the potential energy associated with the external force is the negative product of force and opening displacement. Adding the stored elastic energy and the external-force potential therefore gives a system potential energy equal to minus half the product of force and opening displacement.
 
-## A longer crack makes a softer structure: measuring energy through compliance
-
-Compliance is displacement divided by force: it measures how easily a structure opens. For double-cantilever arms with fixed material and thickness, a longer crack leaves a longer freely bending segment, so the same load produces more opening. At several known crack lengths, low loads that do not advance the crack can establish an opening–force slope. This gives compliance as a function of crack length. Its derivative then connects measured force to energy release rate. The derivative has a concrete purpose: it asks how much more compliant the specimen becomes when the crack moves a little farther. It is a description of a measurable structural change rather than an additional abstract material constant.
+Because the opening displacement equals the force multiplied by the compliance, the system potential energy can also be written as −P²C/2. Now imagine a small crack extension while the applied force remains constant. Crack growth increases the compliance and consequently decreases the system potential energy. The magnitude of this decrease depends on the current force and how rapidly compliance increases with crack length. Following the definition introduced in the previous section, taking the negative derivative of the system potential energy with respect to crack length and dividing it by the specimen width gives the following expression for the energy release rate.
 
 $$
 C(a)=\frac{\delta}{P},\qquad G=\frac{P^2}{2B}\frac{dC}{da}
@@ -73,9 +119,11 @@ $$
 | ![Formula](https://ml-biomat.com/static/agent-math/86e66d54c5de5fb86d1da06d.svg) | Energy release rate, N/mm; multiply by 1000 for J/m². |
 | ![Formula](https://ml-biomat.com/static/agent-math/7533ad047439b7d799dd7afe.svg) | Crack-front width, mm. |
 
-Linear elasticity with consistent loading geometry and crack path; the derivative measures the increase in compliance with crack length. P=78.881 N, B=20 mm and dC/da=0.00192857 N⁻¹ give G=0.3 N/mm.
+Under linear elastic conditions, compliance describes the opening response to an applied force, while its derivative with respect to crack length quantifies the change in compliance caused by crack extension. The energy release rate follows from this derivative, the current force, and the crack-front width. With N and mm as the basic units, G is obtained in N/mm; multiply by 1000 to convert to J/m².
 
-For ideal slender, linear elastic arms at small deflection, bending theory makes compliance proportional to the cube of crack length. Arm thickness also enters cubically, in the denominator, which makes its measurement particularly consequential. Consider modulus 70 GPa, width 20 mm, thickness 2 mm for each arm and crack length 30 mm. Compliance is about 0.01929 mm/N. If the prescribed interfacial resistance is 300 J/m², initiation occurs at approximately 78.88 N and a relative opening of 1.521 mm. Each arm moves only half that opening, much less than its 30 mm free length. This geometric comparison helps assess the small-deflection approximation used in the calculation.
+If the opening displacement is held fixed instead, the loading system does no additional work during crack growth, and the change in system potential energy is simply the change in the specimen's stored elastic energy. Writing this energy as δ²/(2C), taking its negative derivative with respect to crack length at fixed opening, dividing by the specimen width, and using P=δ/C gives the same expression for the energy release rate. Thus, for the same linear elastic equilibrium state, G can be calculated from the current force and compliance derivative without memorizing separate equations for the two loading conditions. As the crack grows further, however, the force and opening follow different paths under the two conditions.
+
+For a double cantilever beam with a regular geometry, beam bending theory can also establish the relationship between compliance and crack length directly. A longer freely bending portion of a slender beam deforms more readily. In the ideal beam model, compliance is proportional to the cube of the crack length and inversely proportional to the cube of the thickness of each arm. Changes in crack length and arm thickness can therefore have substantial effects on the mechanical response of the specimen. Substituting this compliance relationship into the preceding energy release rate expression gives the equations for an ideal double cantilever beam.
 
 $$
 C=\frac{8a^3}{EBh^3},\qquad G=\frac{12P^2a^2}{EB^2h^3}=\frac{3P\delta}{2Ba}
@@ -92,27 +140,97 @@ $$
 | ![Formula](https://ml-biomat.com/static/agent-math/1aaddf0d4be4d873ff6c0600.svg) | Load magnitude on each arm, N. |
 | ![Formula](https://ml-biomat.com/static/agent-math/e5b7c4267da3b3fe02d6ae1a.svg) | Relative opening of specimen load points, mm. |
 
-Slender linear elastic arms, small deflection, without root rotation or shear contributions. E=70000, B=20, h=2 and a=30 give C=0.0192857 mm/N; G=0.3 N/mm gives P=78.881 N and δ=1.52128 mm.
+These equations apply to symmetric, slender, linear elastic double cantilever beams with uniform cross-sections, assuming small-deflection bending and neglecting root rotation and shear deformation. P is the force magnitude on each arm, δ is the relative opening increment between the specimen loading points, and h is the thickness of each arm. Crosshead displacement that includes system deformation must not be substituted directly for specimen opening.
 
-Measured travel can include fixture and frame deformation. The constructed calibration adds a constant system compliance of 0.003 mm/N and a small amount of noise. Fitting a cubic crack-length term together with a constant separates those contributions. The derivative of a constant system compliance with respect to crack length is zero, so it does not directly enter a correctly calibrated compliance-derivative calculation of G. However, substituting total crosshead travel for specimen opening in the ideal-beam shortcut overestimates energy release. The program plots both analyses. The effect is strongest near initiation, where specimen compliance is relatively small, and diminishes as the freely bending arms become longer.
+Let us now use a complete numerical example to see how these equations work. Suppose the double cantilever beam has a Young's modulus of 70 GPa, a specimen width of 20 mm, an arm thickness of 2 mm, and an initial crack length of 30 mm. The ideal beam compliance equation gives an initial compliance of approximately 0.019 mm/N. This means that, within the linear elastic regime before crack growth, each additional newton of force increases the specimen opening by approximately 0.019 mm.
 
-Real specimens provide clear reasons to refine the ideal relation. The arm root can rotate instead of behaving as a perfect clamp, and short thick arms can develop appreciable shear deflection. Loading blocks, hinges and adhesive thickness may change the effective load position or local compliance. A suitable corrected beam relation, an independent compliance calibration or a numerical calibration can address those effects. Choose among them using specimen geometry and available measurements. If substantial plastic deformation creates different loading and unloading paths, the linear-spring energy relation itself must be replaced by an appropriate fracture analysis. Increasing the number of fit parameters in the same elastic formula does not make it describe that different process.
+If we additionally prescribe an interface fracture resistance of 300 J/m², the energy release rate equation can be used in reverse to calculate the force required for crack initiation. The units must be consistent: 70 GPa equals 70000 N/mm², while 300 J/m² equals 0.3 N/mm. Substituting these quantities into the equation gives a critical force of approximately 79 N. Using the relationship between compliance and force then gives a relative opening displacement of approximately 1.5 mm. Together, these values describe the initiation state predicted by the model.
 
-![Constructed calibration and propagation: compliance versus crack length, load versus opening, synchronised crack position and propagation G. Orange shows bias from uncorrected stage travel; green dashed is prescribed resistance 300 J/m².](https://ml-biomat.com/static/tutorials/experimental-methods/figures/c55d3f2a6e44a6ae66c8165c.svg?v=c55d3f2a6e44)
+In this example, the fracture resistance is prescribed in advance, allowing us to predict the initiation force. In actual research, however, we often face the inverse problem. We observe when the crack begins to grow, record the corresponding force and crack length, and use the calibrated compliance relationship to calculate G at that instant. This provides an estimate of the material's initiation resistance under the experimental conditions. Understanding the distinction between these two directions of analysis is more important than memorizing the numerical values in the example.
 
-Figure 3Constructed calibration and propagation: compliance versus crack length, load versus opening, synchronised crack position and propagation G. Orange shows bias from uncorrected stage travel; green dashed is prescribed resistance 300 J/m².
+Real experiments do not always satisfy the assumptions of the ideal beam model. The displacement of the testing-machine crosshead may include deformation of the fixtures and machine frame rather than solely the specimen opening. Rotation may occur near the beam roots, and shorter or thicker beams may exhibit significant shear deformation. In practice, an appropriate compliance calibration or correction method should therefore be selected according to the specimen geometry and measurement conditions. If the material undergoes substantial nonlinear deformation, plasticity, or damage, the linear elastic equations presented here should not be used without further validation. The computational exercise later in this lesson will explore how to identify and address these issues.
 
-## After initiation, does the crack stop or keep advancing?
+Through compliance calibration and energy analysis, we can now use experimental records to determine whether a crack has reached the energetic condition for growth. However, this only addresses when crack growth can begin. Once the initiation condition has been reached, will the crack continue advancing if we stop increasing the force? What happens if the opening is held fixed instead? In the next section, we will investigate how loading conditions influence the stability of crack growth.
 
-Before initiation, the constructed beam record is approximately linear. Crack length remains 30 mm while increasing opening raises the force. Once the specified resistance is reached, the crack grows. Under gradually increasing opening, the longer free arms become more compliant, so the force required for continued propagation can decrease. A falling force after the peak therefore does not mean the test has finished. The synchronised crack trace shows that decreasing load and continuing crack extension occur together. Reporting only the peak load would discard the propagation stage and the resistance information obtained from it. This is one reason a fracture experiment needs a crack record as well as the machine's usual force and travel channels.
+## 5. After initiation, why do some cracks continue growing while others stop?
 
-Now hold the initiation load constant. In the ideal beam model, G grows with the square of crack length, so a small advance creates a larger driving force. Constant resistance then favours continued growth. Hold the initiation opening constant instead, and load falls as the structure becomes more compliant. G decreases with the inverse fourth power of crack length, promoting arrest. The two driving-force curves intersect at initiation and diverge afterward. Stability therefore involves resistance, geometry and loading control together. Finite machine stiffness and controller response influence where a physical test lies between the two ideal controls. The same material can consequently show different crack-growth behaviour in different apparatus arrangements.
+Imagine performing a double cantilever beam fracture experiment, slowly increasing the opening between the two arms while recording the force and crack length. Initially, the crack remains stationary, and the force gradually increases with opening. Once the crack begins to grow, however, we may observe a seemingly unexpected phenomenon: although the testing machine continues opening the specimen, the measured force begins to decrease. Is the fracture process coming to an end, or is the crack still growing?
 
-![Left: energy trends under fixed load and fixed opening from the same initiation state. Right: centre-crack half-length versus critical stress in a wide thin plate, using specified teaching properties.](https://ml-biomat.com/static/tutorials/experimental-methods/figures/c4a9ad17ba6591f31899fadd.svg?v=c4a9ad17ba65)
+Recall the comparison in Section 2: a double cantilever beam becomes easier to open as its crack becomes longer. As the crack continues growing, the specimen therefore becomes increasingly compliant. Even while the opening increases, the force required to maintain that deformation may decrease. By examining the force curve alongside the synchronized crack-length record, we can see that decreasing force and continuing crack growth can occur simultaneously. The maximum force alone cannot tell us what happens throughout the fracture process.
 
-Figure 4Left: energy trends under fixed load and fixed opening from the same initiation state. Right: centre-crack half-length versus critical stress in a wide thin plate, using specified teaching properties.
+Let us return to the instant when the crack first reaches its initiation condition, where the energy release rate equals the fracture resistance. What happens if the opening is held fixed? Would the result be different if the force were held constant? For now, assume that the fracture resistance remains constant. Make a prediction based on what you have learned, then explore the differences between the two loading conditions using the interactive exercise below. You are varying the assumed crack length rather than simulating crack motion in real time.
 
-Resistance can itself increase with extension, producing an R-curve. Fibre bridging behind the tip or development of a surrounding dissipation zone can contribute to such a rise. Initiation resistance, resistance after a specified extension and a later plateau need not be equal. Associate each value with its position on the growth record. Labelling all of them simply fracture toughness makes otherwise reasonable measurements difficult to compare. Specimen size also matters when a bridging or process zone approaches a boundary. Check whether the available growth distance and dimensions allow the stage under discussion to develop. A short initiation test and a long propagation test can then be interpreted as complementary measurements.
+## Same initiation state: what happens next?
+
+**Constant force**
+
+[Figure: Constant force](https://ml-biomat.com/tutorials/experimental-methods/m03/en/#M03-force-beam)
+
+**Fixed opening**
+
+[Figure: Fixed opening](https://ml-biomat.com/tutorials/experimental-methods/m03/en/#M03-fixed-beam)
+
+**Compare the driving force and fracture resistance**
+
+[Figure: Energy release rate G/R](https://ml-biomat.com/tutorials/experimental-methods/m03/en/#M03-plot)
+
+Change the crack length to test your prediction
+
+View calculation details
+
+E = 70 GPa · B = 20 mm · h = 2 mm · a₀ = 30 mm
+Fracture resistance R = 300 J/m²
+
+|  | Constant force | Fixed opening |
+| --- | --- | --- |
+| Current force P / N |  |  |
+| Current opening δ / mm |  |  |
+| Energy release rate G / (J/m²) |  |  |
+| G/R |  |  |
+
+Advanced exploration: parameter sweep
+
+Vary the crack length, force, or opening to explore their effects on the driving force for crack growth. The specimen is no longer required to start from a common initiation state. Each adjustment represents a hypothetical equilibrium state, rather than a continuous fracture process in a single specimen.
+
+[Figure: Energy release rate G/R](https://ml-biomat.com/tutorials/experimental-methods/m03/en/#M03-scan-plot)
+
+**Model limitations** This model assumes ideal linear elastic beams with small deflections. The ratio of arm-tip deflection to free beam length is used as a preliminary screening criterion. A ratio below 5% does not guarantee that all model assumptions are satisfied.
+
+**Test your understanding: Would the crack actually grow this way?**
+
+Hold the force at 60 N and examine the states corresponding to crack lengths of 30 mm and 40 mm. Which states satisfy the energetic condition for crack growth? Can these two states be interpreted directly as a continuous crack growth record from the same specimen? Why?
+
+Reveal the answer and explanation
+
+The driving force for the shorter crack is below the resistance, whereas that for the longer crack exceeds it. Although changing the crack length can bring the model into a state that satisfies the growth condition, the initial state does not provide sufficient driving force for spontaneous growth. These two states therefore cannot be interpreted directly as a single experimental record of spontaneous crack growth.
+
+The interactive exercise reveals two different trends. Why does the same initiation state lead to such different outcomes? We can explain this using the relationship between compliance and energy release rate established earlier.
+
+First, consider holding the force constant. As the crack advances, the specimen becomes more compliant and develops a larger opening under the same force. The loading system therefore continues doing work on the specimen. According to the ideal double cantilever beam equations derived in the previous section, G is proportional to the square of the crack length under constant force. If the fracture resistance remains constant, a small crack extension increases the driving force and promotes further growth.
+
+Now consider holding the opening fixed. Crack growth again makes the specimen more compliant, but because the separation between the loading points no longer increases, the force required to maintain that opening decreases. Combining the compliance and energy release rate equations shows that, in the ideal double cantilever beam model, G is inversely proportional to the fourth power of the crack length under fixed opening. If the fracture resistance remains constant, a small crack extension reduces the driving force below the resistance, creating a tendency for the crack to arrest.
+
+It is important to distinguish holding the opening fixed from continuing to increase it. Holding the opening fixed means that no additional mechanical work is supplied through movement of the loading points. Continuing to increase the opening, by contrast, allows the testing machine to supply more energy. Therefore, even if a crack tends to arrest under fixed opening, gradually increasing the opening can bring the driving force back to the fracture resistance and sustain stable crack growth. This explains the experimental phenomenon introduced at the beginning of this section: the opening increases, the force decreases, and the crack continues advancing.
+
+We can now distinguish two questions that are easily confused. Determining whether a crack currently satisfies the energetic condition for growth requires comparing the energy release rate G with the fracture resistance R. Assessing growth stability, however, requires starting from a critical state where the two are equal and examining how their relationship changes after a small crack extension. If the driving force increasingly exceeds the resistance as the crack advances, further growth is promoted. If a small extension reduces the driving force below the resistance, the crack tends to arrest.
+
+The preceding discussion assumes constant fracture resistance, but real materials do not necessarily behave this way. In fiber-reinforced materials, for example, more fibers may remain connected across the crack surfaces as the crack advances. These bridging fibers resist further opening, increasing the driving force required for subsequent growth. Some polymers also develop larger dissipative regions as the crack grows. Such behavior can be described by a curve relating fracture resistance to crack extension, commonly called an R-curve.
+
+When fracture resistance evolves, an increasing energy release rate does not necessarily imply unstable crack growth. What matters is whether the driving force or the resistance increases more rapidly. Under quasistatic conditions, starting from a state where G equals R, growth tends to be unstable if the local slope of G with respect to crack extension exceeds that of R, and stable if it is smaller. If the slopes are equal, this first-order comparison alone is insufficient to determine stability.
+
+![Crack growth stability depends on loading conditions and fracture resistance. A: Under increasing opening, decreasing force can accompany continued crack growth. B: Starting from the same initiation state, constant force and fixed opening produce different trends in the driving force. C: The relative slopes of the driving force and resistance near a critical state govern local growth stability. Curves represent idealized model calculations or qualitative mechanism illustrations.](https://ml-biomat.com/static/tutorials/experimental-methods/illustrations/2edc04aabe9dec65e68f11ec.svg?v=2edc04aabe9d)
+
+Figure 4Crack growth stability depends on loading conditions and fracture resistance. A: Under increasing opening, decreasing force can accompany continued crack growth. B: Starting from the same initiation state, constant force and fixed opening produce different trends in the driving force. C: The relative slopes of the driving force and resistance near a critical state govern local growth stability. Curves represent idealized model calculations or qualitative mechanism illustrations.
+
+These comparisons show that crack growth stability is not a fixed property of the material alone. It arises from the combined effects of fracture resistance, specimen geometry, and loading conditions. Real testing machines also have finite stiffness and control response, and rapid crack growth may involve inertial effects. Ideal constant-force and fixed-opening models therefore help us understand the fundamental behavior but cannot directly predict every actual fracture process.
+
+When reporting experimental results, distinguish between the initiation resistance, the resistance at a specified crack extension, and any steady resistance plateau reached after sufficient growth. If a material exhibits pronounced R-curve behavior, reporting a single fracture toughness value may omit important information. When comparing specimens of different sizes, also consider whether their boundaries constrain the crack-tip dissipation zone or fiber-bridging region.
+
+## Further reading: Why can a longer crack reduce the stress a material can withstand?
+
+In the preceding double cantilever beam experiment, we investigated crack growth through the energy release rate. For materials satisfying the assumptions of linear elastic fracture mechanics, the same problem can also be described through the stress field near the crack tip. The stress intensity factor characterizes the amplitude of this field. For an opening-mode crack, it is known as the mode I stress intensity factor and is written as K_{I}.
+
+The stress intensity factor depends not only on the externally applied stress but also on crack length and specimen geometry. Under appropriate linear elastic conditions, it is directly related to the energy release rate. Stress-field analysis and energy analysis are therefore not two independent fracture theories, but two ways of describing the same crack growth problem.
 
 $$
 K_I=Y\sigma\sqrt{\pi a},\qquad G=\frac{K_I^2}{E^{\prime}},\qquad E^{\prime}=\begin{cases}E&\text{plane stress}\\ E/(1-\nu^2)&\text{plane strain}\end{cases}
@@ -130,13 +248,49 @@ $$
 | ![Formula](https://ml-biomat.com/static/agent-math/2f88d982a5fd3728e7074ecd.svg) | Young modulus, Pa. |
 | ![Formula](https://ml-biomat.com/static/agent-math/5064898bae7c73820eaab47c.svg) | Poisson ratio, dimensionless. |
 
-Isotropic linear elasticity, mode I and a small near-tip nonlinear zone. A wide thin plate with Y=1, E=3 GPa, Gc=500 J/m² and a=1 mm has critical stress 21.851 MPa; a=4 mm gives 10.925 MPa.
+These equations apply to mode I fracture analysis of isotropic linear elastic materials, provided that the nonlinear crack-tip region is sufficiently small relative to the relevant geometrical dimensions. The geometry factor Y must match the specimen and loading configuration. For a central crack in an ideally wide plate, a denotes the crack half-length and Y equals 1. Plane stress and plane strain require different effective elastic moduli.
 
-For a material and geometry satisfying linear elastic fracture conditions, stress intensity provides another useful description. It combines remote stress, crack size and geometry into the amplitude of the near-tip field, commonly reported in MPa·√m. For a centre crack in a wide thin plate, take half-length 1 mm, Young's modulus 3 GPa and critical energy 500 J/m². The predicted critical remote stress is approximately 21.85 MPa. Increasing half-length to 4 mm lowers it to about 10.93 MPa. Four times the crack length halves the critical stress. Here a is the half-length, not total length, and the conversion uses plane stress. A thick-specimen plane-strain conversion changes the effective elastic modulus in the energy relation.
+Consider a sufficiently wide thin plate containing a central crack perpendicular to the remote tensile loading direction. Suppose the material has a Young's modulus of 3 GPa and a critical energy release rate of 500 J/m², under plane stress conditions. When the crack half-length is 1 mm, the calculated critical remote stress is approximately 22 MPa. Increasing the crack half-length to 4 mm reduces the critical stress to approximately 11 MPa.
 
-## How a soft hydrogel can be tested for fracture energy
+![Under ideal linear elastic conditions for a sufficiently wide thin plate with constant fracture resistance, a longer central crack requires a lower remote tensile stress to initiate growth.](https://ml-biomat.com/static/tutorials/experimental-methods/illustrations/7ed751a035d476f97e3cc1d9.svg?v=7ed751a035d4)
 
-A highly deformed gel can extend far beyond the small-strain field assumed by a simple linear elastic stress-intensity calculation. A wide, short pure-shear strip offers another route. Prepare unnotched and notched specimens from comparable material with the same initial grip separation. Use the notched specimen to identify the stretch at crack initiation, then calculate the energy density stored in the unnotched specimen at that stretch. In a sufficiently wide ideal strip, with the crack away from edge and grip effects, multiplying stored energy density by initial height gives energy release rate. The two specimens supply different pieces of the calculation: the critical deformation and the corresponding energy storage.
+Figure 4 supplementUnder ideal linear elastic conditions for a sufficiently wide thin plate with constant fracture resistance, a longer central crack requires a lower remote tensile stress to initiate growth.
+
+The most important result is not the two numerical stress values themselves, but their relationship: under these idealized conditions, increasing the crack length fourfold reduces the critical stress by half. Thus, even when fracture resistance remains unchanged, the size of an existing defect can substantially influence the load a structure can withstand. Here, a denotes the half-length of the central crack, not its total length. Other specimen geometries or plane strain conditions require the corresponding geometry corrections and elastic relationships.
+
+The stress intensity factor approach relies on the assumptions of linear elastic fracture mechanics. In materials capable of large deformation, such as hydrogels, the nonlinear region near the crack tip may no longer be confined to a small local zone. We must then reconsider the experimental geometry and analysis method, while retaining the fundamental idea that crack growth requires energy. The next section introduces how this principle can be used to measure the fracture energy of soft hydrogels.
+
+## 6. How do we measure the fracture energy of soft hydrogels?
+
+Suppose we prepare two hydrogels that can both stretch to several times their original length and exhibit similar mechanical behavior in conventional tensile tests. Would they also show similar resistance to crack growth when a small cut is introduced? This question is particularly important for materials such as hydrogel dressings, flexible sensors, and artificial soft tissues. Materials rarely remain completely free of defects during use, and whether existing cracks continue to grow can directly influence their service life.
+
+The double cantilever beam experiment introduced earlier uses elastic beam bending to relate force, crack length, and energy release rate. Soft hydrogels, however, can undergo large deformation, and the material near a crack tip may experience complex nonlinear deformation. We therefore cannot directly apply the small-deflection beam model. Nevertheless, the fundamental idea that crack growth requires energy remains unchanged. What we need is an experimental geometry better suited to large deformation, allowing the energy associated with crack growth to be determined through measurements.
+
+One commonly used method is the pure-shear fracture test. Begin by preparing two groups of wide, short strip specimens from the same batch of hydrogel, with the specimen width substantially greater than the initial separation between the upper and lower grips. Both groups have matching initial dimensions. One group remains intact, while an initial edge crack is introduced into the other. During the experiment, the grips stretch the material along its height, while the crack propagates approximately along the width direction.
+
+Why do we need two groups of specimens instead of simply stretching a cracked specimen and recording its breaking force? We actually need two different pieces of information. First, how far must the material be stretched before the crack begins to grow? Second, how much elastic energy is stored per unit volume at that deformation and available to drive crack growth? The cracked specimens primarily answer the first question, while the unnotched specimens help answer the second.
+
+First, observe the cracked specimen. As the upper and lower grips gradually separate, the hydrogel stretches and the crack opens. Crack opening, however, does not necessarily mean that the crack has advanced. We need to observe the crack-tip position, identify when actual crack growth begins, and record the grip separation at that instant. Dividing the current grip separation by the initial grip separation gives the stretch λ. The stretch at crack initiation is denoted by λc and is called the critical stretch.
+
+Next, stretch the unnotched specimens prepared from the same batch of material. Without a pre-existing crack, we can use the force and deformation records to investigate the tensile response of the material itself. Dividing the measured force by the specimen's original cross-sectional area gives the nominal stress S. Plotting nominal stress against stretch produces a curve describing the material's tensile behavior.
+
+We can now connect the two measurements. Determine the critical stretch from the cracked specimen, then locate the same stretch on the stress–stretch curve of the unnotched specimen. The area under this curve, from the undeformed state to the critical stretch, represents the loading work per unit reference volume. For an ideal elastic material, this mechanical work is entirely stored as elastic energy and can therefore be used to calculate the energy available for crack growth.
+
+![Two complementary measurements in a pure-shear fracture experiment. The cracked specimen determines the critical stretch at crack initiation, while the unnotched specimen provides the corresponding loading work per unit reference volume. For the ideal elastic model illustrated here, this work density equals the stored elastic energy density. Specimen deformation is shown schematically, and the curve is calculated from a teaching model.](https://ml-biomat.com/static/tutorials/experimental-methods/illustrations/4b44eb2cf71249c29d9ba9db.svg?v=4b44eb2cf712)
+
+Figure 5Two complementary measurements in a pure-shear fracture experiment. The cracked specimen determines the critical stretch at crack initiation, while the unnotched specimen provides the corresponding loading work per unit reference volume. For the ideal elastic model illustrated here, this work density equals the stored elastic energy density. Specimen deformation is shown schematically, and the curve is calculated from a teaching model.
+
+There is another important question to consider. The energy release rate introduced earlier represents energy per unit crack area, with units of J/m². The energy density obtained from the tensile curve represents energy per unit reference volume, with units of J/m³. How can we connect these two quantities? Why does the pure-shear experiment ultimately require only the stored energy density multiplied by the initial grip separation?
+
+Imagine a wide strip that has already been stretched. The intact region far from the crack tip remains stretched between the grips, while the separated material behind the crack can contract and unload. When the crack advances slightly, part of the previously stretched material becomes part of the unloaded region behind the crack. For a sufficiently wide specimen satisfying ideal pure-shear conditions, the elastic energy released by a small crack extension can be represented by the energy previously stored in an equivalent strip of material.
+
+![The mechanism of energy release during crack growth under ideal pure-shear conditions. Crack advancement unloads material behind the crack, and the associated energy change can be represented by an equivalent material strip in the reference configuration. Dividing its reference volume by the newly created projected crack area gives the initial grip separation H₀, establishing the relationship between stored energy density and energy release rate.](https://ml-biomat.com/static/tutorials/experimental-methods/illustrations/76f5d840fc65221aed2ea3bb.svg?v=76f5d840fc65)
+
+Figure 5 supplementThe mechanism of energy release during crack growth under ideal pure-shear conditions. Crack advancement unloads material behind the crack, and the associated energy change can be represented by an equivalent material strip in the reference configuration. Dividing its reference volume by the newly created projected crack area gives the initial grip separation H₀, establishing the relationship between stored energy density and energy release rate.
+
+To calculate this energy, return to the undeformed geometry of the specimen. Let H₀ denote the initial grip separation, t₀ the original thickness, and Δa the crack extension measured in the reference configuration. The reference volume of the equivalent unloaded material strip is H₀t₀Δa, while the newly created projected crack area is t₀Δa. Dividing the released elastic energy by the newly created crack area cancels the thickness and crack increment, leaving the product of the initial grip separation and stored energy density.
+
+This is the physical reason why the initial height appears in the pure-shear fracture experiment. It is not an arbitrary length introduced to make the units consistent. Instead, it follows from the geometry of the material region that releases energy during crack growth. For an ideal elastic material, the following relationship gives the energy release rate at crack initiation, which can be identified with the initiation resistance under the corresponding experimental conditions.
 
 $$
 W(\lambda_c)=\int_1^{\lambda_c}S(\lambda)\,d\lambda,\qquad G_c=H_0W(\lambda_c)
@@ -151,29 +305,965 @@ $$
 | ![Formula](https://ml-biomat.com/static/agent-math/cb6f84da03b8ec08dfd05485.svg) | Initiation energy in the pure-shear geometry, J/m². |
 | ![Formula](https://ml-biomat.com/static/agent-math/f510273c694c65128635cc0b.svg) | Initial grip separation, m. |
 
-Sufficiently wide elastic pure-shear strip with tip away from grips and edges. The teaching neo-Hookean plane-strain strip with μ=10 kPa and λc=2 gives W=11250 J/m³; H0=0.01 m gives 112.5 J/m².
+These equations apply to ideal elastic strips satisfying the geometrical requirements of pure shear. Nominal stress is defined using the original cross-sectional area, and stretch is the ratio of current to initial grip separation. The integrated stored energy density is expressed per unit reference volume. Both H₀ and the projected crack area are defined in the reference configuration. For materials exhibiting substantial dissipation, loading work cannot automatically be equated with recoverable elastic energy.
 
-Why does height appear? Advancing the crack unloads a strip of material behind it. The released volume scales with initial grip separation, specimen thickness and crack advance. The newly added crack-plane area contains only thickness and advance. Their ratio leaves the height. The relation therefore follows from a particular unloading geometry; it is not a universal expression for every notched tensile specimen. Pure shear is the conventional name of this wide-strip test. Away from the tip, the material stretches in the loading direction, has approximately constrained deformation across its large width and contracts through its thickness. It should not be confused with simple shear produced by sliding parallel faces past one another.
+Note that pure shear is the traditional name for this experimental geometry. It does not mean that the upper and lower parts of the material slide horizontally relative to one another. The specimen is stretched along its height. Within a sufficiently wide strip, the intact region far from the lateral edges and crack tip undergoes approximately constrained deformation along the width direction. For a nearly incompressible hydrogel, its thickness decreases during stretching. This particular deformation state and specimen geometry provide the basis for the preceding energy relationship.
 
-The separate gel example uses a fully elastic incompressible neo-Hookean wide strip with shear modulus 10 kPa and initial height 10 mm. Crack initiation is prescribed at stretch two. Integrating the unnotched nominal-stress–stretch curve gives stored energy density 11.25 kPa, equivalent to 11250 J/m³. Multiplication by 0.01 m gives 112.5 J/m². Stretch is dimensionless, and nominal stress uses original cross-sectional area, making their integral work per original volume. Integrating against a percentage-strain axis without dividing by one hundred introduces a hundredfold error. The shaded area in the figure connects this arithmetic directly to the loading curve instead of presenting fracture energy as an unexplained fitted output.
+Consequently, this equation cannot be applied directly to every notched tensile specimen. The initial crack must be sufficiently long for the energy release rate to become approximately independent of crack length. At the same time, the remaining intact region must be sufficiently wide to avoid substantial influence from the opposite boundary. In practice, varying the initial crack length and specimen dimensions can help establish whether the measured fracture energy becomes consistent over an appropriate geometrical range, rather than judging the validity of pure-shear conditions from specimen appearance alone.
 
-Tough gels can raise resistance through several mechanisms. In their 2012 hydrogel study, Sun and colleagues associated covalent-network bridging with dissipation from unzipping an ionic network. This suggests concrete companion measurements: loading–unloading hysteresis, recovery time and subsequent loading can reveal whether dissipative mechanisms recover. In a strongly hysteretic material, loading work includes energy already dissipated and is not automatically all recoverable elastic storage. State the energy definition, loading history and analysis appropriate to that behaviour. The purely elastic teaching example keeps the integration and geometry transparent first. It provides a starting point for understanding why a dissipative network requires additional information rather than an invitation to ignore its history.
+Let us now examine the calculation using an ideal elastic model. Suppose the hydrogel is described by an incompressible Neo-Hookean model with a shear modulus μ of 10 kPa. Under ideal pure-shear deformation, the nominal stress is S(λ)=μ(λ−λ⁻³), and the corresponding stored elastic energy density is W(λ)=μ(λ²+λ⁻²−2)/2. This constitutive model describes the current deformation conditions rather than relying on the small-deformation linear elastic relationship used for the double cantilever beam.
 
-![Separate elastic gel-strip example: integration of the unnotched nominal-stress curve gives stored energy density; multiplying by initial height 10 mm gives 112.5 J/m² at prescribed critical stretch two.](https://ml-biomat.com/static/tutorials/experimental-methods/figures/adae622fc34457827c8a5d95.svg?v=adae622fc344)
+Suppose the specimen has an initial grip separation of 10 mm, and crack initiation in the cracked specimen is prescribed to occur at a stretch of 2. Integrating the nominal stress curve of the unnotched specimen from a stretch of 1 to 2 gives a stored energy density of 11.25 kPa, equivalent to 11250 J/m³. Multiplying this by the initial grip separation of 0.01 m gives an initiation energy of 112.5 J/m². Both the material parameters and critical stretch are prescribed values for the teaching model, not experimental measurements of a particular hydrogel.
 
-Figure 5Separate elastic gel-strip example: integration of the unnotched nominal-stress curve gives stored energy density; multiplying by initial height 10 mm gives 112.5 J/m² at prescribed critical stretch two.
+Real toughened hydrogels are often considerably more complex than this ideal model. For example, in the highly stretchable and tough hydrogels reported by Sun and colleagues in 2012, the covalently crosslinked network can bridge the crack, while reversible connections in the ionically crosslinked network dissipate energy through dissociation. These mechanisms mean that crack growth involves not only the formation of new fracture surfaces but also energy dissipation throughout a larger region surrounding the crack tip. Investigating such mechanisms generally requires more than a single tensile or fracture measurement.
 
-## Connect original signals, crack images and calculation
+We can perform loading–unloading experiments to examine whether the curves exhibit substantial hysteresis. We can also vary the waiting time after unloading and stretch the material again to determine whether its mechanical response recovers. These experiments help reveal how much mechanical energy is dissipated during deformation and whether the underlying dissipative mechanisms can recover. Importantly, for materials exhibiting significant viscoelasticity or damage, the area under the loading curve of an unnotched specimen represents the mechanical work supplied. It cannot automatically be interpreted entirely as recoverable elastic energy. The definition of measured fracture energy, loading history, and energy analysis method must therefore be clearly specified.
 
-The complete program first constructs a compliance calibration at nine crack lengths, fitting its cubic coefficient and constant system contribution. It then generates a stable crack path under increasing opening. Independent noise is added to force, opening and crack position with a fixed random seed, and those channels remain together in the exported table. Energy release rate uses the derivative of fitted compliance and is compared with the prescribed 300 J/m² propagation resistance. A second calculation deliberately substitutes crosshead travel for specimen opening, exposing the measurement-definition bias. These outputs make the analysis inspectable at several levels: original channels, calibrated geometry, inferred energy and a known constructed reference.
+Looking back at this section, we have completed the transition from experimental observations to a fracture parameter. The cracked specimen identifies the initiation condition, the unnotched specimen provides information about the energy associated with material deformation, and the appropriate experimental geometry connects energy per unit volume with energy per unit crack area. Although hydrogel strips and double cantilever beams require different specimens and calculation methods, both follow the same fundamental principle: crack growth depends on the relationship between the energy available from the system and the energy required to overcome fracture resistance.
 
-When processing experimental images, keep the tip criterion consistent. The shadow of an open crack, a whitening-zone boundary, changing surface texture and the location of lost connection may not coincide. Establish the criterion using several clear frames before applying it across the sequence. For an obscured interval, retain its timing and obtain a second view or a more suitable imaging method. Differentiating crack position to obtain velocity amplifies frame-to-frame localisation noise, so report the time window used. For the energy calculation here, correctly pairing force with crack length at the same instant is often more important than assigning many decimal places to every image coordinate.
+## 7. How can we obtain reliable fracture energy measurements from raw experimental records?
 
-The executed example gives a mean propagation estimate of about 297.22 J/m², close to the prescribed 300 J/m². Noise in the compliance calibration and measurement channels explains the difference. Using uncorrected stage travel at initiation instead gives approximately 346.67 J/m², illustrating a systematic effect larger than the visible random fluctuations. The gel integration returns about 112.4999 J/m², agreeing with the exact 112.5 J/m². These checks address different steps: the first exposes a displacement-definition bias, while the second checks numerical integration and units.
+The preceding sections introduced the fundamental principles of fracture experiments and explained how double cantilever beams and pure-shear strips can be used to measure fracture energy. Now suppose we have completed an experiment and obtained force and displacement records from the testing machine, together with images of crack growth. How should we process these data? If the resulting fracture energy curve appears smooth and consistent, how can we determine whether it is actually reliable?
 
-Simple scaling identifies influential measurements before a full uncertainty analysis. In the ideal-beam expression, G is proportional to load squared, so a uniform 1% load overestimate raises it by about 2.01%. A 1% crack-length overestimate has the same squared effect when other quantities are held fixed. Arm thickness appears cubed in the denominator; overestimating it by 1% lowers G by about 2.94%. These sensitivities guide measurement effort rather than prescribing that every percentage should be added. Errors can also be correlated when one image calibration supplies several dimensions.
+The first step is to establish a data record that represents the experimental process. For a double cantilever beam test, we need at least the force, specimen opening, and crack length at each measurement instant, together with specimen width, arm thickness, and relevant experimental conditions. The testing machine and camera may operate at different sampling frequencies, so the hundredth row of one file does not necessarily correspond to the hundredth row of another. Mechanical signals and crack images should be aligned using a common time reference, with appropriate temporal interpolation where necessary.
 
-Keep the area convention consistent when examining a rough or deflected fracture surface. Its microscopic area can exceed the projected crack-plane area used for G. A separate surface measurement can connect roughness to toughening, provided the relation between the two areas is stated. Changing the denominator silently would turn a structural comparison into a different quantity.
+Crack-length measurements also require a consistent criterion. In fracture images of polymeric materials, shadows produced by crack opening, stress-whitened regions, changes in surface texture, and the actual location of material separation may not coincide. Begin by selecting several clear images and establishing a crack-tip identification criterion, then apply it consistently throughout the experiment. If the crack tip cannot be reliably identified in part of the image sequence, retain the corresponding uncertainty or missing records rather than forcing a precise position estimate.
+
+When estimating crack velocity, frame-to-frame position errors may be substantially amplified by differentiation, making it important to report the time window or smoothing method used. For the energy release rate calculations in this lesson, however, it is more important to ensure that force and crack length correspond to the same experimental state. Improving the alignment between measured quantities is generally more valuable than reporting additional decimal places.
+
+### Why does the displacement measurement location matter?
+
+Recall the double cantilever beam equations from Section 4, where opening displacement refers to the relative displacement between the two specimen loading points. In practice, however, the most readily available displacement record often comes from the testing-machine crosshead. When the crosshead moves, the specimen deforms, but the fixtures, connecting components, and machine itself may also undergo elastic deformation. Consequently, crosshead displacement does not necessarily equal the actual specimen opening.
+
+If the additional deformation of the experimental system is approximately proportional to force, it can be represented by a system compliance. Crosshead displacement is then the sum of specimen opening and additional system deformation. As the force increases, deformation of the system also increases. Substituting uncorrected crosshead displacement into the ideal double cantilever beam energy equation may therefore incorrectly attribute system deformation to the specimen, introducing a systematic calculation bias.
+
+One approach is to use compliance calibration data at different crack lengths to separate specimen compliance from system compliance. For an ideal double cantilever beam, specimen compliance is proportional to the cube of crack length. If system compliance remains constant throughout the experiment, total compliance can be expressed as C_{total} = ka³ + C₀, where the first term represents specimen compliance and the second represents additional system compliance. Fitting the calibration data allows these contributions to be estimated.
+
+![Influence of displacement measurement location on energy release rate calculations for double cantilever beams. A: Crosshead displacement may include system deformation in addition to specimen opening. B: Compliance calibration provides an estimate of system compliance. C: Calculations using matched force and crack-length records differ only in their displacement input. Curves are based on synthetic teaching data, and the primary comparison includes only propagation-stage records satisfying the calibration range and small-deflection screening criteria.](https://ml-biomat.com/static/tutorials/experimental-methods/illustrations/98696e42faf19deeb9bcaabe.svg?v=98696e42faf1)
+
+Figure 6Influence of displacement measurement location on energy release rate calculations for double cantilever beams. A: Crosshead displacement may include system deformation in addition to specimen opening. B: Compliance calibration provides an estimate of system compliance. C: Calculations using matched force and crack-length records differ only in their displacement input. Curves are based on synthetic teaching data, and the primary comparison includes only propagation-stage records satisfying the calibration range and small-deflection screening criteria.
+
+Using the estimated system compliance, we can subtract the corresponding system deformation from the crosshead displacement to obtain a corrected specimen opening. Alternatively, the energy release rate can be calculated directly using the compliance derivative. Because the derivative of constant system compliance with respect to crack length is zero, it makes no direct contribution to the energy release rate under this idealized condition. However, if system compliance changes with force, fixture configuration, or crack length, a single constant cannot provide an adequate correction.
+
+### Testing different analysis methods using the same data
+
+To examine the influence of displacement measurement location, the program constructs a set of ideal double cantilever beam experiment records. The model assumes constant fracture resistance and generates stable crack growth under increasing opening. Small, reproducible measurement perturbations are then introduced into the force, opening, and crack-length records to reproduce some characteristics of experimental data. All data are generated from a teaching model rather than measured from an actual material.
+
+We can perform three calculations using the same force and crack-length records. The first uses the locally measured specimen opening, the second uses crosshead displacement containing additional system deformation, and the third uses crosshead displacement corrected for system compliance. All three calculations use the same ideal beam equation, changing only the displacement input. This allows the observed differences to be attributed to displacement measurement and correction rather than differences in data or computational models.
+
+The program also retains the compliance derivative method as a separate calculation route. Rather than directly using the opening displacement at every frame, it calculates G from the current force, crack length, and independently calibrated compliance derivative. Comparing this route with the three displacement-based calculations helps identify substantial inconsistencies between compliance calibration and displacement measurements.
+
+Not every record is suitable for inclusion in the main statistical analysis. For example, applying a calibrated compliance relationship to a crack length outside the calibration range involves extrapolation. As specimen deformation increases, the small-deflection assumption of the ideal beam model may also become less appropriate. The program therefore retains the complete original records but uses propagation-stage data satisfying both the calibration range and the earlier small-deflection screening criterion for its primary comparison. Records that fail these checks remain available for inspection without being included in the main statistics.
+
+In the constructed teaching model, after applying these screening criteria, the average energy release rate is approximately 300 J/m² using local opening, 316 J/m² using uncorrected crosshead displacement, and 298 J/m² using corrected crosshead displacement. The compliance derivative method gives approximately 297 J/m². The important observations are the systematic overestimation caused by uncorrected crosshead displacement and the agreement between calculation routes after correction, rather than which method most closely matches the prescribed resistance to several decimal places.
+
+In the synthetic model, the actual initiation instant is known in advance, allowing the program to identify the propagation stage directly from the model state. This approach is unavailable when analyzing your own experimental data. Crack initiation should instead be identified using synchronized crack images and mechanical records, with an explicitly documented rule for identifying the propagation stage. The teaching model helps us check the analysis method; it does not replace physical judgment in real experiments.
+
+### Running the program and analyzing your own data
+
+When running the program for the first time, avoid changing the material parameters or equations immediately. Open the generated compliance calibration table and experiment records, inspect the crack length, force, local opening, and crosshead displacement columns, and relate them to the plotted curves. Then examine which records are included in the primary comparison, which are excluded because of calibration or model screening limits, and the energy release rate calculated by each method.
+
+#### Python exercise: From experimental records to energy release rate
+
+Run the complete example to examine compliance calibration, crack growth records, and calculations using different displacement measurements. Inspect the generated data tables before modifying parameters or analyzing your own experimental records.
+
+[Download the complete Python program](https://ml-biomat.com/static/tutorials/experimental-methods/downloads/M03-revised.zip)
+
+**main.py**
+
+```
+"""M03 | Synthetic DCB records and an independent pure-shear integration check."""
+import argparse
+from pathlib import Path
+
+import numpy as np
+
+from analysis import analyze, plot, report, write_rows
+
+
+def generate(output, width):
+    # N and mm. Each arm has thickness h. The reference resistance is in N/mm.
+    E, h, a0, resistance = 70000., 2., 30., 0.3
+    system = 0.003  # mm/N
+    rng = np.random.default_rng(1903)
+
+    def compliance(a):
+        return 8 * a**3 / (E * width * h**3)
+
+    lengths = np.linspace(25, 65, 9)
+    total = compliance(lengths) + system
+    observed = total * (1 + rng.normal(0, 0.007, len(lengths)))
+    # The earlier example stored compliance only. Reconstruct a zeroed low-load pair.
+    calibration = [dict(crack_length_mm=a, force_N=5, crosshead_mm=5*c)
+                   for a, c in zip(lengths, observed)]
+    write_rows(output / "calibration.csv", calibration)
+    write_rows(output / "calibration_truth.csv", [
+        dict(crack_length_mm=a, true_C_mm_N=c) for a, c in zip(lengths, total)])
+
+    P0 = np.sqrt(resistance * E * width**2 * h**3 / (12 * a0**2))
+    onset = P0 * compliance(a0)
+    opening = np.linspace(0.05, 8, 400)
+    a = np.maximum(a0, (3 * E * h**3 * opening**2 / (16 * resistance))**0.25)
+    force = opening / compliance(a)
+
+    # Preserve the original noise sequence. Time and crosshead travel are synthetic.
+    load = force + rng.normal(0, 0.15, len(force))
+    local = opening + rng.normal(0, 0.003, len(opening))
+    crack = a + rng.normal(0, 0.12, len(a))
+    stage = local + system * load
+    frames, truth = [], []
+    for i, d in enumerate(opening):
+        frames.append(dict(time_s=i/100, crack_length_mm=crack[i], force_N=load[i],
+                           local_opening_mm=local[i], crosshead_mm=stage[i],
+                           is_propagation=int(d >= onset)))
+        truth.append(dict(record=i+1, local_mm=d, crosshead_mm=d+system*force[i],
+                          force_N=force[i], crack_length_mm=a[i],
+                          G_J_m2=1000 * 3 * force[i] * d / (2 * width * a[i])))
+    write_rows(output / "experiment.csv", frames)
+    write_rows(output / "truth.csv", truth)
+    return dict(seed=1903, E_MPa=E, h_mm=h, a0_mm=a0, onset_opening_mm=float(onset),
+                resistance_J_m2=1000*resistance, C_system_mm_N=system,
+                reconstructed_load_N=5, synthetic_time_step_s=0.01)
+
+
+def gel_check(output):
+    # Independent example. 1 kPa × 1 mm = 1 J/m².
+    mu, height = 10., 10.
+    stretch = np.linspace(1, 2.5, 601)
+    stress = mu * (stretch - stretch**-3)
+    energy = 0.5 * mu * (stretch**2 + stretch**-2 - 2)
+    percent = (stretch - 1) * 100
+    use = stretch <= 2
+    work = np.trapezoid(stress[use], stretch[use])
+    check = np.trapezoid(stress[use], percent[use] / 100)
+    write_rows(output / "gel.csv", [
+        dict(stretch=s, strain_percent=p, nominal_stress_kPa=t, stored_energy_kPa=w)
+        for s, p, t, w in zip(stretch, percent, stress, energy)])
+    return dict(stretch_at_onset=2, height_mm=height, mu_kPa=mu,
+                numeric_J_m2=float(height*work), from_percent_J_m2=float(height*check),
+                analytical_J_m2=float(height*energy[use][-1]))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--language", choices=("zh", "en"), default="en")
+    args = parser.parse_args()
+    folder = args.output
+    if folder.exists() and any(folder.iterdir()):
+        parser.error("Choose a new or empty output folder")
+    folder.mkdir(parents=True, exist_ok=True)
+    width = 20.
+    model = generate(folder, width)
+    points, records, summary = analyze(folder/"calibration.csv", folder/"experiment.csv",
+                                       width, folder)
+    summary.update(synthetic_model=model, gel=gel_check(folder))
+    plot(folder, args.language, points, records, summary)
+    report(folder, summary)
+```
+
+analysis.py
+
+**analysis.py**
+
+```
+"""Mode I DCB | N, mm and J/m². Shared by the demonstration and CSV entry points."""
+import csv
+import json
+import math
+import shutil
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+LOCAL = "local_opening_mm"
+CROSS = "crosshead_mm"
+A = "crack_length_mm"
+P = "force_N"
+ROUTES = ("local", "raw", "corrected", "derivative")
+
+
+def read_rows(path, required):
+    with Path(path).open(encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        fields = reader.fieldnames or []
+        if len(set(fields)) != len(fields) or not required.issubset(fields):
+            raise ValueError(f"{path}: check header, required: {sorted(required)}")
+        rows = list(reader)
+        if not rows or any(None in r for r in rows):
+            raise ValueError(f"{path}: empty table or extra cells")
+        return rows
+
+
+def write_rows(path, rows, fields=None):
+    with Path(path).open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fields or list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def number(row, field):
+    try:
+        x = float(row.get(field))
+    except (TypeError, ValueError):
+        return None
+    return x if math.isfinite(x) else None
+
+
+def fit_calibration(rows):
+    """Estimate one compliance per crack length, then fit total C = k a³ + C0."""
+    groups = defaultdict(list)
+    audit = []
+    for i, row in enumerate(rows, 1):
+        a, p, d = (number(row, field) for field in (A, P, CROSS))
+        reason = ""
+        if a is None or a <= 0:
+            reason = "invalid_crack_length"
+        elif p is None or p <= 0:
+            reason = "nonpositive_or_missing_force"
+        elif d is None or d <= 0:
+            reason = "nonpositive_or_missing_displacement"
+        else:
+            groups[a].append((p, d, i))
+        audit.append(dict(record=i, excluded=reason))
+
+    points = []
+    for a, values in sorted(groups.items()):
+        forces, travel, ids = zip(*values)
+        if len(values) == 1:
+            c = travel[0] / forces[0]  # zeroed measurements, linear response
+        elif len(set(forces)) > 1:
+            f = np.array(forces) - np.mean(forces)
+            c = float(f @ (travel - np.mean(travel)) / (f @ f))
+        else:
+            c = None
+        if c is None or not math.isfinite(c) or c <= 0:
+            for i in ids:
+                audit[i-1]["excluded"] = "unidentifiable_or_nonpositive_compliance"
+            continue
+        points.append(dict(crack_length_mm=a, n=len(values), C_mm_N=c,
+                           fitted_mm_N=None, residual_mm_N=None))
+
+    fit = dict(lengths=len(points), k_per_N_mm2=None, C0_mm_N=None, min_mm=None,
+               max_mm=None, status="insufficient_lengths", correction=False)
+    if len(points) < 3:
+        return fit, points, audit
+    a = np.array([x[A] for x in points])
+    y = np.array([x["C_mm_N"] for x in points])
+    # Normalize a³ by its largest value for a better scaled regression.
+    X = np.column_stack(((a / a[-1])**3, np.ones_like(a)))
+    (slope, intercept), _, rank, _ = np.linalg.lstsq(X, y, rcond=None)
+    if rank < 2:
+        fit["status"] = "unidentifiable"
+        return fit, points, audit
+    k, c0 = float(slope / a[-1]**3), float(intercept)
+    fit.update(k_per_N_mm2=k, C0_mm_N=c0, min_mm=float(a[0]), max_mm=float(a[-1]))
+    for point in points:
+        predicted = k * point[A]**3 + c0
+        point.update(fitted_mm_N=predicted, residual_mm_N=point["C_mm_N"]-predicted)
+    if k <= 0 or np.ptp(y) == 0:
+        fit["status"] = "nonpositive_slope"
+    elif c0 < 0:
+        fit["status"] = "negative_intercept"
+    else:
+        fit.update(status="inspect_residuals", correction=True)
+    return fit, points, audit
+
+
+def analyze_rows(rows, width, fit):
+    """Preserve input order. Blank outputs are unavailable, never imputed."""
+    if not math.isfinite(width) or width <= 0:
+        raise ValueError("width-mm must be finite and positive")
+    if not ({CROSS, LOCAL} & rows[0].keys()):
+        raise ValueError(f"Include {LOCAL} or {CROSS}")
+    results = []
+    last_time = -math.inf
+    for i, row in enumerate(rows, 1):
+        time, a, p, local, raw = (number(row, name) for name in ("time_s", A, P, LOCAL, CROSS))
+        phase = (row.get("is_propagation") or "").strip()
+        if time is None or time <= last_time:
+            raise ValueError(f"Record {i}: time_s must be finite and strictly increasing")
+        last_time = time
+        if phase not in ("", "0", "1"):
+            raise ValueError(f"Record {i}: is_propagation must be 0, 1 or blank")
+
+        reasons = []
+        if a is None or a <= 0:
+            reasons.append("invalid_crack_length")
+            a = None
+        if p is None or p <= 0:
+            reasons.append("zero_force" if p == 0 else "invalid_force")
+        if local is not None and local < 0:
+            local = None
+        if raw is not None and raw < 0:
+            raw = None
+        if raw is None and local is None:
+            reasons.append("no_displacement")
+        in_range = None
+        if a and fit["min_mm"] is not None:
+            in_range = int(fit["min_mm"] <= a <= fit["max_mm"])
+        if not in_range:
+            reasons.append("outside_range" if in_range == 0 else "range_unverified")
+
+        # Use the very same measured force and crack length for every route.
+        G = dict.fromkeys(ROUTES)
+        corrected = None
+        if a and p is not None and p >= 0:
+            factor = 1000 * 3 * p / (2 * width * a)
+            if local is not None:
+                G["local"] = factor * local
+            if raw is not None:
+                G["raw"] = factor * raw
+                if in_range and fit["correction"]:
+                    estimate = raw - p * fit["C0_mm_N"]
+                    if estimate >= 0:
+                        corrected = estimate
+                        G["corrected"] = factor * corrected
+                    else:
+                        reasons.append("negative_corrected_opening")
+            if in_range and fit["status"] in ("negative_intercept", "inspect_residuals"):
+                dC_da = 3 * fit["k_per_N_mm2"] * a**2
+                G["derivative"] = 1000 * p**2 * dC_da / (2 * width)
+
+        opening = local if local is not None else corrected
+        source = "local" if local is not None else "corrected" if corrected is not None else "unverified"
+        ratio = opening / (2 * a) if a and opening is not None else None
+        small = None if ratio is None else int(ratio <= 0.05)
+        if not small:
+            reasons.append("deflection_unverified" if small is None else "above_5_percent")
+        if phase != "1":
+            reasons.append("not_propagation" if phase == "0" else "phase_unknown")
+        if not fit["correction"]:
+            reasons.append(fit["status"])
+        result = dict(record=i, time_s=time, crack_length_mm=a, force_N=p,
+                      is_propagation=phase, in_range=in_range, opening_source=source,
+                      deflection_ratio=ratio, small_deflection=small, corrected_mm=corrected)
+        for key in ROUTES:
+            result["G_" + key + "_J_m2"] = G[key]
+        result["excluded"] = "|".join(reasons)
+        results.append(result)
+
+    # All channels with valid data share a single subset. No per-route cherry-picking.
+    candidates = [r for r in results if not r["excluded"]]
+    names = [f"G_{key}_J_m2" for key in ROUTES]
+    active = [k for k in names if any(r[k] is not None for r in candidates)]
+    for r in results:
+        missing = [k for k in active if r[k] is None]
+        if missing and not r["excluded"]:
+            r["excluded"] = "unmatched:" + "|".join(missing)
+        r["included"] = int(not r["excluded"])
+    common = [r for r in results if r["included"]]
+    summary = dict(width_mm=width, calibration=fit, records=len(rows),
+                   propagation=sum(r["is_propagation"] == "1" for r in results),
+                   matched_records=len(common))
+    if common:
+        summary["common_means"] = {k: math.fsum(r[k] for r in common)/len(common) for k in active}
+    return results, summary
+
+
+def analyze(calibration, experiment, width, output):
+    calibration_rows = read_rows(calibration, {A, P, CROSS})
+    frames = read_rows(experiment, {"time_s", A, P})
+    fit, points, audit = fit_calibration(calibration_rows)
+    records, summary = analyze_rows(frames, width, fit)
+    output.mkdir(parents=True, exist_ok=True)
+    # Keep the unmodified CSVs, including blank cells and extra columns.
+    for src, name in ((calibration, "calibration.csv"), (experiment, "experiment.csv")):
+        if src.resolve() != (output / name).resolve():
+            shutil.copyfile(src, output / name)
+    write_rows(output / "calibration_audit.csv", audit)
+    write_rows(output / "fit.csv", points,
+               [A, "n", "C_mm_N", "fitted_mm_N", "residual_mm_N"])
+    write_rows(output / "frames.csv", records)
+    return points, records, summary
+
+
+def report(output, summary):
+    text = json.dumps(summary, indent=2, allow_nan=False)
+    (output / "summary.json").write_text(text + "\n", encoding="utf-8")
+    print(text)
+
+
+def plot(output, language, points, rows, summary):
+    """Show the fit and its residuals. G lines break at every excluded record."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib import font_manager
+
+    def label(zh, en):
+        return zh if language == "zh" else en
+
+    if language == "zh":
+        fonts = {f.name for f in font_manager.fontManager.ttflist}
+        for name in ("Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", "SimHei"):
+            if name in fonts:
+                plt.rcParams["font.family"] = [name, "DejaVu Sans"]
+                break
+        else:
+            raise RuntimeError("Use --language en or install Noto Sans CJK SC")
+    plt.rcParams.update({"font.size": 11, "axes.spines.top": False,
+                         "axes.spines.right": False, "axes.edgecolor": "#51687b",
+                         "text.color": "#18344a", "axes.labelcolor": "#18344a"})
+    fig = plt.figure(figsize=(11, 8.8), layout="constrained")
+    grid = fig.add_gridspec(2, 2, height_ratios=[1, 1.35], hspace=0.12)
+    fit_ax, err_ax, g_ax = (fig.add_subplot(g) for g in (grid[0,0], grid[0,1], grid[1,:]))
+    fit = summary["calibration"]
+    x = np.array([p[A]**3 for p in points])
+    fit_ax.scatter(x, [p["C_mm_N"] for p in points], color="#147f72", zorder=3,
+                   label=label("标定数据", "Calibration data"))
+    if fit["k_per_N_mm2"] is not None:
+        span = np.array([0, max(x)])
+        fit_ax.plot(span, fit["k_per_N_mm2"] * span + fit["C0_mm_N"], color="#305c97",
+                    label=label("拟合关系", "Fitted relationship"))
+        err_ax.axhline(0, color="#587282", linestyle="--")
+        err_ax.scatter(x, [p["residual_mm_N"] for p in points], color="#305c97")
+    cube = label("裂纹长度的三次方 a³", "Cubed crack length a³") + " (mm³)"
+    fit_ax.set(xlabel=cube, ylabel=label("总柔度", "Total compliance") + " (mm/N)")
+    fit_ax.legend(frameon=False)
+    err_ax.set(xlabel=cube, ylabel=label("残差", "Residual") + " (mm/N)")
+    if not fit["correction"]:
+        err_ax.set_title(fit["status"], color="#a43924")
+    if "synthetic_model" in summary:
+        fig.suptitle(label("合成数据", "Synthetic data"))
+        g_ax.axhline(summary["synthetic_model"]["resistance_J_m2"], color="#344d62",
+                     linestyle="--", label=label("规定阻力", "Prescribed resistance"))
+    for method, color, title in (
+        ("raw", "#ba4c2a", label("未修正横梁位移", "Uncorrected crosshead displacement")),
+        ("local", "#087b70", label("局部开口", "Local opening")),
+        ("corrected", "#3154a2", label("修正后横梁位移", "Corrected crosshead displacement"))):
+        key = "G_" + method + "_J_m2"
+        if key in summary.get("common_means", {}):
+            g_ax.plot([r[A] for r in rows],
+                      [r[key] if r["included"] else np.nan for r in rows],
+                      color=color, linewidth=1.4, marker=".", markersize=2.8, label=title)
+    g_ax.set(xlabel=label("裂纹长度 a", "Crack length a") + " (mm)",
+             ylabel=label("能量释放率 G", "Energy release rate G") + " (J/m²)")
+    if summary["matched_records"]:
+        g_ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1), ncols=2)
+    else:
+        g_ax.set_visible(False)
+        fig.text(0.5, 0.3, "matched_records = 0   |   frames.csv", ha="center")
+    for ax in (fit_ax, err_ax, g_ax):
+        ax.grid(axis="y", color="#d9e3ed")
+        ax.set_axisbelow(True)
+    fig.savefig(output / f"analysis-{language}.png", dpi=135)
+    fig.savefig(output / f"analysis-{language}.svg")
+    plt.close(fig)
+```
+
+analyze_csv.py
+
+**analyze_csv.py**
+
+```
+"""M03 | Input: synchronized experimental records. No synthetic model parameters."""
+import argparse
+from pathlib import Path
+
+from analysis import analyze, plot, report
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--calibration", type=Path, required=True)
+    parser.add_argument("--experiment", type=Path, required=True)
+    parser.add_argument("--width-mm", type=float, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--language", choices=("zh", "en"), default="en")
+    args = parser.parse_args()
+    if args.output.exists() and any(args.output.iterdir()):
+        parser.error("Choose a new or empty output folder")
+    try:
+        points, records, summary = analyze(args.calibration, args.experiment,
+                                           args.width_mm, args.output)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+    plot(args.output, args.language, points, records, summary)
+    report(args.output, summary)
+```
+
+tests/test_analysis.py
+
+**tests/test_analysis.py**
+
+```
+import tempfile
+import unittest
+from pathlib import Path
+
+import analysis as dcb
+from main import gel_check
+
+
+def calibrate(k=1e-6, intercept=0.002):
+    return [dict(crack_length_mm=a, force_N=p, crosshead_mm=p*(k*a**3+intercept))
+            for a in (20, 30, 40, 50) for p in (2, 5, 8)]
+
+
+def frame(i=0, **changes):
+    row = dict(time_s=i, force_N=10, crack_length_mm=30, local_opening_mm=0.27,
+               crosshead_mm=0.29, is_propagation="1")
+    row.update(changes)
+    return row
+
+
+def run(*rows, width=20, cal=None):
+    fit = dcb.fit_calibration(calibrate() if cal is None else cal)[0]
+    return dcb.analyze_rows(rows, width, fit)
+
+
+class DCB(unittest.TestCase):
+    def test_reference_result_and_width(self):
+        r, s = run(frame())
+        self.assertAlmostEqual(r[0]["G_local_J_m2"], 6.75)
+        self.assertAlmostEqual(r[0]["G_corrected_J_m2"], 6.75)
+        self.assertAlmostEqual(r[0]["G_raw_J_m2"], 7.25)
+        self.assertAlmostEqual(r[0]["G_derivative_J_m2"], 6.75)
+        self.assertAlmostEqual(run(frame(), width=10)[0][0]["G_local_J_m2"], 13.5)
+
+    def test_fit_with_load_steps_and_offset(self):
+        table = calibrate()
+        for row in table:
+            row["crosshead_mm"] += 0.07
+        fit, points, audit = dcb.fit_calibration(table + [dict(table[0], force_N=0)])
+        self.assertEqual(fit["lengths"], 4)
+        self.assertAlmostEqual(fit["C0_mm_N"], 0.002)
+        self.assertTrue(audit[-1]["excluded"])
+        self.assertTrue(all(abs(p["residual_mm_N"]) < 1e-12 for p in points))
+
+    def test_compliance_correction_does_not_reset_displacement_zero(self):
+        # Both observed channels include an offset. The first record is already loaded.
+        cal = calibrate()
+        for row in cal:
+            row["crosshead_mm"] += 0.07
+        rows, summary = run(frame(local_opening_mm=0.31, crosshead_mm=0.36),
+                            frame(1, force_N=20, local_opening_mm=0.58,
+                                  crosshead_mm=0.65), cal=cal)
+        self.assertAlmostEqual(summary["calibration"]["C0_mm_N"], 0.002)
+        for r, p, true_d in zip(rows, (10, 20), (0.27, 0.54)):
+            factor = 1500 * p / (20 * 30)
+            self.assertAlmostEqual(r["corrected_mm"], true_d + 0.07)
+            self.assertAlmostEqual(r["G_local_J_m2"], factor * (true_d + 0.04))
+            self.assertAlmostEqual(r["G_corrected_J_m2"], factor * (true_d + 0.07))
+        zeroed, _ = run(frame(), frame(1, force_N=20, local_opening_mm=0.54,
+                                       crosshead_mm=0.58), cal=cal)
+        for r in zeroed:
+            self.assertAlmostEqual(r["G_corrected_J_m2"], r["G_local_J_m2"])
+            self.assertAlmostEqual(r["G_local_J_m2"], r["G_derivative_J_m2"])
+
+    def test_bad_calibration(self):
+        for cal in (calibrate()[:6], calibrate(k=0), [calibrate()[0]]*4):
+            r, s = run(frame(), cal=cal)
+            self.assertIsNone(r[0]["G_corrected_J_m2"])
+            self.assertIsNone(r[0]["G_derivative_J_m2"])
+            self.assertNotIn("common_means", s)
+
+    def test_negative_intercept(self):
+        r, s = run(frame(local_opening_mm=""), cal=calibrate(intercept=-0.002))
+        self.assertLess(s["calibration"]["C0_mm_N"], 0)
+        self.assertIsNone(r[0]["G_corrected_J_m2"])
+        self.assertIsNone(r[0]["small_deflection"])
+        self.assertIsNotNone(r[0]["G_derivative_J_m2"])
+        self.assertNotIn("common_means", s)
+
+    def test_missing_phase(self):
+        f = frame()
+        del f["is_propagation"]
+        r, s = run(f)
+        self.assertIsNotNone(r[0]["G_local_J_m2"])
+        self.assertIn("phase_unknown", r[0]["excluded"])
+        self.assertNotIn("common_means", s)
+
+    def test_common_subset_and_gaps(self):
+        r, s = run(frame(), frame(1, local_opening_mm=""), frame(2),
+                   frame(3, crosshead_mm=""), frame(4, local_opening_mm="", crosshead_mm=""))
+        self.assertEqual([i["included"] for i in r], [1,0,1,0,0])
+        self.assertEqual(s["matched_records"], 2)
+        self.assertEqual(r[1]["opening_source"], "corrected")
+        self.assertIsNone(r[1]["G_local_J_m2"])
+        self.assertTrue(r[1]["excluded"].startswith("unmatched"))
+        self.assertIsNone(r[4]["small_deflection"])
+
+    def test_single_channel(self):
+        for missing, available in (("crosshead_mm", "local"), ("local_opening_mm", "corrected")):
+            f = frame()
+            del f[missing]
+            r, s = run(f)
+            self.assertEqual(r[0]["opening_source"], available)
+            self.assertEqual(r[0]["included"], 1)
+            self.assertEqual(len(s["common_means"]), 2 if available == "local" else 3)
+
+    def test_force_and_tip(self):
+        r, s = run(frame(force_N=0), frame(1, force_N=-1), frame(2, crack_length_mm=""),
+                   frame(3, force_N="nan"), frame(4, crack_length_mm=0))
+        self.assertEqual(len(r), 5)
+        self.assertEqual(r[0]["G_local_J_m2"], 0)
+        self.assertTrue(all(x["excluded"] for x in r))
+        self.assertTrue(all(x["G_derivative_J_m2"] is None for x in r[1:]))
+        self.assertNotIn("common_means", s)
+
+    def test_boundaries(self):
+        r, s = run(frame(crack_length_mm=20), frame(1, crack_length_mm=50),
+                   frame(2, crack_length_mm=51, local_opening_mm=""),
+                   frame(3, local_opening_mm=3), frame(4, local_opening_mm=3.001))
+        self.assertEqual([x["included"] for x in r], [1,1,0,1,0])
+        self.assertIsNone(r[2]["G_corrected_J_m2"])
+        self.assertIsNone(r[2]["G_derivative_J_m2"])
+        self.assertIsNone(r[2]["small_deflection"])
+
+    def test_invalid_input(self):
+        for t in (0, -1, "nan", "", "inf"):
+            with self.assertRaises(ValueError):
+                run(frame(), frame(t))
+        for w in (0, -1, float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                run(frame(), width=w)
+        with self.assertRaises(ValueError):
+            run(frame(is_propagation="yes"))
+        with self.assertRaises(ValueError):
+            run(dict(time_s=0, force_N=2, crack_length_mm=20))
+
+    def test_gel(self):
+        with tempfile.TemporaryDirectory() as folder:
+            gel = gel_check(Path(folder))
+        self.assertAlmostEqual(gel["analytical_J_m2"], 112.5)
+        self.assertAlmostEqual(gel["numeric_J_m2"], 112.5, places=3)
+        self.assertAlmostEqual(gel["from_percent_J_m2"], gel["numeric_J_m2"])
+
+    def test_replay(self):
+        folder = Path(__file__).resolve().parents[1]/"example_data"
+        with tempfile.TemporaryDirectory() as tmp:
+            _, r, summary = dcb.analyze(folder/"calibration.csv", folder/"experiment.csv",
+                                       20, Path(tmp))
+            self.assertEqual([x["record"] for x in r if x["included"]], list(range(75,295)))
+            self.assertEqual([round(v) for v in summary["common_means"].values()],
+                             [300, 316, 298, 297])
+            self.assertNotIn("synthetic_model", summary)
+            self.assertEqual((Path(tmp)/"experiment.csv").read_bytes(),
+                             (folder/"experiment.csv").read_bytes())
+
+
+if __name__ == "__main__":
+    unittest.main()
+```
+
+requirements.txt
+
+**requirements.txt**
+
+```
+numpy==2.4.6
+matplotlib==3.10.9
+```
+
+#### Analyzing your own data
+
+Use the CSV analysis entry point to process synchronized experimental records. Prepare compliance calibration and experimental data following the example files, and supply the actual specimen dimensions. Identify the propagation stage using synchronized crack images and mechanical records. Missing measurements are not automatically treated as known quantities.
+
+Ensure that displacement measurements have been properly zeroed before importing data. System compliance correction does not remove initial displacement offsets, and the program does not automatically reset the first record to zero.
+
+[Download example CSV data](https://ml-biomat.com/static/tutorials/experimental-methods/downloads/M03-example-data.zip)[View complete calculation results](https://ml-biomat.com/static/tutorials/experimental-methods/downloads/M03-results.zip)
+
+View instructions and data format
+
+#### 1. What does this program do?
+
+This program accompanies the ML-Biomat experimental characterization tutorial M03, Fracture Experiments: Why Do Cracks Grow?
+
+It connects force, displacement, and crack-length records from double cantilever beam (DCB) experiments with compliance calibration and energy release rate calculations. Its purpose is to help you understand how fracture parameters are obtained from experimental records and how measurement errors and model assumptions influence the results.
+
+Start by running the complete teaching example. Examine the input data, calculation process, and output files before attempting to analyze your own experimental records. You do not need to modify any mechanical equations during your first run.
+
+The program also includes a separate ideal elastic hydrogel example demonstrating numerical integration and unit conversion in pure-shear fracture experiments.
+
+All example data supplied with this program are synthetic teaching data, not experimental measurements of actual materials.
+
+#### 2. Installation and execution
+
+Extract the downloaded archive and enter the M03-revised directory. Make sure Python is installed, then install the required dependencies:
+
+```
+python -m pip install -r requirements.txt
+```
+
+Run the teaching example with English figures:
+
+```
+python main.py --output output-en --language en
+```
+
+To generate Chinese figures:
+
+```
+python main.py --output output-zh --language zh
+```
+
+The program generates synthetic data, performs compliance calibration and energy release rate calculations, and saves the results to the specified output directory.
+
+The output directory must either be empty or not yet exist. Existing analysis results will not be overwritten.
+
+This version has been tested with Python 3.14.3, NumPy 2.4.6, and Matplotlib 3.10.9.
+
+Chinese figures require a supported Chinese font, such as Microsoft YaHei, Noto Sans CJK SC, PingFang SC, or SimHei. English figures do not require Chinese fonts.
+
+#### 3. What should you examine first?
+
+Rather than immediately opening the source code, begin by examining the files generated in the output directory.
+
+| File | What it contains |
+| --- | --- |
+| `calibration.csv` | Compliance calibration inputs at different crack lengths |
+| `experiment.csv` | Synchronized force, displacement, and crack-length records |
+| `calibration_audit.csv` | Excluded calibration records and their exclusion reasons |
+| `fit.csv` | Compliance fitting results and residuals |
+| `frames.csv` | Frame-by-frame calculations and screening results |
+| analysis-en.png / .svg | Calibration, residuals, and displacement-based calculation comparisons |
+| `summary.json` | Fitted parameters, valid record counts, and statistical results |
+
+In Chinese mode, the figure files are named analysis-zh.png and analysis-zh.svg.
+
+Start with experiment.csv and observe how force and opening change as the crack grows. Next, examine fit.csv to understand how the compliance relationship is established. Finally, compare frames.csv with the analysis figure to understand why different displacement measurements can produce different energy release rates.
+
+#### 4. Understanding compliance calibration
+
+For an ideal double cantilever beam, specimen compliance is proportional to the cube of crack length. If the testing machine and fixtures introduce approximately constant additional compliance, the measured total compliance can be expressed as:
+
+C_{total}(a) = ka³ + C₀
+
+Here, k describes how specimen compliance changes with crack length, while C₀ represents the constant system compliance in the model.
+
+The program estimates these parameters using low-force calibration records at different crack lengths.
+
+The main columns in fit.csv are:
+
+| Column | Meaning |
+| --- | --- |
+| `C_mm_N` | Calibrated compliance, mm/N |
+| `fitted_mm_N` | Fitted compliance, mm/N |
+| `residual_mm_N` | Difference between calibrated and fitted compliance, mm/N |
+
+When examining the fit, consider not only how closely the curve follows the calibration points but also whether the residuals exhibit systematic patterns. Residuals that consistently increase, decrease, or follow another recognizable trend may indicate that the compliance model is unsuitable for the data.
+
+The program does not use an arbitrary goodness-of-fit threshold to guarantee model validity. A successful fit must still be evaluated against specimen geometry, experimental conditions, and residual behavior.
+
+If the fitted system compliance is negative, the program does not forcibly replace it with zero. The corresponding displacement correction and primary statistics are suspended. Diagnostic results from the compliance derivative method may remain available if the fitted slope coefficient is valid.
+
+#### 5. Understanding the energy release rate calculations
+
+The program provides four calculation routes.
+
+| Output column | Calculation method |
+| --- | --- |
+| `G_local_J_m2` | Local specimen opening |
+| `G_raw_J_m2` | Uncorrected crosshead displacement |
+| `G_corrected_J_m2` | Crosshead displacement corrected for system compliance |
+| `G_derivative_J_m2` | Compliance derivative |
+
+The first three methods use the same ideal DCB equation:
+
+G = 3Pδ / (2Ba)
+
+Only the displacement input changes between these methods.
+
+System compliance correction is performed using:
+
+δ_{corrected} = δ_{crosshead} − PC₀
+
+The fourth method calculates the energy release rate from the compliance derivative:
+
+G = [P² / (2B)] (dC/da)
+
+Here, P is the force magnitude applied to each arm, B is specimen width, a is crack length, and δ is the relative opening increment between the specimen loading points.
+
+When force and length are expressed in N and mm, these equations give G in N/mm. The program multiplies the results by 1000 to report energy release rates in J/m².
+
+The uncorrected crosshead displacement calculation is included primarily to demonstrate measurement-location bias. It should not be interpreted as an equally reliable alternative to calculations based on actual specimen opening.
+
+#### 6. Why are some records excluded from the statistics?
+
+Not every experimental record satisfies the assumptions required by the calculation model. The program retains the complete input records but restricts its primary comparison to common valid records satisfying the following conditions:
+
+- The record is identified as belonging to the crack propagation stage.
+- Crack length lies within the calibration range.
+- The record passes the small-deflection screening criterion.
+- All measurements required by the calculation routes being compared are available and valid.
+
+The small-deflection screening criterion uses the ratio of arm-tip deflection to free beam length, δ/(2a), with a threshold of 5% for this tutorial.
+
+This is a conservative teaching criterion, not a universal guarantee that all ideal beam assumptions are satisfied.
+
+The program preferentially uses measured local opening for this screening. If local opening is unavailable, a valid corrected opening may be used instead. If specimen opening cannot be reliably established, the screening status remains unverified, and the record is excluded from the primary statistics.
+
+The following columns in frames.csv allow you to trace these decisions:
+
+| Column | Meaning |
+| --- | --- |
+| `record` | Original data record number, starting at 1 and excluding the header |
+| `is_propagation` | Whether the record belongs to the propagation stage |
+| `in_range` | Whether crack length lies within the calibration range |
+| `opening_source` | Opening measurement used for deflection screening |
+| `deflection_ratio` | Ratio of arm-tip deflection to free beam length |
+| `small_deflection` | 1: passes; 0: fails; blank: unverified |
+| `corrected_mm` | Corrected specimen opening |
+| `included` | Whether the record is included in the primary statistics |
+| `excluded` | Reason for exclusion |
+
+Primary statistics for different calculation methods are based on common valid records. This prevents differences in sample selection from introducing additional bias into the comparison.
+
+#### 7. What results should the teaching example produce?
+
+The synthetic DCB model assumes a constant fracture resistance of 300 J/m² and generates stable crack growth under increasing opening displacement. Reproducible measurement noise is introduced using random seed 1903.
+
+The model parameters are:
+
+| Parameter | Value |
+| --- | --- |
+| Young's modulus | 70 GPa |
+| Specimen width | 20 mm |
+| Thickness of each arm | 2 mm |
+| Initial crack length | 30 mm |
+| Constant system compliance | 0.003 mm/N |
+
+Calibration displacements are reconstructed from the original compliance values using a prescribed teaching force of 5 N. Experimental timestamps are constructed using a uniform time step of 0.01 s. Synthetic crosshead displacement is obtained by adding system deformation to the noisy local opening measurement from the same record.
+
+These quantities are constructed for teaching purposes and are not original instrument measurements.
+
+The complete example contains 400 experimental records, of which 220 satisfy the primary comparison criteria.
+
+The approximate mean energy release rates are:
+
+| Method | Mean G (J/m²) |
+| --- | --- |
+| Local opening | 300 |
+| Uncorrected crosshead displacement | 316 |
+| Corrected crosshead displacement | 298 |
+| Compliance derivative | 297 |
+
+Focus on the systematic overestimation caused by uncorrected crosshead displacement and the improved agreement between calculation routes after correction, rather than which method most closely approaches 300 to several decimal places.
+
+The model reference values are stored in calibration_truth.csv and truth.csv. They are available only for checking the synthetic example. Such predefined reference values are not available in actual experiments.
+
+#### 8. Analyzing your own data
+
+The program provides a separate CSV analysis entry point. Prepare two data files containing compliance calibration records and synchronized experimental records.
+
+First, try running the supplied example CSV files:
+
+```
+python analyze_csv.py --calibration example_data/calibration.csv --experiment example_data/experiment.csv --width-mm 20 --output output-csv --language en
+```
+
+Once this example runs successfully, replace the two CSV paths and specimen width with your own experimental conditions.
+
+Specimen width must be explicitly supplied. Do not automatically reuse the example value of 20 mm.
+
+##### Compliance calibration data
+
+The calibration file must be a comma-separated CSV file encoded in UTF-8, with the following columns:
+
+| Column | Requirement |
+| --- | --- |
+| `crack_length_mm` | Crack length, mm |
+| `force_N` | Force magnitude on each arm, N |
+| `crosshead_mm` | Crosshead displacement, mm |
+| `local_opening_mm` | Local specimen opening, mm, optional |
+
+At least three distinct valid crack lengths are required.
+
+If only one valid calibration record is available at a particular crack length, compliance is estimated from the displacement-to-force ratio. This requires an appropriate measurement zero and linear elastic behavior.
+
+If multiple records are available at the same crack length, they must contain different positive force values so that the displacement–force slope can be fitted.
+
+Optional local opening records are retained but are not used in the total compliance fit performed by this program.
+
+##### Experimental data
+
+| Column | Requirement |
+| --- | --- |
+| `time_s` | Synchronized time in seconds, finite and strictly increasing |
+| `crack_length_mm` | Current crack length, mm |
+| `force_N` | Current force magnitude on each arm, N |
+| `local_opening_mm` | Local specimen opening, mm, optional |
+| `crosshead_mm` | Crosshead displacement, mm, optional |
+| `is_propagation` | Propagation-stage indicator: 1, 0, or blank; optional |
+
+At least one of the two displacement columns must be provided. Unmeasured quantities should remain missing rather than being replaced with fabricated measurements.
+
+Before importing your own experimental data, ensure that both local opening and crosshead displacement have been properly zeroed and represent displacement increments relative to the initial reference state, rather than absolute positions reported by the instruments. System compliance correction removes additional load-dependent deformation of the experimental system but does not eliminate initial displacement offsets. The program does not automatically reset the first record to zero because the specimen may already be loaded when recording begins. Establish the appropriate displacement reference using the initial experimental state and instrument calibration.
+
+Identify the propagation stage using synchronized crack images and mechanical records. The program does not automatically identify crack initiation in actual experiments.
+
+If propagation-stage information is unavailable, frame-by-frame calculations can still be examined, but propagation-stage means will not be reported.
+
+The program does not automatically reconstruct missing crack-tip positions or synchronize signals from different instruments. Invalid timestamps or propagation-stage indicators must be corrected before analysis.
+
+Zero-force records may retain a corresponding zero energy release rate but are excluded from the primary statistics. Negative forces, missing crack-tip positions, and other unsuitable records are retained with their exclusion information.
+
+Only calculation routes supported by the available measurements are used. Missing measurement channels are not artificially reconstructed.
+
+#### 9. Hydrogel integration and unit checks
+
+The teaching example also generates gel.csv, which demonstrates energy calculations for an ideal elastic hydrogel.
+
+For an incompressible Neo-Hookean material under ideal pure-shear deformation:
+
+S(λ) = μ(λ − λ^{−3})
+
+W(λ) = (μ / 2) (λ² + λ^{−2} − 2)
+
+Numerically integrating nominal stress up to the critical stretch gives the corresponding stored energy density. Multiplying this density by the initial grip separation gives the initiation energy:
+
+G_{c} = H₀W(λ_{c})
+
+The example uses a shear modulus of 10 kPa, an initial grip separation of 10 mm, and a critical stretch of 2. Both numerical integration and the analytical expression should give approximately 112.5 J/m².
+
+If strain is expressed as a percentage in the original data, divide it by 100 before integration to obtain dimensionless strain. Otherwise, the calculated energy density will be overestimated by a factor of 100.
+
+For actual materials exhibiting significant viscoelasticity, damage, or loading–unloading hysteresis, loading work cannot automatically be interpreted entirely as recoverable elastic energy.
+
+This example is intended to check numerical integration and unit conversion under ideal elastic assumptions.
+
+#### 10. Tests and limitations
+
+To run the accompanying tests, execute the following command in the project directory:
+
+```
+python -m unittest discover -s tests -v
+```
+
+The tests cover compliance calibration, input validation, missing measurements, screening boundaries, matched-record comparisons, CSV replay, and hydrogel integration.
+
+This program is a teaching tool for understanding fracture experiments and computational analysis. It is not a universal fracture analysis package applicable to every material and specimen geometry.
+
+When analyzing your own data, independently assess the validity of the linear elastic assumptions, small-deflection approximation, crack path, compliance model, and crack-area convention.
+
+Successful program execution and passing tests do not, by themselves, establish the physical validity of an experimental analysis.
+
+### How can we assess the reliability of the calculated results?
+
+Begin by checking units. When N and mm are used as the basic units in the double cantilever beam equations, the calculated energy release rate is generally expressed in N/mm and must be multiplied by 1000 to obtain J/m². In hydrogel pure-shear experiments, integrating nominal stress with respect to stretch gives loading work per unit reference volume. If strain is expressed as a percentage in the original data, divide it by 100 before integration to obtain dimensionless strain; otherwise, the calculated energy density will be overestimated by a factor of 100.
+
+The ideal elastic hydrogel example in the program provides an independent computational check. Numerical integration of discrete nominal stress–stretch data can be compared with the analytical stored energy expression of the Neo-Hookean model. Both methods should give an initiation energy of approximately 112.5 J/m². This comparison primarily checks the integration method, data range, and unit conversions; it does not demonstrate that an actual hydrogel necessarily has the same fracture energy.
+
+Next, use the proportional relationships in the equations to identify the measurements requiring particular attention. Consider the ideal double cantilever beam equation expressed in terms of force, crack length, and beam dimensions. With all other quantities held constant, overestimating force by 1% increases the calculated energy release rate by approximately 2%. Overestimating crack length by 1% has a similar effect, whereas overestimating arm thickness by 1% decreases the result by approximately 3%. These simple relationships help identify which physical quantities should be measured most carefully.
+
+These proportional relationships do not constitute a complete uncertainty analysis. Measurement errors may be correlated; for example, crack length and specimen dimensions may rely on the same image calibration. Compliance fitting can also be affected jointly by measurement noise, calibration range, and model selection. In actual research, repeated experiments, independent calibration, and appropriate uncertainty analysis are therefore needed to assess the reliability of the results.
+
+Finally, check whether the crack-area definition is consistent with the fracture model being used. For a crack following a tortuous path, the actual newly created surface area may exceed the projected area calculated along the macroscopic propagation direction. The energy release rate in this lesson is normalized by projected crack area. If the research objective is to understand toughening mechanisms such as fracture-surface roughening or crack deflection, the actual surface area can also be measured, but both area definitions must be stated explicitly and must not be silently interchanged between calculations.
+
+Through this computational exercise, we aim to establish a fundamental habit for experimental data analysis: first confirm the physical meaning of the measured quantities, then select an appropriate model and equations, and finally examine whether the results are excessively sensitive to measurement errors, calibration limits, or model assumptions. A program that runs successfully does not necessarily produce physically meaningful results.
+
+Archive: Original program and computational figures
+
+The original program is retained for version traceability. It compares compliance derivative results containing measurement noise with crosshead displacement estimates based on idealized data, so the entire difference cannot be attributed solely to displacement measurement location. Its propagation-stage statistics also do not exclude all records outside the calibration range and small-deflection screening limits. Use the revised program for the computational exercise.
+
+[Download the original program](https://ml-biomat.com/static/tutorials/experimental-methods/downloads/M03.zip)
+
+View the original computational figures
+
+[Figure 1](https://ml-biomat.com/static/tutorials/experimental-methods/figures/c89ff309956913a6ea48c303.svg) [Figure 2](https://ml-biomat.com/static/tutorials/experimental-methods/figures/dffbf7221565c5c2e57e61e7.svg) [Figure 3](https://ml-biomat.com/static/tutorials/experimental-methods/figures/c55d3f2a6e44a6ae66c8165c.svg) [Figure 4](https://ml-biomat.com/static/tutorials/experimental-methods/figures/c4a9ad17ba6591f31899fadd.svg) [Figure 5](https://ml-biomat.com/static/tutorials/experimental-methods/figures/adae622fc34457827c8a5d95.svg)
 
 ### Complete Python: compliance, crack growth and gel energy
 
@@ -240,53 +1330,104 @@ def main():
 if __name__=='__main__':main()
 ```
 
-The interactive experiment holds beam material and dimensions fixed while changing crack length, loading control and the applied force or opening. Start at the initiation state for a 30 mm crack. Maintain its force and increase the assumed crack length to see the driving force rise. Then maintain the original opening and repeat the comparison. The graph displays G and prescribed resistance together, while numerical outputs give the matched force and opening. This is a comparison of equilibrium driving forces at selected crack positions, not an automatic simulation of a rapid fracture event. It allows each consequence of the control condition to be examined without hiding it inside a dynamic calculation.
+## 8. How can fracture experiments answer practical questions about damage tolerance?
 
-## Interactive: one initiation state, two controls
+Suppose we are developing a soft hydrogel dressing. Conventional tensile tests show that the new material can withstand greater deformation. During practical use, however, the dressing may tear from a small cut at its edge or gradually detach from the skin. Both processes appear to involve a loss of structural integrity, but they represent different scientific problems. The former concerns fracture within the hydrogel, whereas the latter concerns adhesion and interfacial separation between the material and the skin. Before choosing an experimental method, we must first identify which failure process we intend to investigate.
 
-Fixed E=70 GPa, B=20 mm, each-arm h=2 mm and resistance 300 J/m². Load and opening inputs apply to their selected control mode.
+### First identify where the crack propagates
 
-[Figure: Energy release rate versus crack length](https://ml-biomat.com/tutorials/experimental-methods/m03/en/#M03-plot)
+In a structure composed of multiple materials, a crack does not necessarily follow its intended path. For example, when two materials are joined by an adhesive layer and subsequently separated, three different outcomes are possible: the crack propagates along the adhesive–substrate interface, passes through the adhesive itself, or fractures the substrate material. Even if these experiments produce similar force curves, they may represent entirely different failure mechanisms.
 
-## Use fracture results to answer a damage-tolerance question
+Examining the fracture surfaces is therefore an important part of the experiment. Adhesive residues on both separated surfaces may indicate fracture within the adhesive layer. A relatively clean surface on one side, with most of the adhesive remaining on the other, may instead indicate interfacial separation. These observations provide preliminary evidence of the crack path, which should be interpreted together with microscopy, material composition, and observations of crack growth.
 
-First decide whether the intended process is bulk cracking, separation between two materials or peeling of an attached layer. All involve cracks, but paths and loading modes differ. Opening is mode I, in-plane sliding is mode II and opposite movement along the crack-front direction is mode III. A practical structure can combine them. Show specimen geometry, loading direction and the observed failure location together. This prevents interfacial separation, fracture inside an adhesive and substrate failure from being merged into one parameter. Microscopy of fracture surfaces or material left on the opposite face can provide the evidence needed to identify which path actually carried the crack.
+In addition to identifying where the crack propagates, we need to understand how the material on either side moves relative to the other. Fracture mechanics commonly distinguishes three fundamental modes of local crack deformation. Mode I is the opening mode, in which the two sides separate perpendicular to the crack plane. Mode II is the in-plane shear mode, in which the two sides slide relative to one another within the crack plane and perpendicular to the crack front. Mode III is the antiplane shear mode, in which relative displacement occurs parallel to the crack front.
 
-Hydration, speed and sampling direction are particularly consequential for biomaterials. A crack travelling along fibres can behave differently from one cutting across them. Drying changes dimensions and molecular mobility, while waiting can allow reversible networks to recover. Match environment and history to the intended application and retain the propagation record, rather than only a photograph after separation. Distinguish scatter between independent specimens from the many points collected during growth in one specimen. The latter describe one resistance curve; they do not replace independently prepared samples or biological replicates. This distinction helps determine whether a proposed network or processing change produces a reproducible difference.
+![Crack paths and local fracture modes. A: Cracks in bonded structures may propagate through the substrate, along a material interface, or within the adhesive. B: Opening, in-plane shear, and antiplane shear modes are distinguished by the relative displacement of material on either side of the crack with respect to the crack plane and crack front. Actual crack paths may deviate, and local deformation may involve multiple fracture modes.](https://ml-biomat.com/static/tutorials/experimental-methods/illustrations/d97e02c94d415a1ec849ba48.svg?v=d97e02c94d41)
 
-Finally, place strength, stiffness and resistance to crack extension in their separate roles. A stiff material can be brittle, and a highly extensible material can remain notch-sensitive. Raising the energy of one tear also motivates testing crack growth under repeated loading. An interpretable fracture result identifies the initial crack, force and displacement definitions, growth criterion, analysis geometry, energy or stress-intensity units, and whether resistance refers to initiation or propagation. These details let the number support an actual decision: shaping a dressing edge, comparing network-toughening mechanisms or assessing how a composite interface tolerates an existing defect. The next experiment can then follow the remaining practical question rather than merely producing another peak-load value.
+Figure 7Crack paths and local fracture modes. A: Cracks in bonded structures may propagate through the substrate, along a material interface, or within the adhesive. B: Opening, in-plane shear, and antiplane shear modes are distinguished by the relative displacement of material on either side of the crack with respect to the crack plane and crack front. Actual crack paths may deviate, and local deformation may involve multiple fracture modes.
 
-[Download complete code and data](https://ml-biomat.com/static/tutorials/experimental-methods/downloads/M03.zip)
+Cracks in practical structures may experience several deformation modes simultaneously, a situation known as mixed-mode fracture. For example, when a flexible attached layer separates from a curved substrate, both opening and shear may occur near the crack tip. The overall loading direction of the testing machine alone is therefore insufficient to determine the local fracture mode, and resistance measured under one loading mode cannot automatically be applied to another.
 
-Extract and follow the README; the code matches this chapter.
+### Choose the experimental method according to the scientific question
+
+If the objective is to compare the resistance of two soft hydrogels to internal crack growth, the pure-shear fracture test introduced in Section 6 may be an appropriate choice. The cracked specimen identifies the initiation condition, while the unnotched specimen provides the corresponding deformation-energy information. Specimen dimensions, initial crack length, and material dissipation must also be examined to determine whether the selected analysis method is appropriate. If the two hydrogels exhibit different levels of loading hysteresis, further investigation is needed to understand which dissipative contributions are included in the measured fracture energy.
+
+If the objective is to improve bonding between two layers of a composite, the double cantilever beam test introduced in Sections 2–5 may be appropriate. An initial crack can be introduced near the interface, its growth observed under opening loads, and the energy release rate calculated using compliance calibration. However, placing the initial crack at the interface does not guarantee that subsequent growth remains there. If the crack deviates into an adjacent material, the measured result cannot simply be interpreted as the fracture resistance of the interface itself.
+
+Peel tests may also be considered for flexible films, coatings, and attached layers. These tests often more closely resemble how such materials separate in practice. However, the measured peel force may reflect not only interfacial separation but also film bending, stretching, plastic deformation, and viscoelastic dissipation. Peel force and interfacial fracture energy therefore cannot be treated as equivalent physical quantities under all conditions.
+
+Now consider biological tissues with pronounced fibre orientation. A crack propagating along the fibres may primarily involve separation between them, whereas a crack crossing the fibres may involve fibre rupture, pull-out, or bridging. Even specimens obtained from the same type of tissue may exhibit different fracture resistance depending on their sampling orientation. Sampling direction is therefore not a minor experimental detail but an important variable for investigating the relationship between material structure and fracture mechanisms.
+
+These examples show that selecting a fracture experiment is not a matter of first finding a familiar equation and then preparing a specimen that fits it. A more meaningful approach is to identify the failure process of interest and then choose an experimental geometry that allows that process to be generated, observed, and analyzed.
+
+### How can we determine whether a material has genuinely become more damage tolerant?
+
+Suppose that modifying a polymer network increases the energy release rate measured during a hydrogel fracture experiment. Is this sufficient to conclude that the material has become more damage tolerant? The answer depends on which stage of fracture resistance was measured and which physical mechanisms produced the improvement.
+
+For example, one material may require a large driving force for crack initiation but allow rapid growth once the crack begins to advance. Another may initiate more readily but resist subsequent growth through crack deflection, fibre bridging, or local energy dissipation. Comparing initiation resistance alone may overlook the advantages of the second material during continued crack growth. Conversely, comparing only the resistance after substantial propagation may overlook sensitivity to initial defects.
+
+This is why the R-curve introduced in Section 5 is useful. When fracture resistance evolves with crack extension, a complete resistance curve provides more information than a single fracture toughness value. We can compare not only resistance to initiation but also whether toughening mechanisms progressively develop during growth and whether their contribution eventually reaches a relatively steady state.
+
+For hydrogels and other biomaterials, experimental conditions should also be related to the intended environment of use. Changes in hydration may affect specimen dimensions, network structure, and molecular mobility simultaneously. Loading rate may influence viscoelastic dissipation, while waiting after unloading may affect the recovery of reversible networks. If two materials are compared under different hydration states or loading histories, differences in fracture resistance cannot readily be attributed solely to changes in material structure.
+
+It is also important to distinguish continuous measurements within a single specimen from repeated experiments using independent specimens. A crack-growth curve may contain hundreds of measurement points. These points help us understand changes during one fracture process, but they cannot replace independently prepared specimens or independent biological samples. Establishing whether a material design produces reproducible toughening requires examining variation between independent samples, rather than merely assessing the smoothness of an individual curve.
+
+### Let experimental results guide the next investigation
+
+A valuable fracture experiment generally provides more than a material parameter. It also helps identify the next question worth investigating. If a new material exhibits substantially greater initiation resistance, further observations near the crack tip may reveal which mechanisms inhibit initial growth. If the improvement primarily occurs during propagation, it may be useful to investigate whether a bridging zone develops behind the crack or whether more extensive energy dissipation occurs around the crack tip.
+
+If a material exhibits high fracture resistance in a single test but must withstand repeated deformation during practical use, the next step should consider crack growth under cyclic loading. The ability to dissipate substantial energy during a single tearing event does not necessarily imply long-term resistance to fatigue crack growth. For polymer networks containing reversible connections, it is also important to investigate whether these connections recover during repeated loading and whether their recovery rate matches practical operating conditions.
+
+When reporting fracture experiments, other researchers should be able to understand how the reported values were obtained. In addition to fracture energy or fracture toughness, describe specimen geometry, initial crack, actual crack path, loading conditions, force and displacement definitions, initiation criterion, analysis model, and experimental environment. For materials exhibiting substantial changes in propagation resistance, specify whether the reported result corresponds to initiation, a particular crack extension, or a resistance plateau reached after sufficient growth.
+
+Finally, return to the question that opened this lesson: why can a small cut make a material easier to break? We can now explain this phenomenon through local deformation, system energy, material resistance, and crack-growth stability. Stiffness describes resistance to deformation, strength describes the stress a material can withstand under specified conditions, and fracture resistance concerns the energy or corresponding crack-tip driving force required for an existing crack to advance. These properties are related but cannot replace one another.
+
+The ultimate purpose of understanding fracture experiments is not to memorize more equations. It is to examine a new material or structure and determine where cracks may appear, how they may grow, which mechanisms may resist their growth, and what experiments can provide reliable evidence. In this way, fracture mechanics becomes a research tool for understanding material structure, improving material design, and evaluating practical performance.
 
 ## References and further reading
 
 1. [Griffith — The phenomena of rupture and flow in solids (1921)](https://doi.org/10.1098/rsta.1921.0006)
 
+   A foundational paper on the energy-based interpretation of fracture. Read it after Section 3 to explore how existing cracks alter system energy and why the stress required for fracture depends on defect size.
+
    Historical identity of the crack-energy paper.
 2. [Rivlin and Thomas — Rupture of rubber I (1953)](https://imechanica.egr.uh.edu/sites/default/files/1953%20Rupture%20of%20rubber%20characteristic%20energy%20for%20tearing.pdf)
+
+   An important original paper for understanding tearing energy in rubber and soft materials. Read it alongside Section 6, focusing on how different specimen geometries connect crack growth with material deformation energy and on the physical basis of the tearing-energy criterion.
 
    Original first six pages on tearing energy, geometry and initiation criteria.
 
    Research reading; no figures or data reused.
 3. [Bower — Energy methods in fracture mechanics](https://solidmechanics.org/Text/Chapter9_4/Chapter9_4.php)
 
+   Recommended for readers seeking a deeper understanding of the mathematical derivations. Focus on system potential energy, energy release rate, compliance derivatives, and the relationship between energy release rate and stress intensity factors. Compare these discussions with Sections 3 and 4 and the further-reading subsection.
+
    Potential energy, compliance derivative and G–K relation.
 
    Author textbook reference; original calculations and figures here.
 4. [NASA — Mode-I fracture toughness with the nDCB test](https://www.nasa.gov/centers-and-facilities/nesc/mode-i-fracture-toughness-of-complex-materials-with-the-ndcb-test/)
+
+   A technical account of practical challenges in fracture testing of complex materials. Pay particular attention to possible differences between intended and actual crack paths and why experimental geometry may need to be adapted to material structure and failure mechanisms.
 
    Crack-path and propagation-measurement choices for complex materials.
 
    Official technical account; no images reused.
 5. [Macon — J-integral analysis of tapered double-cantilever beams](https://ntrs.nasa.gov/api/citations/20060026038/downloads/20060026038.pdf)
 
+   Recommended for readers moving beyond the ideal double cantilever beam model toward nonlinear elastic fracture analysis. In connection with Sections 4 and 7, examine how beam geometry, root deformation, compliance relationships, and J-integral analysis influence the calculation of fracture parameters.
+
    Original discussion of beam compliance, root rotation, precracking and nonlinear analysis.
 
    NASA-hosted technical paper; no figures or data reused.
 6. [Sun et al. — Highly stretchable and tough hydrogels (2012)](https://www.nature.com/articles/nature11409)
 
+   An example of hydrogel toughening through polymer network design. Focus on how covalently and ionically crosslinked networks work together and how crack bridging and energy dissipation relate to mechanical performance.
+
    Primary abstract on covalent-network bridging and ionic-network dissipation.
 
    Publisher abstract consulted; no figures or data reused.
+7. [Creton and Ciccotti — Fracture and adhesion of soft materials: a review (2016)](https://doi.org/10.1088/0034-4885/79/4/046601)
+
+   A comprehensive review of fracture and adhesion in soft materials. Read it after completing this lesson, focusing on the selection of fracture-test geometries and the relationships among material deformation, viscoelastic dissipation, interfacial separation, and apparent fracture energy. It provides a broader research context for readers investigating hydrogels, rubbers, adhesives, and other soft materials.
+
+   Review article for further reading; no figures or data reproduced in this lesson.
