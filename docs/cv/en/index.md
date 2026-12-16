@@ -9,7 +9,7 @@ Language: en
 
 ## Research Interests
 
-My research focuses on the rational design of biomaterial systems and structures across scales. I combine physics-informed artificial intelligence, multiscale simulation, and experimental validation to investigate how composition, hierarchical organization, and interactions govern material properties and function. Current work spans structural proteins, fibrous networks, and flexible material systems.
+Research interests center on the multiscale structural organization, physical mechanisms, and emergent behavior of fibrous networks, integrating artificial intelligence and scientific computing to advance the rational design of materials and uncover the physical principles governing living systems. I combine physics-informed artificial intelligence, multiscale simulation, and experimental validation to investigate how composition, hierarchical organization, and interactions govern material properties and function. Current work spans structural proteins, fibrous networks, and flexible material systems.
 
 ## Education
 
